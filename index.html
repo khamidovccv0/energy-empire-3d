@@ -2,245 +2,44 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Energy Empire 3D</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Energy Empire 3D V6</title>
 
 <style>
-*{
-box-sizing:border-box;
--webkit-tap-highlight-color:transparent
-}
-
-body{
-margin:0;
-overflow:hidden;
-font-family:Arial,sans-serif;
-background:#b8ddeb;
-color:white
-}
-
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;overflow:hidden;font-family:Arial,sans-serif;background:#a9d9ef;color:white}
 canvas{display:block;touch-action:none}
-
-#top{
-position:fixed;
-top:12px;
-left:3%;
-width:94%;
-background:linear-gradient(145deg,#244d70,#102d46);
-border:2px solid #ffffff80;
-border-radius:19px;
-padding:13px;
-z-index:10;
-box-shadow:0 5px 15px #0003
-}
-
-.stats{
-display:flex;
-justify-content:space-between;
-font-size:15px;
-font-weight:bold
-}
-
-#info{
-font-size:12px;
-margin-top:12px;
-color:#cce9ff
-}
-
-.track{
-height:12px;
-background:#ffffff30;
-border-radius:20px;
-overflow:hidden;
-margin-top:8px
-}
-
-#bar{
-height:100%;
-background:linear-gradient(90deg,#50c945,#b8ec45);
-width:0%;
-transition:.4s
-}
-
-#weather{
-position:fixed;
-top:125px;
-left:12px;
-padding:9px 12px;
-background:#17354dcc;
-border-radius:12px;
-font-size:12px;
-z-index:10
-}
-
-#bonus{
-display:none;
-position:fixed;
-right:12px;
-top:125px;
-background:linear-gradient(#ffca49,#e59412);
-border:3px solid white;
-border-radius:16px;
-padding:12px;
-z-index:15;
-animation:bounce 1s infinite alternate
-}
-
-@keyframes bounce{
-from{transform:translateY(0)}
-to{transform:translateY(-7px)}
-}
-
-#bottom{
-position:fixed;
-bottom:14px;
-left:2%;
-width:96%;
-display:flex;
-gap:5px;
-z-index:20
-}
-
-button{
-border:2px solid #ffffff80;
-border-radius:12px;
-background:linear-gradient(#82c94a,#388c35);
-color:white;
-padding:12px;
-font-weight:bold;
-cursor:pointer;
-box-shadow:0 3px #245e2b
-}
-
-button:active{
-transform:translateY(2px);
-box-shadow:none
-}
-
-button:disabled{
-background:#8a989f;
-box-shadow:none;
-opacity:.7
-}
-
-#bottom button{
-flex:1;
-padding:10px 1px;
-font-size:10px
-}
-
-#bottom span{
-display:block;
-font-size:24px;
-margin-bottom:5px
-}
-
-#panel{
-display:none;
-position:fixed;
-bottom:95px;
-left:3%;
-width:94%;
-max-height:70vh;
-overflow:auto;
-background:#edf4f8;
-color:#18364c;
-padding:15px;
-border-radius:22px;
-border:3px solid white;
-z-index:30;
-box-shadow:0 10px 40px #0005
-}
-
-.card{
-background:white;
-border:1px solid #d4e1e8;
-border-radius:15px;
-padding:14px;
-margin:10px 0
-}
-
-.card p{
-font-size:13px;
-line-height:1.6
-}
-
-.card button{
-width:100%;
-margin-top:7px
-}
-
-#close{
-float:right;
-background:#dc5555;
-box-shadow:none
-}
-
-#toast{
-display:none;
-position:fixed;
-top:185px;
-left:8%;
-width:84%;
-background:#17354dee;
-padding:14px;
-text-align:center;
-border-radius:15px;
-z-index:50
-}
-
-#labels{
-position:fixed;
-inset:0;
-pointer-events:none;
-z-index:5
-}
-
-.label{
-position:absolute;
-transform:translate(-50%,-50%);
-background:linear-gradient(#8cdb35,#4c981b);
-border:3px solid white;
-border-radius:13px;
-padding:7px 12px;
-font-size:12px;
-font-weight:bold;
-text-align:center;
-white-space:nowrap;
-pointer-events:auto;
-box-shadow:0 3px #3a751c
-}
-
-#tap{
-position:fixed;
-bottom:100px;
-right:15px;
-z-index:12;
-border-radius:50%;
-width:64px;
-height:64px;
-font-size:28px;
-background:linear-gradient(#ffd94a,#ef9c12);
-box-shadow:0 4px #b9770b
-}
-
-.float{
-position:fixed;
-color:#fff;
-font-size:23px;
-font-weight:bold;
-text-shadow:0 2px 3px #174a22;
-pointer-events:none;
-z-index:60;
-animation:fly 1s forwards
-}
-
-@keyframes fly{
-to{transform:translateY(-100px);opacity:0}
-}
-
-h2{margin:7px 0 16px;font-size:21px}
-small{color:#61788a}
+button{cursor:pointer;font-weight:900;font-family:inherit;color:white;border:3px solid #fff;border-radius:13px;background:linear-gradient(#a4df38,#4b9c20);box-shadow:0 4px #39771e;padding:10px}
+button:active{transform:translateY(3px);box-shadow:none}
+button:disabled{background:#999;box-shadow:none}
+#top{position:fixed;top:15px;left:3%;width:94%;z-index:20;background:linear-gradient(#68baff,#3588db);border:3px solid #a9dbff;border-radius:17px;padding:12px;box-shadow:0 4px #246cb3}
+.stats{display:flex;justify-content:space-between;font-weight:900;font-size:15px;text-shadow:0 2px #2865a0}
+.track{height:13px;background:#cbdbe8;border:2px solid white;border-radius:20px;overflow:hidden;margin-top:12px}
+#progress{height:100%;background:linear-gradient(90deg,#59b92f,#a7df36)}
+#bottom{position:fixed;bottom:20px;left:2%;width:96%;display:flex;gap:5px;z-index:30}
+#bottom button{flex:1;padding:7px 0;font-size:10px}
+#bottom span{display:block;font-size:25px;margin-bottom:4px}
+#labels{position:fixed;inset:0;pointer-events:none;z-index:10}
+.station{position:absolute;transform:translate(-50%,-50%);text-align:center;pointer-events:auto;white-space:nowrap}
+.station strong{display:block;font-size:15px;text-shadow:0 2px 3px #253c22}
+.station button{padding:6px 12px;font-size:13px}
+.station small{display:block;color:white;text-shadow:0 2px #263c24}
+#panel{display:none;position:fixed;left:4%;width:92%;top:18%;max-height:68%;overflow:auto;background:#d9efff;border:6px solid white;border-radius:30px;color:#245b9a;z-index:50;padding:17px;box-shadow:0 10px 50px #0005}
+#panel h2{font-size:24px;margin:5px 0 18px}
+.card{background:white;border-radius:15px;margin:10px 0;padding:13px;border:2px solid #bdddf6}
+.card p{font-size:13px;line-height:1.6;color:#436780}
+.card button{width:100%;margin-top:7px}
+#close{float:right;background:#e65353;box-shadow:0 3px #aa3333}
+#toast{display:none;position:fixed;top:130px;left:7%;width:86%;background:#214b70ed;border:2px solid white;border-radius:16px;text-align:center;padding:14px;z-index:80}
+#weather{position:fixed;top:100px;left:12px;background:#3975a4bb;border-radius:12px;padding:8px;z-index:20;font-size:12px}
+#gift{position:fixed;left:12px;bottom:180px;z-index:20;font-size:30px;background:#ffb936}
+#alert{display:none;position:fixed;right:12px;top:100px;background:#e84738;z-index:30;animation:pulse .7s infinite alternate}
+@keyframes pulse{to{transform:scale(1.08)}}
+#tutorial{display:none;position:fixed;bottom:115px;left:5%;width:90%;background:#fff;color:#244f7a;border:4px solid #69aaff;border-radius:20px;padding:15px;z-index:90;box-shadow:0 6px 25px #0004}
+#tutorial button{width:100%;margin-top:10px}
+.float{position:fixed;font-size:23px;font-weight:900;color:#fff;text-shadow:0 2px 3px #315b20;pointer-events:none;z-index:100;animation:fly 1s forwards}
+@keyframes fly{to{transform:translateY(-80px);opacity:0}}
+.badge{background:#ef3434;border-radius:50%;padding:3px 6px;font-size:11px}
 </style>
 </head>
 
@@ -248,21 +47,26 @@ small{color:#61788a}
 
 <div id="top">
 <div class="stats">
-<div>💵 <span id="money"></span></div>
-<div>💎 <span id="gems"></span></div>
-<div>⚡ <span id="power"></span></div>
+<span>💎 <b id="gems">5</b></span>
+<span>💵 <b id="money">500</b></span>
+<span>⚡ <b id="income">10</b>/s</span>
 </div>
-<div id="info"></div>
-<div class="track"><div id="bar"></div></div>
+<div class="track"><div id="progress"></div></div>
+<small id="company"></small>
 </div>
 
-<div id="weather"></div>
-<button id="bonus" onclick="collectBonus()">🎁 Sovg‘a</button>
+<div id="weather">☀️ Quyoshli</div>
+<button id="alert" onclick="showRepair()">⚠️ Xavf!</button>
+<button id="gift" onclick="collectGift()">🎁</button>
 
 <div id="labels"></div>
 <div id="toast"></div>
 
-<button id="tap" onclick="tapPower(event)">⚡</button>
+<div id="tutorial">
+<b>👷 Muhandis yordamchisi</b>
+<p id="tutorialText"></p>
+<button onclick="nextTutorial()">Davom etish →</button>
+</div>
 
 <div id="panel">
 <button id="close" onclick="closePanel()">✕</button>
@@ -271,186 +75,138 @@ small{color:#61788a}
 
 <div id="bottom">
 <button onclick="showStations()"><span>⚡</span>Stansiya</button>
-<button onclick="showCity()"><span>🏙️</span>Shahar</button>
-<button onclick="showOrders()"><span>📋</span>Buyurtma</button>
-<button onclick="showLab()"><span>🔬</span>Ilm-fan</button>
-<button onclick="showTasks()"><span>🎁</span>Vazifa</button>
-<button onclick="showMenu()"><span>☰</span>Menyu</button>
+<button onclick="showTasks()"><span>🏆</span>Vazifa <b id="taskBadge"></b></button>
+<button onclick="showRepair()"><span>🔧</span>Ta’mir</button>
+<button onclick="showStaff()"><span>👷</span>Xodim</button>
+<button onclick="showShop()"><span>🏪</span>Do‘kon</button>
+<button onclick="showMap()"><span>🗺️</span>Xarita</button>
+<button onclick="showMenu()"><span>⚙️</span>Menyu</button>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 
 <script>
-
 const $=id=>document.getElementById(id);
 
-const stations=[
-{name:"Suv tegirmoni",icon:"💧",base:100,rate:10,need:0,x:-13,z:6},
-{name:"Gidroelektr",icon:"🌊",base:15000,rate:100,need:15,x:-2,z:-5},
-{name:"Shamol stansiyasi",icon:"🌬️",base:250000,rate:850,need:25,x:-21,z:-16},
-{name:"Quyosh stansiyasi",icon:"☀️",base:5000000,rate:6500,need:35,x:12,z:17},
-{name:"Issiqlik stansiyasi",icon:"🔥",base:100000000,rate:50000,need:50,x:-25,z:19},
-{name:"Atom stansiyasi",icon:"⚛️",base:10000000000,rate:600000,need:75,x:17,z:-21},
-{name:"Geotermal stansiya",icon:"🌋",base:500000000000,rate:5000000,need:100,x:-30,z:-28},
-{name:"Termoyadro stansiyasi",icon:"🚀",base:50000000000000,rate:60000000,need:150,x:10,z:-32}
+const data=[
+["Kichik suv tegirmoni",100,10,0,0,0xe99b43],
+["Yog‘och turbina",750,25,0,1,0xe2c447],
+["Metall turbina",2500,60,0,2,0x62a9c7],
+["Ikki parrakli stansiya",7500,120,1,3,0xb773d2],
+["Sanoat suv stansiyasi",20000,250,1,4,0xe37d56],
+["Katta suv stansiyasi",50000,500,1,5,0x53a88d],
+["Kichik GES",150000,1500,2,6,0xbac4ca],
+["Katta to‘g‘onli GES",750000,6500,2,7,0xa7b3bf],
+["Shamol stansiyasi",2000000,18000,3,8,0xececec],
+["Quyosh stansiyasi",15000000,85000,3,9,0x416caa],
+["Issiqlik stansiyasi",100000000,450000,4,10,0x9da5ac],
+["Geotermal stansiya",1000000000,3500000,4,11,0xd09a69],
+["Atom stansiyasi",10000000000,28000000,5,12,0xc3d5db],
+["Termoyadro stansiyasi",100000000000,200000000,5,13,0x55c8dd]
 ];
 
-const fresh=()=>({
-money:500,
-gems:5,
-levels:[1,0,0,0,0,0,0,0],
-workers:[0,0,0,0,0,0,0,0],
-research:0,
-managers:0,
-grid:1,
-storage:100,
-battery:0,
-earned:0,
-sold:0,
-xp:0,
-taps:0,
-region:0,
-prestige:0,
-claimed:[],
-orders:[],
-orderCount:0,
-boostUntil:0,
-daily:0,
-last:Date.now()
-});
+const regionNames=[
+"Yashil vodiy","Katta daryo","Tog‘li suv ombori",
+"Shamol va quyosh vodiysi","Sanoat shahri","Kelajak shahri"
+];
+
+const regionCosts=[0,15000,120000,1500000,80000000,8000000000];
+
+function fresh(){
+return{
+money:500,gems:5,
+levels:[1,...Array(13).fill(0)],
+health:Array(14).fill(100),
+trash:Array(14).fill(false),
+fault:Array(14).fill(false),
+region:0,xp:0,earned:0,
+upgrades:0,repairs:0,cleaned:0,
+mechanics:0,cleaners:0,engineers:0,managers:0,
+claimed:[],tutorial:0,
+sound:true,boost:0,giftTime:0,
+dev:false,last:Date.now()
+};
+}
 
 let state=fresh();
 
 try{
+let saved=JSON.parse(localStorage.getItem("energyEmpireV6"));
+if(saved)state={...state,...saved};
+else{
 let old=JSON.parse(localStorage.getItem("energyEmpireV3"));
-if(old)state={...state,...old};
+if(old){
+state.money=Math.max(500,old.money||0);
+state.gems=Math.max(5,old.gems||0);
+}
+}
 }catch(e){}
 
 function save(){
 state.last=Date.now();
-try{
-localStorage.setItem("energyEmpireV3",JSON.stringify(state));
-}catch(e){}
+localStorage.setItem("energyEmpireV6",JSON.stringify(state));
 }
 
 function fmt(n){
-const units=[
-[1e30,"No"],[1e27,"Oc"],[1e24,"Sp"],
-[1e21,"Sx"],[1e18,"Qi"],[1e15,"Qa"],
-[1e12,"T"],[1e9,"B"],[1e6,"M"],[1e3,"K"]
-];
-
-for(const [v,s] of units){
+for(let [v,s] of [[1e18,"Qi"],[1e15,"Qa"],[1e12,"T"],[1e9,"B"],[1e6,"M"],[1e3,"K"]]){
 if(n>=v)return(n/v).toFixed(2)+s;
 }
 return Math.floor(n).toLocaleString("en-US");
 }
 
-function companyLevel(){
-return 1+Math.floor(Math.sqrt(state.xp/50));
+function level(){
+return 1+Math.floor(Math.sqrt(state.xp/40));
 }
 
-function unlocked(i){
-return i===0||state.levels[i-1]>=stations[i].need;
+function available(i){
+return data[i][3]<=state.region&&
+(i===0||state.levels[i-1]>=10);
 }
 
 function price(i){
 let l=state.levels[i];
-return Math.ceil(stations[i].base*
-Math.pow(1.065,l)*
-(1+l*.13));
+return Math.ceil(data[i][1]*Math.pow(1.075,l)*(1+l*.1));
 }
 
-const weatherTypes=[
-{name:"☀️ Quyoshli",solar:1.3,wind:1,water:1},
-{name:"🌧️ Yomg‘ir",solar:.7,wind:1.1,water:1.25},
-{name:"🌬️ Shamolli",solar:1,wind:1.5,water:1},
-{name:"☁️ Bulutli",solar:.85,wind:1,water:1}
-];
-
-let weather=weatherTypes[0];
-
-function stationRate(i){
+function rate(i){
 let l=state.levels[i];
 if(!l)return 0;
-
-let w=1;
-if(i===0||i===1)w=weather.water;
-if(i===2)w=weather.wind;
-if(i===3)w=weather.solar;
-
-let milestone=Math.pow(1.45,Math.floor(l/25));
-
-return stations[i].rate*l*
-milestone*
-(1+state.workers[i]*.15)*
-(1+state.research*.12)*
-(1+state.managers*.15)*
-(1+state.prestige*.5)*w;
-}
-
-function production(){
-return stations.reduce((sum,s,i)=>sum+stationRate(i),0);
-}
-
-function demand(){
-return 50*Math.pow(2.1,state.grid-1);
+return data[i][2]*l*
+Math.pow(1.35,Math.floor(l/20))*
+(1+state.engineers*.12)*
+(state.health[i]/100)*
+(state.trash[i]?.5:1)*
+(state.fault[i]?.15:1)*
+(Date.now()<state.boost?2:1);
 }
 
 function income(){
-let p=production();
-let sold=Math.min(p,demand());
-let excess=Math.max(0,p-sold);
-
-return (sold+excess*.35)*
-(1+state.region*.2)*
-(Date.now()<state.boostUntil?2:1);
-}
-
-function addMoney(n){
-state.money+=n;
-state.earned+=n;
-}
-
-function update(){
-$("money").textContent="$"+fmt(state.money);
-$("gems").textContent=fmt(state.gems);
-$("power").textContent=fmt(production())+" kW";
-
-$("info").textContent=
-"$"+fmt(income())+"/s • Kompaniya Lv."+companyLevel()+
-(Date.now()<state.boostUntil?" • ⚡ X2":"");
-
-let level=companyLevel();
-let start=50*Math.pow(level-1,2);
-let end=50*Math.pow(level,2);
-
-$("bar").style.width=
-Math.min(100,(state.xp-start)/(end-start)*100)+"%";
-
-$("weather").textContent=weather.name;
-}
-
-let timer;
-
-function notify(t){
-$("toast").textContent=t;
-$("toast").style.display="block";
-clearTimeout(timer);
-timer=setTimeout(()=>$("toast").style.display="none",2800);
+return data.reduce((a,s,i)=>a+rate(i),0);
 }
 
 function spend(n){
-if(state.money<n){
-notify("Mablag‘ yetarli emas!");
-return false;
-}
+if(state.dev)return true;
+if(state.money<n){toast("Mablag‘ yetarli emas!");sound("error");return false}
 state.money-=n;
 return true;
 }
 
-function openPanel(html){
+function earn(n){
+state.money+=n;
+state.earned+=n;
+}
+
+let toastTimer;
+
+function toast(t){
+$("toast").textContent=t;
+$("toast").style.display="block";
+clearTimeout(toastTimer);
+toastTimer=setTimeout(()=>$("toast").style.display="none",2800);
+}
+
+function panel(html){
 $("content").innerHTML=html;
 $("panel").style.display="block";
 }
@@ -459,595 +215,370 @@ function closePanel(){
 $("panel").style.display="none";
 }
 
-function upgrade(i,count=1){
-if(!unlocked(i)){
-return notify("Oldingi stansiyani rivojlantiring!");
+let audio;
+
+function sound(type){
+if(!state.sound)return;
+try{
+audio=audio||new(window.AudioContext||window.webkitAudioContext)();
+audio.resume();
+
+const notes={
+upgrade:[523,659,784,1047],
+build:[392,523,659,784,1047],
+gift:[659,784,1047,1319],
+click:[440,660],
+error:[180,140],
+alarm:[880,440,880,440],
+repair:[330,440,660,880],
+bird:[1800,2300,1600]
+}[type]||[440];
+
+notes.forEach((f,i)=>{
+let o=audio.createOscillator();
+let g=audio.createGain();
+let t=audio.currentTime+i*.09;
+o.type=type==="alarm"?"triangle":"sine";
+o.frequency.setValueAtTime(f,t);
+g.gain.setValueAtTime(.0001,t);
+g.gain.exponentialRampToValueAtTime(.055,t+.015);
+g.gain.exponentialRampToValueAtTime(.0001,t+.18);
+o.connect(g);
+g.connect(audio.destination);
+o.start(t);
+o.stop(t+.2);
+});
+}catch(e){}
 }
 
-let bought=0;
+function floating(text,x,y){
+let d=document.createElement("div");
+d.className="float";
+d.textContent=text;
+d.style.left=x+"px";
+d.style.top=y+"px";
+document.body.appendChild(d);
+setTimeout(()=>d.remove(),1000);
+}
 
-for(let j=0;j<count;j++){
-if(state.levels[i]>=1000)break;
-let cost=price(i);
-if(state.money<cost)break;
-state.money-=cost;
+function upgrade(i,e){
+if(!available(i))return toast("Oldingi stansiyani 10-darajaga yetkazing!");
+if(state.levels[i]>=500)return toast("MAX daraja!");
+if(!spend(price(i)))return;
+
+let building=!state.levels[i];
 state.levels[i]++;
-state.xp+=5+i*3;
-bought++;
-}
+state.upgrades++;
+state.xp+=5+i;
 
-if(!bought)return notify("Mablag‘ yetarli emas yoki maksimal daraja!");
-
-refreshModels();
-refreshCity();
+sound(building?"build":"upgrade");
+refresh();
 update();
 save();
-showStation(i);
-}
 
-function workerCost(i){
-return Math.ceil(stations[i].base*1.5*
-Math.pow(1.6,state.workers[i]));
-}
+if(e)floating(building?"Qurildi!":"+1 Lv",e.clientX-25,e.clientY-20);
 
-function hire(i){
-if(!state.levels[i])return;
-if(state.workers[i]>=50)return notify("Ishchilar maksimal!");
-if(!spend(workerCost(i)))return;
-
-state.workers[i]++;
-state.xp+=10;
-save();
-update();
-showStation(i);
+if(state.tutorial===0)nextTutorial();
 }
 
 function showStation(i){
-let s=stations[i];
-
-openPanel(`
-<h2>${s.icon} ${s.name}</h2>
+panel(`
+<h2>${data[i][0]}</h2>
 <div class="card">
-<b>Daraja: ${state.levels[i]} / 1000</b>
-<p>⚡ Quvvat: ${fmt(stationRate(i))} kW<br>
-👷 Ishchilar: ${state.workers[i]} / 50<br>
-⭐ Keyingi bonus: ${Math.min(1000,(Math.floor(state.levels[i]/25)+1)*25)}-daraja</p>
-
-${unlocked(i)?`
-<button onclick="upgrade(${i})">
-${state.levels[i]?"Kuchaytirish":"Qurish"} — $${fmt(price(i))}
-</button>
-${state.levels[i]?`
-<button onclick="upgrade(${i},10)">10 tagacha kuchaytirish</button>
-<button onclick="upgrade(${i},1000)">Maksimal kuchaytirish</button>
-`:""}
-`:`<p>🔒 Oldingi stansiya ${s.need}-darajaga yetishi kerak.</p>`}
-</div>
-
-${state.levels[i]?`
-<div class="card">
-<b>Ishchilar</b>
-<p>Har bir ishchi quvvatni 15% oshiradi.</p>
-<button onclick="hire(${i})">👷 Yollash — $${fmt(workerCost(i))}</button>
-</div>`:""}
-
-<button onclick="showStations()">← Barcha stansiyalar</button>
-`);
+<b>Daraja: ${state.levels[i]}</b>
+<p>Daromad: $${fmt(rate(i))}/s<br>
+Texnik holat: ${state.health[i].toFixed(1)}%<br>
+${state.trash[i]?"⚠️ Suvda chiqindi mavjud<br>":""}
+${state.fault[i]?"⚠️ Nosozlik mavjud":""}</p>
+<button onclick="upgrade(${i});showStation(${i})">⬆ $${fmt(price(i))}</button>
+<button onclick="repair(${i});showStation(${i})">🔧 Ta’mirlash</button>
+${i<8?`<button onclick="clean(${i});showStation(${i})">🧹 Suvni tozalash</button>`:""}
+</div>`);
 }
 
 function showStations(){
-openPanel("<h2>⚡ Elektr stansiyalari</h2>"+
-stations.map((s,i)=>`
+panel("<h2>⚡ Stansiyalar</h2>"+data.map((s,i)=>`
 <div class="card">
-<b>${s.icon} ${s.name}</b>
-<p>Daraja: ${state.levels[i]}<br>
-${unlocked(i)?
-"Quvvat: "+fmt(stationRate(i))+" kW":
-"🔒 Oldingi stansiya "+s.need+"-daraja"}
-</p>
+<b>${i+1}. ${s[0]}</b>
+<p>Daraja: ${state.levels[i]} • $${fmt(rate(i))}/s</p>
+<button ${available(i)?"":"disabled"} onclick="upgrade(${i});showStations()">
+${available(i)?"⬆ $"+fmt(price(i)):"🔒 Yopiq"}
+</button>
 <button onclick="showStation(${i})">Boshqarish</button>
 </div>`).join(""));
 }
 
-function gridCost(){
-return Math.ceil(750*Math.pow(2.4,state.grid-1));
+function repair(i){
+if(!state.levels[i])return;
+if(state.health[i]>=100&&!state.fault[i])return toast("Stansiya soz holatda!");
+let cost=Math.max(20,data[i][1]*state.levels[i]*.025);
+if(!spend(cost))return;
+state.health[i]=100;
+state.fault[i]=false;
+state.repairs++;
+sound("repair");
+toast("🔧 Stansiya ta’mirlandi!");
+save();update();
 }
 
-function upgradeGrid(){
-if(state.grid>=60)return notify("Maksimal tarmoq!");
-if(!spend(gridCost()))return;
-
-state.grid++;
-state.xp+=20;
-refreshCity();
-update();
-save();
-showCity();
+function clean(i){
+if(!state.trash[i])return toast("Suv toza!");
+state.trash[i]=false;
+state.cleaned++;
+sound("repair");
+toast("💧 Suv tozalandi!");
+refresh();update();save();
 }
 
-function upgradeStorage(){
-let c=state.storage*8;
+function showRepair(){
+panel("<h2>🔧 Texnik xizmat</h2>"+data.map((s,i)=>state.levels[i]?`
+<div class="card">
+<b>${s[0]}</b>
+<p>Holat: ${state.health[i].toFixed(1)}%
+${state.fault[i]?" • ⚠️ Nosoz":""}
+${state.trash[i]?" • 🗑️ Chiqindi":""}</p>
+<button onclick="repair(${i});showRepair()">Ta’mirlash</button>
+${i<8?`<button onclick="clean(${i});showRepair()">Tozalash</button>`:""}
+</div>`:"").join(""));
+}
+
+function hire(key,base,need){
+if(level()<need)return toast("Kompaniya darajasi yetarli emas!");
+let c=base*Math.pow(1.6,state[key]);
 if(!spend(c))return;
-state.storage*=2;
-save();
-showCity();
+state[key]++;
+sound("gift");
+save();update();showStaff();
 }
 
-function sellBattery(){
-if(state.battery<1)return notify("Akkumulyator bo‘sh!");
-
-let reward=state.battery*100;
-state.battery=0;
-addMoney(reward);
-save();
-update();
-showCity();
-notify("+$"+fmt(reward));
-}
-
-function population(){
-return Math.floor(cityCount()*120+state.grid*85);
-}
-
-function cityCount(){
-return Math.min(36,
-3+state.grid+
-Math.floor(state.levels.reduce((a,b)=>a+b,0)/12));
-}
-
-function showCity(){
-openPanel(`
-<h2>🏙️ Rivojlanayotgan shahar</h2>
-<div class="card">
-<b>Aholi: ${fmt(population())} kishi</b>
-<p>Binolar: ${cityCount()}<br>
-Elektr tarmog‘i: ${state.grid}-daraja<br>
-Talab: ${fmt(demand())} kW<br>
-Ishlab chiqarish: ${fmt(production())} kW</p>
-<button onclick="upgradeGrid()">Tarmoqni kengaytirish — $${fmt(gridCost())}</button>
-</div>
-
-<div class="card">
-<b>🔋 Akkumulyator</b>
-<p>Zaxira: ${state.battery.toFixed(1)} / ${fmt(state.storage)} kWh</p>
-<button onclick="upgradeStorage()">Sig‘imni oshirish — $${fmt(state.storage*8)}</button>
-<button onclick="sellBattery()">Zaxirani sotish</button>
-</div>
-`);
-}
-
-// BUYURTMALAR
-
-const clients=[
-"🏥 Shahar kasalxonasi",
-"🏫 Maktablar",
-"🏘️ Turar joy majmuasi",
-"🏬 Savdo markazi",
-"🚉 Temiryo‘l",
-"✈️ Aeroport",
-"🏙️ Biznes markazi"
+function showStaff(){
+const staff=[
+["mechanics","🔧 Mexanik",5000,3,"Nosoz stansiyalarni avtomatik ta’mirlaydi."],
+["cleaners","🧹 Tozalovchi",3000,2,"Suvdagi chiqindilarni avtomatik yig‘adi."],
+["engineers","👷 Muhandis",7500,3,"Daromadni 12% oshiradi."],
+["managers","👨‍💼 Menejer",25000,5,"Avtomatik xizmat tezligini oshiradi."]
 ];
 
-function generateOrders(){
-state.orders=Array.from({length:3},(_,i)=>({
-name:clients[Math.floor(Math.random()*clients.length)],
-target:Math.max(100,production()*(25+i*25)),
-progress:0,
-reward:Math.max(250,income()*(35+i*30)),
-gems:i+1,
-active:false,
-done:false
-}));
+panel("<h2>👷 Xodimlar</h2>"+staff.map(([k,n,c,l,d])=>`
+<div class="card"><b>${n} — ${state[k]}</b>
+<p>${d}<br>Kompaniya Lv.${l}</p>
+<button onclick="hire('${k}',${c},${l})">Yollash — $${fmt(c*Math.pow(1.6,state[k]))}</button>
+</div>`).join(""));
 }
-
-if(!state.orders.length)generateOrders();
-
-function acceptOrder(i){
-let o=state.orders[i];
-if(!o||o.done)return;
-o.active=true;
-save();
-showOrders();
-}
-
-function claimOrder(i){
-let o=state.orders[i];
-if(!o||!o.active||o.done||o.progress<o.target)return;
-
-o.done=true;
-addMoney(o.reward);
-state.gems+=o.gems;
-state.orderCount++;
-state.xp+=30;
-
-if(state.orders.every(o=>o.done)){
-generateOrders();
-}
-
-save();
-update();
-showOrders();
-notify("Buyurtma bajarildi!");
-}
-
-function showOrders(){
-openPanel("<h2>📋 Elektr buyurtmalari</h2>"+
-state.orders.map((o,i)=>`
-<div class="card">
-<b>${o.name}</b>
-<p>Energiya: ${fmt(o.progress)} / ${fmt(o.target)}<br>
-Mukofot: $${fmt(o.reward)} + 💎${o.gems}</p>
-
-<div class="track" style="background:#dce7ed">
-<div style="height:100%;background:#67bd44;width:${Math.min(100,o.progress/o.target*100)}%"></div>
-</div>
-
-${o.done?`<button disabled>Bajarilgan</button>`:
-!o.active?`<button onclick="acceptOrder(${i})">Qabul qilish</button>`:
-o.progress>=o.target?`<button onclick="claimOrder(${i})">Mukofotni olish</button>`:
-`<button disabled>Yetkazib berilmoqda</button>`}
-</div>`).join("")+
-`<button onclick="showOrders()">🔄 Yangilash</button>`);
-}
-
-// LABORATORIYA
-
-function researchCost(){
-return Math.ceil(1500*Math.pow(1.8,state.research));
-}
-
-function research(){
-if(state.research>=100)return;
-if(!spend(researchCost()))return;
-
-state.research++;
-state.xp+=20;
-update();
-save();
-showLab();
-}
-
-function hireManager(){
-let c=8+state.managers*4;
-if(state.managers>=50)return;
-if(state.gems<c)return notify("Olmos yetarli emas!");
-
-state.gems-=c;
-state.managers++;
-state.xp+=20;
-update();
-save();
-showLab();
-}
-
-function boost(){
-if(Date.now()<state.boostUntil)return notify("Bonus allaqachon faol!");
-if(state.gems<3)return notify("Olmos yetarli emas!");
-
-state.gems-=3;
-state.boostUntil=Date.now()+300000;
-update();
-save();
-showLab();
-}
-
-function showLab(){
-openPanel(`
-<h2>🔬 Texnologiyalar</h2>
-
-<div class="card">
-<b>Energiya samaradorligi</b>
-<p>Daraja: ${state.research}<br>Har daraja +12% quvvat.</p>
-<button onclick="research()">Tadqiqot — $${fmt(researchCost())}</button>
-</div>
-
-<div class="card">
-<b>👨‍💼 Menejerlar</b>
-<p>Yollangan: ${state.managers}<br>Har biri +15% quvvat.</p>
-<button onclick="hireManager()">Yollash — 💎 ${8+state.managers*4}</button>
-</div>
-
-<div class="card">
-<b>🚀 X2 daromad</b>
-<p>5 daqiqa davomida ikki baravar daromad.</p>
-<button onclick="boost()">Faollashtirish — 💎 3</button>
-</div>
-`);
-}
-
-// TOPSHIRIQLAR
 
 const tasks=[];
 
-stations.forEach((s,i)=>{
-[5,10,15,25,50,100,250,500,1000].forEach(l=>{
+for(let i=0;i<14;i++){
+for(let target of [5,10,25,50,100]){
 tasks.push({
-name:s.name+" — "+l+" daraja",
-reward:Math.max(2,Math.floor(l/10)+i),
-check:()=>state.levels[i]>=l
+name:data[i][0]+" — "+target+" daraja",
+value:()=>state.levels[i],
+target,
+reward:Math.max(2,i+Math.floor(target/5))
 });
-});
-});
+}
+}
 
-[10,50,100,500,1000].forEach(n=>{
+for(let target of [1,5,15,30,100]){
 tasks.push({
-name:n+" marta energiya tugmasini bosish",
-reward:Math.max(2,Math.floor(n/20)),
-check:()=>state.taps>=n
+name:target+" marta stansiyani ta’mirlash",
+value:()=>state.repairs,target,reward:target+2
 });
-});
-
-[1,5,10,25,50,100].forEach(n=>{
 tasks.push({
-name:n+" ta buyurtma bajarish",
-reward:n+2,
-check:()=>state.orderCount>=n
+name:target+" marta suvni tozalash",
+value:()=>state.cleaned,target,reward:target+2
 });
-});
+}
 
-function claimTask(i){
-if(state.claimed.includes(i)||!tasks[i].check())return;
-
+function claim(i){
+let t=tasks[i];
+if(state.claimed.includes(i)||t.value()<t.target)return;
 state.claimed.push(i);
-state.gems+=tasks[i].reward;
+state.gems+=t.reward;
 state.xp+=15;
-save();
-update();
-showTasks();
-}
-
-function daily(){
-if(Date.now()-state.daily<86400000){
-return notify("Kunlik sovg‘a olingan!");
-}
-
-state.daily=Date.now();
-state.gems+=3;
-addMoney(Math.max(300,income()*45));
-save();
-update();
-showTasks();
+sound("gift");
+toast("🎁 +"+t.reward+" olmos!");
+save();update();showTasks();
 }
 
 function showTasks(){
-openPanel(`
-<h2>🏆 Topshiriqlar</h2>
-<div class="card">
-<b>🎁 Kunlik sovg‘a</b>
-<button onclick="daily()">Sovg‘ani olish</button>
-</div>`+
-tasks.map((t,i)=>({t,i}))
+let list=tasks.map((t,i)=>({t,i}))
 .filter(({i})=>!state.claimed.includes(i))
-.sort((a,b)=>Number(b.t.check())-Number(a.t.check()))
-.slice(0,20)
-.map(({t,i})=>`
+.sort((a,b)=>Number(b.t.value()>=b.t.target)-Number(a.t.value()>=a.t.target))
+.slice(0,10);
+
+panel("<h2>🏆 Topshiriqlar</h2>"+list.map(({t,i})=>`
 <div class="card">
 <b>${t.name}</b>
-<p>Mukofot: 💎 ${t.reward}</p>
-<button ${t.check()?"":"disabled"} onclick="claimTask(${i})">
-${t.check()?"Mukofotni olish":"Bajarilmagan"}
-</button>
+<p>💎 ${t.reward} • ${Math.min(t.value(),t.target)}/${t.target}</p>
+<div class="track"><div style="height:100%;background:#42bce7;width:${Math.min(100,t.value()/t.target*100)}%"></div></div>
+<button ${t.value()<t.target?"disabled":""} onclick="claim(${i})">Mukofotni olish</button>
 </div>`).join(""));
 }
 
-// TEZKOR ENERGIYA
-
-let lastTap=0;
-
-function tapPower(e){
-if(Date.now()-lastTap<300)return;
-lastTap=Date.now();
-
-let reward=Math.max(5,income()*.4);
-addMoney(reward);
-state.taps++;
-
-if(state.taps%10===0)state.xp+=2;
-
-let f=document.createElement("div");
-f.className="float";
-f.textContent="+$"+fmt(reward);
-f.style.left=(e.clientX-40)+"px";
-f.style.top=(e.clientY-30)+"px";
-document.body.appendChild(f);
-
-setTimeout(()=>f.remove(),1000);
-update();
-save();
+function collectGift(){
+if(Date.now()-state.giftTime<120000)return toast("Keyingi sovg‘ani kuting!");
+state.giftTime=Date.now();
+let n=Math.max(250,income()*30);
+earn(n);state.gems+=2;
+sound("gift");toast("🎁 +$"+fmt(n)+" va 2 olmos");
+update();save();
 }
 
-// TASODIFIY SOVG‘ALAR
-
-let bonusAvailable=false;
-
-function spawnBonus(){
-if(bonusAvailable)return;
-bonusAvailable=true;
-$("bonus").style.display="block";
+function buyBoost(){
+if(!state.dev&&state.gems<3)return toast("Olmos yetarli emas!");
+if(!state.dev)state.gems-=3;
+state.boost=Math.max(Date.now(),state.boost)+300000;
+sound("gift");save();update();showShop();
 }
 
-function collectBonus(){
-if(!bonusAvailable)return;
-
-bonusAvailable=false;
-$("bonus").style.display="none";
-
-let r=Math.random();
-
-if(r<.65){
-let reward=Math.max(200,income()*30);
-addMoney(reward);
-notify("🎁 +$"+fmt(reward));
-}else if(r<.9){
-state.gems+=3;
-notify("🎁 +3 olmos!");
-}else{
-state.boostUntil=Math.max(Date.now(),state.boostUntil)+60000;
-notify("⚡ 1 daqiqalik X2 daromad!");
-}
-
-save();
-update();
-}
-
-setInterval(spawnBonus,90000);
-
-// HUDUDLAR
-
-const regions=[
-{name:"Yashil vodiy",color:0x75b74d,cost:0,need:1},
-{name:"Tog‘li o‘lka",color:0x829e76,cost:50000,need:5},
-{name:"Quyoshli cho‘l",color:0xd2b875,cost:2000000,need:10},
-{name:"Okean sohili",color:0x64aa88,cost:50000000,need:15},
-{name:"Qorli mamlakat",color:0xe2eaf0,cost:1000000000,need:20},
-{name:"Megapolis",color:0x849b86,cost:100000000000,need:30},
-{name:"Kelajak shahri",color:0x68a6a4,cost:10000000000000,need:50}
-];
-
-function openRegion(i){
-if(i!==state.region+1)return;
-
-let r=regions[i];
-
-if(companyLevel()<r.need){
-return notify("Kompaniya darajasi yetarli emas!");
-}
-
-if(!spend(r.cost))return;
-
-state.region=i;
-state.xp+=100;
-applyRegion();
-save();
-update();
-showRegions();
-}
-
-function showRegions(){
-openPanel("<h2>🌍 Hududlar</h2>"+
-regions.map((r,i)=>`
-<div class="card">
-<b>${i<=state.region?"🟢":"🔒"} ${r.name}</b>
-<p>Kompaniya: ${r.need}-daraja<br>
-${i<=state.region?"Ochilgan":"Narxi: $"+fmt(r.cost)}</p>
-${i===state.region+1?
-`<button onclick="openRegion(${i})">Hududni ochish</button>`:""}
-</div>`).join(""));
-}
-
-function prestige(){
-if(state.levels[7]<100){
-return notify("Termoyadro stansiyasi 100-daraja bo‘lishi kerak!");
-}
-
-if(!confirm("Yangidan boshlaysiz. Doimiy +50% quvvat bonusi olasiz. Davom etasizmi?"))return;
-
-let p=state.prestige+1;
-state=fresh();
-state.prestige=p;
-generateOrders();
-refreshModels();
-refreshCity();
-applyRegion();
-save();
-update();
-closePanel();
-}
-
-function fullScreen(){
-if(document.fullscreenElement){
-document.exitFullscreen?.();
-}else{
-document.documentElement.requestFullscreen?.().catch(()=>{});
-}
-}
-
-function showMenu(){
-openPanel(`
-<h2>☰ Energy Empire 3D</h2>
-
-<div class="card">
-<b>Kompaniya Lv.${companyLevel()}</b>
-<p>Jami daromad: $${fmt(state.earned)}<br>
-Buyurtmalar: ${state.orderCount}<br>
-Prestij: ${state.prestige}</p>
-</div>
-
-<div class="card">
-<button onclick="showRegions()">🌍 Hududlar</button>
-<button onclick="prestige()">👑 Yangi avlod kompaniyasi</button>
-<button onclick="fullScreen()">📱 To‘liq ekran</button>
-<button onclick="save();notify('O‘yin saqlandi')">💾 Saqlash</button>
-</div>
-
-<small>Energy Empire 3D — V3.0<br>
-Created by KHAMIDOVCCV</small>
+function showShop(){
+panel(`
+<h2>🏪 Do‘kon</h2>
+<div class="card"><b>⚡ X2 daromad</b>
+<p>5 daqiqa davomida ikki baravar daromad.</p>
+<button onclick="buyBoost()">💎 3 olmos</button></div>
+<div class="card"><b>🎁 Bepul sandiq</b>
+<p>Har 2 daqiqada sovg‘a.</p>
+<button onclick="collectGift()">Ochish</button></div>
 `);
 }
 
-// 3D GRAFIKA
+function unlockRegion(i){
+if(i!==state.region+1)return;
+let last=data.map((s,j)=>s[3]===i-1?j:-1).filter(j=>j>=0).pop();
+
+if(!state.dev&&state.levels[last]<10)
+return toast("Oldingi hududdagi oxirgi stansiya 10-daraja bo‘lsin!");
+
+if(!spend(regionCosts[i]))return;
+state.region=i;
+state.xp+=50;
+sound("build");
+refresh();
+save();update();closePanel();
+focusRegion(i);
+toast("🌍 Yangi hudud ochildi!");
+}
+
+function showMap(){
+panel("<h2>🗺️ Hududlar</h2>"+regionNames.map((n,i)=>`
+<div class="card"><b>${i<=state.region?"🟢":"☁️"} ${n}</b>
+<button ${i>state.region+1?"disabled":""} onclick="${i<=state.region?`focusRegion(${i});closePanel()`:`unlockRegion(${i})`}">
+${i<=state.region?"Hududga o‘tish":"Ochish — $"+fmt(regionCosts[i])}
+</button></div>`).join(""));
+}
+
+function developer(){
+if(state.dev){
+state.dev=false;
+}else{
+let p=prompt("Sinov rejimi kodi:");
+if(p!=="KHAMIDOVCCV6")return toast("Kod noto‘g‘ri!");
+state.dev=true;
+}
+save();update();showMenu();
+}
+
+function testFault(){
+let i=state.levels.findIndex(l=>l>0);
+state.fault[i]=true;
+state.trash[i]=true;
+sound("alarm");refresh();update();closePanel();
+}
+
+function showMenu(){
+panel(`
+<h2>⚙️ Sozlamalar</h2>
+<div class="card">
+<b>Energy Empire 3D V6.0</b>
+<p>Created by KHAMIDOVCCV</p>
+<button onclick="state.sound=!state.sound;save();showMenu()">Ovoz: ${state.sound?"Yoqilgan":"O‘chirilgan"}</button>
+<button onclick="document.documentElement.requestFullscreen?.()">To‘liq ekran</button>
+<button onclick="developer()">Developer Mode: ${state.dev?"ON":"OFF"}</button>
+${state.dev?`
+<button onclick="state.money+=1e15;state.gems+=100000;save();update()">💰 Sinov puli va olmos</button>
+<button onclick="state.region=5;state.levels=Array(14).fill(10);refresh();save();update()">🌍 Hammasini ochish</button>
+<button onclick="testFault()">⚠️ Nosozlikni sinash</button>`:""}
+<button onclick="save();toast('Saqlandi!')">💾 Saqlash</button>
+</div>`);
+}
+
+const tutorial=[
+"Xush kelibsiz! Yashil narx tugmasini bosib birinchi suv tegirmoningizni kuchaytiring.",
+"Stansiyalar avtomatik pul ishlaydi. Har bir stansiya 10-darajaga yetganda keyingisi ochiladi.",
+"Vazifalarni bajaring va olmos mukofotlarini oling.",
+"Xarita tugmasidan yangi hududlarni oching.",
+"Nosozlik va chiqindilarni bartaraf eting. Keyinchalik xodimlar bu ishlarni bajaradi."
+];
+
+function showTutorial(){
+if(state.tutorial>=tutorial.length){
+$("tutorial").style.display="none";return;
+}
+$("tutorialText").textContent=tutorial[state.tutorial];
+$("tutorial").style.display="block";
+}
+
+function nextTutorial(){
+state.tutorial++;
+save();showTutorial();
+}
+
+function update(){
+$("money").textContent=state.dev?"∞":fmt(state.money);
+$("gems").textContent=state.dev?"∞":fmt(state.gems);
+$("income").textContent="$"+fmt(income());
+$("company").textContent="Kompaniya Lv."+level()+(state.dev?" • TEST":"");
+$("progress").style.width=Math.min(100,(state.xp-40*(level()-1)**2)/(40*level()**2-40*(level()-1)**2)*100)+"%";
+let ready=tasks.filter((t,i)=>!state.claimed.includes(i)&&t.value()>=t.target).length;
+$("taskBadge").textContent=ready||"";
+$("taskBadge").className=ready?"badge":"";
+$("alert").style.display=state.fault.some(Boolean)||state.trash.some(Boolean)?"block":"none";
+}
+
+// 3D DUNYO
 
 const scene=new THREE.Scene();
+scene.background=new THREE.Color(0xaed9ee);
+scene.fog=new THREE.Fog(0xaed9ee,110,240);
 
-scene.background=new THREE.Color(0xb7ddeb);
-scene.fog=new THREE.Fog(0xb7ddeb,110,210);
-
-const camera=new THREE.PerspectiveCamera(
-42,innerWidth/innerHeight,.1,350
-);
-
-camera.position.set(36,48,54);
+const camera=new THREE.PerspectiveCamera(43,innerWidth/innerHeight,.1,600);
+camera.position.set(24,39,42);
 
 const renderer=new THREE.WebGLRenderer({antialias:true});
-
-renderer.setSize(innerWidth,innerHeight);
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
-
+renderer.setSize(innerWidth,innerHeight);
 renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-
 renderer.outputEncoding=THREE.sRGBEncoding;
-renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=1;
-
 document.body.prepend(renderer.domElement);
 
 const controls=new THREE.OrbitControls(camera,renderer.domElement);
-
 controls.enableDamping=true;
-controls.minDistance=14;
-controls.maxDistance=105;
-controls.maxPolarAngle=Math.PI/2.6;
-controls.minPolarAngle=.2;
-controls.target.set(-8,0,3);
+controls.minDistance=12;
+controls.maxDistance=95;
+controls.maxPolarAngle=Math.PI/2.5;
+controls.target.set(0,0,0);
 
-scene.add(new THREE.HemisphereLight(
-0xe9f6ff,0x637d43,.85
-));
+scene.add(new THREE.HemisphereLight(0xe5f4ff,0x698347,.8));
 
-const sun=new THREE.DirectionalLight(0xfff2db,1.25);
-
-sun.position.set(-30,45,25);
+const sun=new THREE.DirectionalLight(0xfff1d5,1.15);
+sun.position.set(-30,55,30);
 sun.castShadow=true;
 sun.shadow.mapSize.set(1024,1024);
-
 sun.shadow.camera.left=-55;
 sun.shadow.camera.right=55;
 sun.shadow.camera.top=55;
 sun.shadow.camera.bottom=-55;
-
 scene.add(sun);
+scene.add(sun.target);
 
-function mesh(g,c,x,y,z,p=scene){
-let m=new THREE.Mesh(g,
-new THREE.MeshStandardMaterial({color:c,roughness:.85})
-);
-
+function mesh(geo,color,x,y,z,p=scene){
+let m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color,roughness:.8}));
 m.position.set(x,y,z);
-m.castShadow=true;
-m.receiveShadow=true;
-p.add(m);
-return m;
+m.castShadow=true;m.receiveShadow=true;
+p.add(m);return m;
 }
 
 function box(w,h,d,c,x,y,z,p=scene){
@@ -1058,530 +589,436 @@ function cyl(a,b,h,c,x,y,z,p=scene,n=12){
 return mesh(new THREE.CylinderGeometry(a,b,h,n),c,x,y,z,p);
 }
 
-const ground=box(100,3,100,0x75b74d,0,-1.6,0);
-
-function applyRegion(){
-ground.material.color.setHex(regions[state.region].color);
+function sphere(r,c,x,y,z,p=scene){
+return mesh(new THREE.SphereGeometry(r,10,8),c,x,y,z,p);
 }
 
-applyRegion();
-
-// EGRI DARYO
-
-function riverZ(x){
-return Math.sin(x*.065)*3.5;
-}
-
-const riverWidth=7;
-
-function riverShape(width){
-let shape=new THREE.Shape();
-
-shape.moveTo(-50,riverZ(-50)-width/2);
-
-for(let x=-49;x<=50;x++){
-shape.lineTo(x,riverZ(x)-width/2);
-}
-
-for(let x=50;x>=-50;x--){
-shape.lineTo(x,riverZ(x)+width/2);
-}
-
-shape.closePath();
-return shape;
-}
-
-function riverMesh(width,color,y){
-let m=new THREE.Mesh(
-new THREE.ShapeGeometry(riverShape(width)),
-new THREE.MeshStandardMaterial({
-color,
-roughness:.5,
-side:THREE.DoubleSide
-})
-);
-
-m.rotation.x=Math.PI/2;
-m.position.y=y;
-scene.add(m);
-return m;
-}
-
-riverMesh(8.3,0xc6b48a,.02);
-riverMesh(7,0x328fc4,.045);
-
-const waves=[];
-
-for(let i=0;i<65;i++){
-let x=Math.random()*100-50;
-let offset=Math.random()*5.5-2.75;
-
-let w=box(.4+Math.random()*1.4,.015,.09,
-0xc3efff,x,.09,riverZ(x)+offset);
-
-waves.push({w,offset});
-}
-
-// TOG‘LAR
-
-let seed=341;
-
+let seed=9182;
 function rand(){
 seed=seed*16807%2147483647;
 return seed/2147483647;
 }
 
-for(let i=0;i<15;i++){
-let h=6+rand()*11;
-
-mesh(new THREE.ConeGeometry(6+rand()*5,h,6),
-0x749367,-48+i*7,h/2-1,-44);
-}
-
-// DARAXTLAR
-
-function tree(x,z){
-cyl(.13,.22,1.4,0x80563c,x,.7,z,scene,7);
-cyl(0,1.15,2.4,0x377e39,x,2,z,scene,7);
-cyl(0,.8,1.9,0x4d9b43,x,3.1,z,scene,7);
-}
-
-for(let i=0;i<115;i++){
-let x=rand()*90-45;
-let z=rand()*82-41;
-
-if(Math.abs(z-riverZ(x))<6)continue;
-if(x>24)continue;
-if(Math.abs(z+25)<3)continue;
-if(Math.abs(z-29)<3)continue;
-if(stations.some(s=>Math.hypot(x-s.x,z-s.z)<7))continue;
-
-tree(x,z);
-}
-
-// YO‘LLAR VA KO‘PRIK
-
-box(95,.06,2.8,0x69767c,0,.04,29);
-box(95,.06,2.8,0x69767c,0,.04,-25);
-box(3,.06,85,0x69767c,24,.04,0);
-
-box(3.6,.35,11,0x858f93,24,.24,riverZ(24));
-
-for(let x=-45;x<45;x+=4){
-box(1.8,.025,.1,0xe9e5d9,x,.09,29);
-box(1.8,.025,.1,0xe9e5d9,x,.09,-25);
-}
-
-for(let z=-40;z<40;z+=4){
-if(Math.abs(z-riverZ(24))<6)continue;
-box(.1,.025,1.8,0xe9e5d9,24,.09,z);
-}
-
-// SHAHAR — FAQAT QURUQLIKDA
-
-const buildings=[];
-const windows=[];
-
-for(let i=0;i<36;i++){
-
-let side=i<18?-1:1;
-let n=i%18;
-
-let x=29+(n%4)*4.5;
-let z=side*(10+Math.floor(n/4)*5.5);
-
-let g=new THREE.Group();
-
-g.position.set(x,0,z);
-scene.add(g);
-
-let h=i<4?2.5:3+rand()*6;
-
-let colors=[0xe6d6b7,0xd9e1e2,0xe4c1a1,0xc5d3d7];
-
-box(3.1,h,3.2,colors[i%4],0,h/2,0,g);
-box(3.4,.3,3.5,0x526f80,0,h+.15,0,g);
-
-box(.7,1.3,.08,0x435365,0,.65,1.63,g);
-
-for(let y=1.8;y<h-.2;y+=1.1){
-for(let a=-1;a<=1;a++){
-let w=box(.42,.55,.04,0x5295b6,a*.85,y,1.63,g);
-windows.push(w);
-}
-}
-
-buildings.push(g);
-}
-
-function refreshCity(){
-let count=cityCount();
-buildings.forEach((b,i)=>b.visible=i<count);
-}
-
-refreshCity();
-
-// MASHINALAR
-
+const world=[];
+const clouds=[];
+const models=[];
+const wheels=[];
+const trees=[];
 const cars=[];
+const birds=[];
+const waves=[];
+const labels=[];
+const rubbish=[];
+const waterfalls=[];
+
+const pos=data.map((s,i)=>{
+let r=s[3];
+let local=data.slice(0,i).filter(t=>t[3]===r).length;
+return{x:r*65-18+local*18,z:i<6?5:i<8?0:local%2?17:-17};
+});
+
+function tree(x,z,g){
+let t=new THREE.Group();
+t.position.set(x,0,z);g.add(t);
+cyl(.12,.22,1.4,0x84512d,0,.7,0,t,7);
+cyl(0,1.2,2.4,0x318b36,0,2,0,t,7);
+cyl(0,.85,1.9,0x4ca33b,0,3.2,0,t,7);
+trees.push(t);
+}
+
+for(let r=0;r<6;r++){
+let g=new THREE.Group();
+g.position.x=r*65;
+scene.add(g);world.push(g);
+
+box(65,2,64,0x83c94d,0,-1.05,0,g);
+box(65,.06,9,0xd5ad78,0,.01,0,g);
+box(65,.07,7,0x279ed2,0,.04,0,g);
+
+box(65,.08,3.5,0x646e76,0,.05,21,g);
+
+for(let x=-30;x<32;x+=5)
+box(2,.02,.12,0xfff5d7,x,.11,21,g);
+
+for(let i=0;i<20;i++){
+let x=rand()*60-30,z=rand()*56-28;
+if(Math.abs(z)<10||Math.abs(z-21)<4)continue;
+tree(x,z,g);
+}
+
+for(let i=0;i<7;i++){
+let x=-27+i*9;
+let h=5+rand()*8;
+mesh(new THREE.ConeGeometry(5+rand()*3,h,6),0x78916c,x,h/2-1,-29,g);
+}
+
+for(let i=0;i<18;i++){
+let w=box(.7+rand(),.02,.1,0xb6eaff,rand()*65-32.5,.11,rand()*5-2.5,g);
+waves.push(w);
+}
 
 for(let i=0;i<5;i++){
+let x=-25+i*12;
+let z=13;
+let h=2.5+r*.5;
+box(3.5,h,3.5,[0xe7d6a7,0xe4a27a,0xe8e5df][i%3],x,h/2,z,g);
+let roof=cyl(0,2.9,1.3,0xc9673c,x,h+.65,z,g,4);
+roof.rotation.y=Math.PI/4;
+box(.8,1.4,.06,0x526c83,x,.7,z+1.78,g);
+box(.7,.7,.06,0x5cb5dd,x-1,1.8,z+1.78,g);
+}
+
+for(let i=0;i<2;i++){
+let c=new THREE.Group();
+box(2,.6,1,[0xeac032,0x367ec6][i],0,.45,0,c);
+box(1.1,.5,.9,0x91b8cf,0,.95,0,c);
+for(let a of [-.65,.65])for(let b of [-.53,.53]){
+let w=cyl(.23,.23,.17,0x292d30,a,.24,b,c);
+w.rotation.x=Math.PI/2;
+}
+c.position.set(-25+i*28,0,21+(i?.8:-.8));
+g.add(c);cars.push({c,dir:i?1:-1});
+}
+
+// Hududlarni yopib turadigan bulutlar
+
+let fog=new THREE.Group();
+fog.position.x=r*65;
+scene.add(fog);
+clouds.push(fog);
+
+for(let j=0;j<32;j++){
+let x=rand()*65-32.5;
+let z=rand()*64-32;
+let m=sphere(5+rand()*5,0xf3f8fc,x,5+rand()*4,z,fog);
+m.castShadow=false;
+m.material.transparent=true;
+m.material.opacity=.95;
+}
+}
+
+// Xarita tashqi chekkalari
+
+for(let side of [-1,1]){
+for(let i=0;i<48;i++){
+let c=sphere(7+rand()*4,0xf3f8fc,-32+i*8,3+rand()*4,side*37);
+c.castShadow=false;
+}
+}
+
+for(let i=0;i<10;i++){
+sphere(8,0xf3f8fc,-38,4,-34+i*8);
+sphere(8,0xf3f8fc,363,4,-34+i*8);
+}
+
+// Stansiyalar
+
+data.forEach((s,i)=>{
 let g=new THREE.Group();
+g.position.set(pos[i].x,0,pos[i].z);
+scene.add(g);models.push(g);
 
-let c=[0xe0ac35,0x477fa7,0xe8e9df,0xc75c45,0x548d52][i];
+box(6,.25,5,0xc4c9b9,0,.12,0,g);
 
-box(1.6,.48,.85,c,0,.38,0,g);
-box(.8,.35,.75,0x719eb2,0,.78,0,g);
+if(i<6){
+let h=2.5+i*.4;
+box(3.5+i*.2,h,3.1,s[5],0,h/2,0,g);
 
-for(let a of [-.5,.5]){
-for(let b of [-.43,.43]){
-let wheel=cyl(.19,.19,.15,0x303438,a,.22,b,g);
-wheel.rotation.x=Math.PI/2;
-}
-}
-
-g.position.set(-45+i*18,0,29+(i%2?.7:-.7));
-
-scene.add(g);
-cars.push(g);
-}
-
-// ELEKTR USTUNLARI
-
-for(let i=0;i<9;i++){
-let x=-20+i*5;
-let z=23;
-
-cyl(.07,.13,3.5,0x777e7c,x,1.75,z);
-box(1.5,.15,.15,0x666f70,x,3.1,z);
-
-if(i<8){
-for(let a of [-.55,.55]){
-let points=[
-new THREE.Vector3(x+a,3.1,z),
-new THREE.Vector3(x+2.5+a,2.8,z),
-new THREE.Vector3(x+5+a,3.1,z)
-];
-
-let line=new THREE.Line(
-new THREE.BufferGeometry().setFromPoints(points),
-new THREE.LineBasicMaterial({color:0x495257})
-);
-
-scene.add(line);
-}
-}
-}
-
-// STANSIYALAR
-
-const models=[];
-const rotors=[];
-const labels=[];
-const smoke=[];
-
-stations.forEach((s,i)=>{
-
-let g=new THREE.Group();
-
-g.position.set(s.x,0,s.z);
-scene.add(g);
-models.push(g);
-
-box(5,.25,5,0xb8c1b5,0,.125,0,g);
-
-if(i===0){
-
-box(3.1,2.6,2.8,0xe1b37d,0,1.4,0,g);
-
-let roof=cyl(0,2.6,1.5,0xb85a39,0,3.35,0,g,4);
+let roof=cyl(0,2.8+i*.1,1.4,0xc9632c,0,h+.7,0,g,4);
 roof.rotation.y=Math.PI/4;
 
-box(.8,1.4,.08,0x654a38,0,.85,1.43,g);
-box(.75,.7,.08,0x62a8c7,-.9,1.9,1.43,g);
+box(.9,1.5,.08,0x79543c,0,.8,1.58,g);
+for(let x of [-1,1])
+box(.65,.8,.08,0x64b5dc,x,h*.65,1.58,g);
 
-let wheel=new THREE.Group();
+let count=i>=3?2:1;
 
-wheel.position.set(0,1.4,-2.5);
-g.add(wheel);
+for(let k=0;k<count;k++){
+let w=new THREE.Group();
+w.position.set(count===1?0:(k-.5)*3,1.6,-3.2);
+g.add(w);
 
-for(let z of [-.32,.32]){
-mesh(new THREE.TorusGeometry(1.55,.15,8,32),
-0x9c602e,0,0,z,wheel);
-}
+let radius=1.5+i*.12;
+let color=i<2?0xb97b36:0x9daeb4;
 
-for(let j=0;j<10;j++){
-let a=j*Math.PI/5;
+for(let z of [-.35,.35])
+mesh(new THREE.TorusGeometry(radius,.14,8,28),color,0,0,z,w);
 
-let spoke=box(.17,3,.18,0xc88c43,0,0,0,wheel);
+for(let j=0;j<8+i*2;j++){
+let a=j*Math.PI*2/(8+i*2);
+let spoke=box(.16,radius*2,.18,color,0,0,0,w);
 spoke.rotation.z=a;
-
-let paddle=box(.6,.2,.8,0xbd803a,
-Math.sin(a)*1.45,Math.cos(a)*1.45,0,wheel);
-
+let paddle=box(.65,.22,.95,i<2?0xe1a252:0x879da7,
+Math.sin(a)*radius,Math.cos(a)*radius,0,w);
 paddle.rotation.z=-a;
 }
 
-rotors.push({g:wheel,i,speed:1.4});
+wheels.push({w,i,speed:1+i*.1});
+}
 }
 
-if(i===1){
+if(i===6||i===7){
+let width=i===7?13:10;
 
-box(7,4,2.5,0xc3c9c9,0,2,0,g);
-box(7.5,.4,3,0xe5e8e5,0,4.2,0,g);
+// Suv ombori
 
-for(let j=-2;j<=2;j+=2){
-box(1.4,2.8,.15,0x58b5d8,j,1.7,1.3,g);
-box(.35,3.6,.8,0x919e9f,j+.9,1.8,1.5,g);
+box(16,2,14,0x258fc7,-9,1,0,g);
+box(width*.65,4,2.5,0xa4b1b6,0,2,-4,g);
+box(width*.65,4,2.5,0xa4b1b6,0,2,4,g);
+box(2.8,5,14,0xbcc7cc,0,2.5,0,g);
+box(3.6,.4,15,0xe1e5e4,0,5.2,0,g);
+
+for(let k=-1;k<=1;k++){
+box(.2,3,2.3,0x3b677b,1.43,1.7,k*3.5,g);
+let fall=box(3,.15,2,0x79d8ef,2.8,.25,k*3.5,g);
+waterfalls.push(fall);
+box(.5,4,.5,0x849398,0,2,k*4.2,g);
 }
 
-box(2,1.5,2,0xd28c50,2.5,.8,-2,g);
+box(4,2.4,3.5,s[5],4,1.2,5,g);
+box(4.4,.3,3.9,0x657d8b,4,2.55,5,g);
 }
 
-if(i===2){
-
+if(i===8){
 for(let k=0;k<3;k++){
-let x=(k-1)*3.2;
-
-cyl(.12,.3,7,0xe9eded,x,3.5,0,g);
-
-let r=new THREE.Group();
-
-r.position.set(x,7,.35);
-g.add(r);
+let x=(k-1)*4;
+cyl(.12,.3,8,0xf4f4ef,x,4,0,g);
+let w=new THREE.Group();
+w.position.set(x,8,.4);
+g.add(w);
 
 for(let j=0;j<3;j++){
-let blade=new THREE.Group();
-blade.rotation.z=j*Math.PI*2/3;
-r.add(blade);
-box(.32,2.9,.13,0xf3f4ee,0,1.45,0,blade);
+let b=new THREE.Group();
+b.rotation.z=j*Math.PI*2/3;
+w.add(b);
+box(.4,3.5,.15,0xffffff,0,1.75,0,b);
+}
+wheels.push({w,i,speed:1.5});
+}
 }
 
-rotors.push({g:r,i,speed:1.8});
-}
-}
-
-if(i===3){
-
-for(let a=-2;a<=2;a++){
-for(let b=-1;b<=1;b++){
-
-cyl(.08,.1,.8,0x77888d,a*1.5,.4,b*1.8,g);
-
-let p=box(1.4,.1,1.6,0x214f88,a*1.5,.95,b*1.8,g);
+if(i===9){
+for(let a=-2;a<=2;a++)for(let b=-2;b<=2;b++){
+cyl(.08,.1,1,0x71818b,a*1.6,.5,b*1.8,g);
+let p=box(1.5,.13,1.7,0x214b89,a*1.6,1,b*1.8,g);
 p.rotation.x=.35;
-
-box(.035,.015,1.4,0x86b6d7,a*1.5,.99,b*1.8,g);
-}
 }
 }
 
-if(i===4){
-
-box(5,3,4,0xb5bfc0,0,1.6,0,g);
-
-for(let a of [-1.5,1.5]){
-
-cyl(.4,.55,6.5,0xb76548,a,3.25,-1,g);
-cyl(.41,.41,.65,0xe1e2d9,a,5.7,-1,g);
-
-for(let j=0;j<3;j++){
-let p=mesh(new THREE.SphereGeometry(.4,8,6),
-0xcbd3d3,a,6.7+j*.8,-1,g);
-
-smoke.push({p,i,base:6.7,offset:j*.8});
-}
+if(i===10||i===11){
+box(6,3,5,s[5],0,1.5,0,g);
+for(let x of [-2,2]){
+cyl(.45,.6,7,0xb76749,x,3.5,-1,g);
+cyl(.46,.46,.6,0xe9e7de,x,6,-1,g);
 }
 }
 
-if(i===5){
-
-for(let a of [-1.7,1.7]){
-
-cyl(1.3,1.9,2,0xd3d9d9,a,1,0,g);
-cyl(1.1,1.3,2,0xd3d9d9,a,3,0,g);
-cyl(1.5,1.1,1.8,0xd3d9d9,a,4.9,0,g);
-}
-
-box(5,1.6,3,0x9eafb6,0,.8,2,g);
-}
-
-if(i===6){
-
-box(5,2.3,4,0xc0b5a3,0,1.2,0,g);
-
-for(let a of [-1.4,1.4]){
-cyl(.5,.5,4,0x899a9b,a,2,0,g);
-
-let pipe=box(2,.5,.5,0xc07c39,a,3.5,1,g);
-pipe.rotation.y=.5;
+if(i===12){
+for(let x of [-2,2]){
+cyl(1.3,2,2.5,0xcbd4d6,x,1.25,0,g);
+cyl(1.1,1.3,2,0xcbd4d6,x,3.5,0,g);
+cyl(1.7,1.1,2,0xcbd4d6,x,5.5,0,g);
 }
 }
 
-if(i===7){
-
-cyl(3,3,.7,0x5d7b8d,0,.35,0,g);
-
-mesh(new THREE.SphereGeometry(2.1,20,16),
-0x68c8de,0,2.5,0,g);
-
-let ring=mesh(new THREE.TorusGeometry(2.6,.18,10,32),
-0x95f4f1,0,2.5,0,g);
-
-ring.rotation.x=Math.PI/2;
-
-rotors.push({g:ring,i,speed:.7});
-
-for(let a=0;a<6;a++){
-let angle=a*Math.PI/3;
-
-cyl(.2,.3,4,0x8ca6b4,
-Math.cos(angle)*3,2,Math.sin(angle)*3,g);
+if(i===13){
+cyl(3.8,3.8,.6,0x657b90,0,.3,0,g);
+sphere(2.4,0x52d2e5,0,3,0,g);
+let w=mesh(new THREE.TorusGeometry(3,.22,10,32),0xb2ffff,0,3,0,g);
+wheels.push({w,i,speed:.8});
+for(let k=0;k<6;k++){
+let a=k*Math.PI/3;
+cyl(.2,.3,5,0xa8b9c2,Math.cos(a)*3.5,2.5,Math.sin(a)*3.5,g);
 }
 }
 
-let label=document.createElement("div");
-label.className="label";
-label.onclick=()=>showStation(i);
+let trash=new THREE.Group();
+trash.position.set(pos[i].x,.2,0);
+scene.add(trash);
+rubbish.push(trash);
 
-$("labels").appendChild(label);
-labels.push(label);
+for(let k=0;k<7;k++){
+let b=box(.35,.2,.6,[0x8c6443,0x748b55,0xb9b5aa][k%3],rand()*5-2.5,0,rand()*4-2,trash);
+b.rotation.y=rand()*6;
+}
 
+let l=document.createElement("div");
+l.className="station";
+$("labels").appendChild(l);
+labels.push(l);
 });
 
-function refreshModels(){
-models.forEach((m,i)=>{
-m.visible=state.levels[i]>0;
+// Uchayotgan qushlar
 
-let scale=1+Math.min(.45,
-Math.floor(state.levels[i]/25)*.035);
+for(let i=0;i<8;i++){
+let b=new THREE.Group();
+let left=box(.85,.045,.23,0xeeeeee,-.43,0,0,b);
+let right=box(.85,.045,.23,0xeeeeee,.43,0,0,b);
+sphere(.16,0xe7e7e7,0,0,0,b);
+scene.add(b);
+birds.push({b,left,right,phase:i*.8});
+}
 
-m.scale.setScalar(scale);
+function refresh(){
+world.forEach((g,i)=>g.visible=i<=state.region);
+clouds.forEach((g,i)=>g.visible=i>state.region);
 
-labels[i].innerHTML=state.levels[i]?
-stations[i].icon+" Lv."+state.levels[i]+
-"<br>⬆ $"+fmt(price(i)):
-"🔨 $"+fmt(price(i));
+models.forEach((g,i)=>{
+g.visible=state.levels[i]>0&&data[i][3]<=state.region;
+g.scale.setScalar(1+Math.min(.35,Math.floor(state.levels[i]/10)*.025));
+rubbish[i].visible=state.trash[i]&&g.visible;
+
+labels[i].innerHTML=`
+<strong onclick="showStation(${i})">${state.levels[i]?"$"+fmt(rate(i))+"/s":data[i][0]}</strong>
+<button onclick="upgrade(${i},event)">${state.levels[i]?"⬆":"🔨"} $${fmt(price(i))}</button>
+<small>Lv.${state.levels[i]} ${state.fault[i]?"⚠️":""}</small>`;
 });
 }
 
-refreshModels();
+function focusRegion(i){
+controls.target.set(i*65,0,0);
+camera.position.set(i*65+24,39,42);
+sun.position.set(i*65-30,55,30);
+sun.target.position.set(i*65,0,0);
+controls.update();
+}
 
-// KUN VA TUN
-
+let weather=0;
 let night=false;
 
-function changeTime(){
-night=!night;
-
-scene.background.setHex(night?0x263c59:0xb7ddeb);
-scene.fog.color.copy(scene.background);
-
-sun.intensity=night?.3:1.25;
-
-windows.forEach(w=>{
-w.material.color.setHex(night?0xffd46b:0x5295b6);
-w.material.emissive.setHex(night?0xb77a20:0x000000);
-w.material.emissiveIntensity=night?.7:0;
-});
-}
-
-setInterval(changeTime,240000);
+setInterval(()=>{
+weather=(weather+1)%4;
+$("weather").textContent=["☀️ Quyoshli","🌧️ Yomg‘ir","🌬️ Shamol","☁️ Bulutli"][weather];
+},90000);
 
 setInterval(()=>{
-weather=weatherTypes[Math.floor(Math.random()*weatherTypes.length)];
-update();
-},120000);
-
-// ANIMATSIYA
+night=!night;
+scene.background.setHex(night?0x344c69:0xaed9ee);
+scene.fog.color.copy(scene.background);
+sun.intensity=night?.25:1.15;
+},240000);
 
 const clock=new THREE.Clock();
+let time=0;
 
 function animate(){
-
 requestAnimationFrame(animate);
 
-let dt=Math.min(.1,clock.getDelta());
+let dt=Math.min(clock.getDelta(),.05);
+time+=dt;
 
-waves.forEach(({w,offset})=>{
+wheels.forEach(({w,i,speed})=>{
+if(state.levels[i]&&!state.fault[i])
+w.rotation.z+=dt*speed;
+});
+
+waves.forEach(w=>{
 w.position.x+=dt*2;
-
-if(w.position.x>49)w.position.x=-49;
-
-w.position.z=riverZ(w.position.x)+offset;
+if(w.position.x>32.5)w.position.x=-32.5;
 });
 
-rotors.forEach(r=>{
-if(state.levels[r.i]){
-r.g.rotation.z+=dt*r.speed;
-}
+trees.forEach((t,i)=>{
+t.rotation.z=Math.sin(time*1.4+i)*.025;
 });
 
-cars.forEach((c,i)=>{
-c.position.x+=dt*(i%2?2.5:-2.5);
-
-if(c.position.x>48)c.position.x=-48;
-if(c.position.x< -48)c.position.x=48;
-
-c.rotation.y=i%2?0:Math.PI;
+cars.forEach(({c,dir})=>{
+c.position.x+=dt*dir*3;
+if(c.position.x>32)c.position.x=-32;
+if(c.position.x< -32)c.position.x=32;
+c.rotation.y=dir>0?0:Math.PI;
 });
 
-smoke.forEach(({p,base})=>{
-p.position.y+=dt*.7;
-p.scale.setScalar(1+(p.position.y-base)*.25);
+birds.forEach(({b,left,right,phase})=>{
+let a=time*.17+phase;
+b.position.set(controls.target.x+Math.cos(a)*25,13+Math.sin(a*2)*2,Math.sin(a)*22);
+b.rotation.y=-a;
+left.rotation.z=Math.sin(time*8+phase)*.5;
+right.rotation.z=-left.rotation.z;
+});
 
-if(p.position.y>base+3){
-p.position.y=base;
-}
+clouds.forEach((c,i)=>{
+c.position.z=Math.sin(time*.2+i)*1.2;
+});
+
+waterfalls.forEach((w,i)=>{
+w.material.color.setHex(Math.sin(time*6+i)>0?0x8ee2f5:0x54b9e0);
 });
 
 controls.update();
 
-let placed=[];
+let used=[];
 
-stations.forEach((s,i)=>{
-
-let label=labels[i];
-
-if(!unlocked(i)){
-label.style.display="none";
-return;
+labels.forEach((l,i)=>{
+if(!available(i)){
+l.style.display="none";return;
 }
 
-let v=new THREE.Vector3(s.x,i===2?11:6,s.z);
+let v=new THREE.Vector3(pos[i].x,i<6?5:8,pos[i].z);
 v.project(camera);
 
 let x=(v.x*.5+.5)*innerWidth;
 let y=(-v.y*.5+.5)*innerHeight;
 
-if(v.z>1||x<25||x>innerWidth-25||
-y<165||y>innerHeight-130){
-
-label.style.display="none";
-return;
+if(v.z>1||x<30||x>innerWidth-30||y<140||y>innerHeight-115){
+l.style.display="none";return;
 }
 
-for(let p of placed){
-if(Math.abs(x-p.x)<105&&Math.abs(y-p.y)<55){
-y=p.y+58;
-}
+for(let p of used){
+if(Math.abs(x-p.x)<100&&Math.abs(y-p.y)<65)y=p.y+65;
 }
 
-if(y>innerHeight-130){
-label.style.display="none";
-return;
-}
+if(y>innerHeight-115){l.style.display="none";return}
 
-placed.push({x,y});
-
-label.style.display="block";
-label.style.left=x+"px";
-label.style.top=y+"px";
+used.push({x,y});
+l.style.display="block";
+l.style.left=x+"px";
+l.style.top=y+"px";
 });
 
 renderer.render(scene,camera);
-
 }
+
+let seconds=0;
+
+setInterval(()=>{
+seconds++;
+earn(income());
+
+for(let i=0;i<14;i++){
+if(!state.levels[i])continue;
+state.health[i]=Math.max(35,state.health[i]-.003);
+
+if(state.mechanics&&seconds%Math.max(5,30-state.managers*3)===0){
+state.health[i]=Math.min(100,state.health[i]+state.mechanics*5);
+if(state.health[i]>80)state.fault[i]=false;
+}
+
+if(state.cleaners&&seconds%Math.max(5,25-state.managers*3)===0&&state.trash[i]){
+state.trash[i]=false;
+state.cleaned++;
+}
+}
+
+if(seconds%120===0){
+let active=state.levels.map((l,i)=>l>0?i:-1).filter(i=>i>=0);
+let i=active[Math.floor(Math.random()*active.length)];
+
+if(i!==undefined){
+if(i<8&&Math.random()<.7){
+state.trash[i]=true;
+toast("⚠️ Daryoda chiqindi aniqlandi!");
+}else{
+state.fault[i]=true;
+toast("⚠️ Stansiyada nosozlik!");
+}
+sound("alarm");
+}
+}
+
+if(seconds%15===0)sound("bird");
+
+refresh();update();save();
+},1000);
 
 addEventListener("resize",()=>{
 camera.aspect=innerWidth/innerHeight;
@@ -1589,59 +1026,20 @@ camera.updateProjectionMatrix();
 renderer.setSize(innerWidth,innerHeight);
 });
 
-// OFLAYN DAROMAD
-
-let offline=Math.min(14400,
-Math.max(0,(Date.now()-state.last)/1000));
-
-if(offline>30){
-let reward=income()*offline*.4;
-addMoney(reward);
-notify("💰 Oflayn daromad: $"+fmt(reward));
-}
-
-save();
-
-// ASOSIY IQTISODIY TIZIM
-
-setInterval(()=>{
-
-let p=production();
-let d=demand();
-
-addMoney(income());
-
-state.sold+=Math.min(p,d)/3600;
-
-if(p>d){
-state.battery=Math.min(
-state.storage,
-state.battery+(p-d)/3600
-);
-}
-
-let active=state.orders.filter(o=>
-o.active&&!o.done&&o.progress<o.target
-);
-
-if(active.length){
-let delivery=Math.min(p,d)/active.length;
-
-active.forEach(o=>{
-o.progress=Math.min(o.target,o.progress+delivery);
-});
-}
-
-update();
-save();
-
-},1000);
-
 addEventListener("pagehide",save);
 
-update();
-animate();
+let offline=Math.min(14400,Math.max(0,(Date.now()-state.last)/1000));
+if(offline>60){
+let reward=income()*offline*.3;
+earn(reward);
+toast("Oflayn daromad: $"+fmt(reward));
+}
 
+refresh();
+update();
+showTutorial();
+animate();
+save();
 </script>
 </body>
 </html>
