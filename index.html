@@ -2,520 +2,565 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Energy Empire 3D</title>
-
 <style>
-* {
-  box-sizing: border-box;
-  -webkit-tap-highlight-color: transparent;
-}
-body {
-  margin: 0;
-  overflow: hidden;
-  font-family: Arial, sans-serif;
-  background: #c9eaff;
-  color: white;
-}
-canvas {
-  display: block;
-}
-#top {
-  position: fixed;
-  top: 15px;
-  left: 3%;
-  width: 94%;
-  display: flex;
-  justify-content: space-around;
-  background: linear-gradient(#65b5ff,#327ddd);
-  border: 3px solid #92d2ff;
-  border-radius: 16px;
-  padding: 14px 5px;
-  font-weight: bold;
-  z-index: 10;
-  text-shadow: 1px 2px #3265a5;
-}
-#progress {
-  position: fixed;
-  top: 85px;
-  left: 5%;
-  width: 90%;
-  height: 22px;
-  border: 3px solid white;
-  border-radius: 15px;
-  background: #aaa;
-  overflow: hidden;
-  z-index: 10;
-}
-#bar {
-  height: 100%;
-  background: #70d528;
-  width: 0%;
-  transition: .4s;
-}
-#progressText {
-  position: absolute;
-  inset: 0;
-  text-align: center;
-  font-size: 13px;
-  font-weight: bold;
-}
-#bottom {
-  position: fixed;
-  bottom: 22px;
-  left: 3%;
-  width: 94%;
-  display: flex;
-  justify-content: center;
-  gap: 7px;
-  z-index: 10;
-}
-button {
-  cursor: pointer;
-  border: 2px solid white;
-  border-radius: 13px;
-  padding: 12px;
-  color: white;
-  background: linear-gradient(#8bdc26,#4d9d12);
-  font-size: 16px;
-  font-weight: bold;
-  box-shadow: 0 4px #36750e;
-}
-#bottom button {
-  flex: 1;
-  padding: 10px 2px;
-  font-size: 11px;
-}
-#bottom span {
-  display: block;
-  font-size: 25px;
-  margin-bottom: 5px;
-}
-#panel {
-  display: none;
-  position: fixed;
-  left: 5%;
-  bottom: 110px;
-  width: 90%;
-  max-height: 65vh;
-  overflow: auto;
-  padding: 17px;
-  border: 4px solid white;
-  border-radius: 22px;
-  background: #edf6ff;
-  color: #23364b;
-  z-index: 20;
-  box-shadow: 0 8px 30px #0004;
-}
-#close {
-  float: right;
-  background: #ef5350;
-  box-shadow: none;
-}
-.card {
-  background: white;
-  padding: 13px;
-  margin: 10px 0;
-  border-radius: 14px;
-  border: 1px solid #ccddeb;
-}
-.card button {
-  width: 100%;
-  margin-top: 10px;
-}
-#toast {
-  position: fixed;
-  top: 125px;
-  left: 10%;
-  width: 80%;
-  text-align: center;
-  padding: 12px;
-  background: #263b50dd;
-  border-radius: 15px;
-  display: none;
-  z-index: 30;
-}
-#labels {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-}
-.label {
-  position: absolute;
-  transform: translate(-50%,-50%);
-  background: linear-gradient(#91df2b,#55a10d);
-  border: 3px solid white;
-  border-radius: 15px;
-  padding: 7px 13px;
-  font-size: 14px;
-  font-weight: bold;
-  pointer-events: auto;
-  white-space: nowrap;
-  box-shadow: 0 3px #548b29;
-}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#a9cddd;font-family:Arial,sans-serif;color:white;overflow:hidden}
+canvas{display:block}
+#top{position:fixed;top:10px;left:3%;width:94%;z-index:10;background:#173b50ee;border:2px solid #ffffff80;border-radius:18px;padding:12px;box-shadow:0 5px 20px #0003}
+.stats{display:flex;justify-content:space-between;font-weight:bold;font-size:15px}
+#info{font-size:12px;margin-top:10px;color:#bce8df}
+.track{height:9px;background:#ffffff30;border-radius:10px;margin-top:8px;overflow:hidden}
+#bar{height:100%;background:#78d958;width:0%}
+#bottom{position:fixed;bottom:12px;left:2%;width:96%;display:flex;gap:5px;z-index:20}
+button{border:0;border-radius:12px;padding:12px;background:linear-gradient(#71bc49,#398735);color:white;font-weight:bold;cursor:pointer}
+button:disabled{background:#84929a;opacity:.7}
+#bottom button{flex:1;padding:10px 2px;font-size:10px;border:2px solid #ffffff80}
+#bottom span{display:block;font-size:23px;margin-bottom:5px}
+#panel{display:none;position:fixed;bottom:95px;left:4%;width:92%;max-height:68vh;overflow:auto;background:#edf3f5;color:#18374a;border-radius:20px;padding:16px;z-index:30;box-shadow:0 8px 35px #0006}
+.card{background:white;border-radius:14px;padding:14px;margin:10px 0;border:1px solid #d5e2e8}
+.card p{font-size:13px;line-height:1.5}
+.card button{width:100%;margin-top:5px}
+#close{float:right;background:#dc5757}
+#toast{display:none;position:fixed;top:125px;left:8%;width:84%;background:#173b50ee;padding:13px;border-radius:14px;text-align:center;z-index:50}
+#labels{position:fixed;inset:0;pointer-events:none}
+.label{position:absolute;transform:translate(-50%,-50%);background:#173b50e8;border:2px solid white;border-radius:10px;padding:7px;color:white;font-size:11px;text-align:center;pointer-events:auto;white-space:nowrap}
+h2{font-size:21px;margin-top:5px}
+small{color:#607987}
 </style>
 </head>
-
 <body>
 
 <div id="top">
-  <div>💎 <span id="gems">5</span></div>
-  <div>💵 <span id="money">500</span></div>
-  <div>⚡ <span id="income">5</span>$/s</div>
+<div class="stats">
+<div>💵 <span id="money"></span></div>
+<div>💎 <span id="gems"></span></div>
+<div>⚡ <span id="power"></span></div>
 </div>
-
-<div id="progress">
-  <div id="bar"></div>
-  <div id="progressText">0%</div>
+<div id="info"></div>
+<div class="track"><div id="bar"></div></div>
 </div>
 
 <div id="labels"></div>
 <div id="toast"></div>
 
 <div id="panel">
-  <button id="close" onclick="closePanel()">✕</button>
-  <div id="content"></div>
+<button id="close" onclick="closePanel()">✕</button>
+<div id="content"></div>
 </div>
 
 <div id="bottom">
-  <button onclick="showStations()">
-    <span>⚡</span>Stansiyalar
-  </button>
-  <button onclick="showTasks()">
-    <span>🎁</span>Vazifalar
-  </button>
-  <button onclick="showManagers()">
-    <span>👷</span>Menejer
-  </button>
-  <button onclick="showMap()">
-    <span>🗺️</span>Xarita
-  </button>
-  <button onclick="showSettings()">
-    <span>⚙️</span>Sozlama
-  </button>
+<button onclick="showStations()"><span>⚡</span>Stansiya</button>
+<button onclick="showCity()"><span>🏙️</span>Shahar</button>
+<button onclick="showLab()"><span>🔬</span>Ilm-fan</button>
+<button onclick="showTasks()"><span>🎁</span>Vazifalar</button>
+<button onclick="showRegions()"><span>🌍</span>Hududlar</button>
+<button onclick="showSettings()"><span>⚙️</span>Sozlama</button>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 
 <script>
-
-const stations = [
-  {name:"Suv tegirmoni", icon:"💧", cost:100, rate:5, x:-9,z:3},
-  {name:"Gidroelektr stansiyasi",icon:"🌊",cost:1500,rate:45,x:0,z:-5},
-  {name:"Shamol stansiyasi",icon:"🌬️",cost:6000,rate:180,x:12,z:-12},
-  {name:"Quyosh stansiyasi",icon:"☀️",cost:25000,rate:750,x:16,z:7},
-  {name:"Issiqlik stansiyasi",icon:"🔥",cost:120000,rate:3500,x:-17,z:-13},
-  {name:"Atom stansiyasi",icon:"⚛️",cost:1000000,rate:25000,x:-19,z:15}
+const stations=[
+{name:"Suv tegirmoni",icon:"💧",base:150,power:2,need:0,x:-10,z:4},
+{name:"Gidroelektr stansiyasi",icon:"🌊",base:50000,power:20,need:25,x:2,z:-3},
+{name:"Shamol stansiyasi",icon:"🌬️",base:2000000,power:150,need:40,x:16,z:-13},
+{name:"Quyosh stansiyasi",icon:"☀️",base:100000000,power:900,need:50,x:16,z:10},
+{name:"Issiqlik stansiyasi",icon:"🔥",base:5000000000,power:6000,need:75,x:-19,z:-15},
+{name:"Atom stansiyasi",icon:"⚛️",base:500000000000,power:45000,need:100,x:-20,z:18}
 ];
 
-let state = {
-  money:500,
-  gems:5,
-  levels:[1,0,0,0,0,0],
-  manager:false,
-  claimed:[],
-  earned:0,
-  last:Date.now()
+const initial={
+money:500,gems:5,levels:[1,0,0,0,0,0],
+workers:[0,0,0,0,0,0],
+condition:[100,100,100,100,100,100],
+battery:0,storage:100,
+grid:1,research:0,manager:0,
+region:0,earned:0,sold:0,
+claimed:[],daily:0,last:Date.now()
 };
 
-try {
-  const saved = JSON.parse(localStorage.getItem("energyEmpireV1"));
-  if(saved) state = {...state,...saved};
-} catch(e){}
+let state=JSON.parse(JSON.stringify(initial));
 
-function income(){
-  return stations.reduce((sum,s,i)=>
-    sum+s.rate*state.levels[i],0
-  )*(state.manager?2:1);
-}
+try{
+const saved=JSON.parse(localStorage.getItem("energyEmpireV2"));
+if(saved)state={...state,...saved};
+}catch(e){}
 
-function format(n){
-  if(n>=1e9)return (n/1e9).toFixed(2)+"B";
-  if(n>=1e6)return (n/1e6).toFixed(2)+"M";
-  if(n>=1000)return (n/1000).toFixed(1)+"K";
-  return Math.floor(n).toString();
+const $=id=>document.getElementById(id);
+
+function fmt(n){
+if(n>=1e15)return(n/1e15).toFixed(2)+"Qa";
+if(n>=1e12)return(n/1e12).toFixed(2)+"T";
+if(n>=1e9)return(n/1e9).toFixed(2)+"B";
+if(n>=1e6)return(n/1e6).toFixed(2)+"M";
+if(n>=1000)return(n/1000).toFixed(1)+"K";
+return Math.floor(n).toString();
 }
 
 function save(){
-  state.last=Date.now();
-  localStorage.setItem("energyEmpireV1",JSON.stringify(state));
+state.last=Date.now();
+localStorage.setItem("energyEmpireV2",JSON.stringify(state));
+}
+
+function unlocked(i){
+return i===0||state.levels[i-1]>=stations[i].need;
+}
+
+function cost(i){
+let l=state.levels[i];
+return Math.ceil(stations[i].base*(1+l*.7)*Math.pow(1.075,l));
+}
+
+function stationPower(i){
+let l=state.levels[i];
+return stations[i].power*l*
+(1+state.workers[i]*.12)*
+(state.condition[i]/100)*
+(1+state.research*.15)*
+(1+state.manager*.2);
+}
+
+function production(){
+return stations.reduce((a,s,i)=>a+stationPower(i),0);
+}
+
+function demand(){
+return 10*Math.pow(2,state.grid-1);
+}
+
+function tariff(){
+return 1+state.region*.25;
+}
+
+function income(){
+return Math.min(production(),demand())*tariff();
 }
 
 function update(){
-  document.getElementById("money").textContent=format(state.money);
-  document.getElementById("gems").textContent=state.gems;
-  document.getElementById("income").textContent=format(income());
-
-  const progress=Math.min(100,
-    Math.floor(state.levels.reduce((a,b)=>a+b,0)/600*100)
-  );
-
-  document.getElementById("bar").style.width=progress+"%";
-  document.getElementById("progressText").textContent=progress+"%";
+$("money").textContent="$"+fmt(state.money);
+$("gems").textContent=fmt(state.gems);
+$("power").textContent=fmt(production())+" kW";
+$("info").textContent="Daromad: $"+fmt(income())+"/s | 🔋 "+fmt(state.battery)+"/"+fmt(state.storage);
+$("bar").style.width=Math.min(100,state.battery/state.storage*100)+"%";
 }
 
 let toastTimer;
 
-function notify(message){
-  const el=document.getElementById("toast");
-  el.textContent=message;
-  el.style.display="block";
-  clearTimeout(toastTimer);
-  toastTimer=setTimeout(()=>el.style.display="none",3000);
+function notify(t){
+$("toast").textContent=t;
+$("toast").style.display="block";
+clearTimeout(toastTimer);
+toastTimer=setTimeout(()=>$("toast").style.display="none",3000);
 }
 
-const offline=Math.min(7200,
-  Math.max(0,Math.floor((Date.now()-state.last)/1000))
-);
-
-if(offline>30){
-  const reward=offline*income()*0.5;
-  state.money+=reward;
-  state.earned+=reward;
-  notify("Oflayn daromad: $"+format(reward));
+function spend(n){
+if(state.money<n){
+notify("Mablag‘ yetarli emas!");
+return false;
 }
-
-function price(i){
-  return Math.ceil(stations[i].cost*Math.pow(1.17,state.levels[i]));
-}
-
-function upgrade(i){
-  if(state.levels[i]>=100){
-    notify("Maksimal daraja!");
-    return;
-  }
-  const cost=price(i);
-  if(state.money<cost){
-    notify("Mablag‘ yetarli emas!");
-    return;
-  }
-
-  state.money-=cost;
-  state.levels[i]++;
-  refreshModels();
-  update();
-  save();
-  showStations();
-  notify("Stansiya rivojlantirildi!");
+state.money-=n;
+return true;
 }
 
 function openPanel(html){
-  document.getElementById("content").innerHTML=html;
-  document.getElementById("panel").style.display="block";
+$("content").innerHTML=html;
+$("panel").style.display="block";
 }
 
 function closePanel(){
-  document.getElementById("panel").style.display="none";
+$("panel").style.display="none";
+}
+
+function upgrade(i){
+if(!unlocked(i))return notify("Avval oldingi stansiyani rivojlantiring!");
+if(state.levels[i]>=1000)return notify("Maksimal daraja!");
+if(!spend(cost(i)))return;
+state.levels[i]++;
+refreshModels();
+save();
+update();
+showStation(i);
+}
+
+function workerCost(i){
+return Math.ceil(stations[i].base*2*Math.pow(1.8,state.workers[i]));
+}
+
+function hire(i){
+if(!state.levels[i])return;
+if(state.workers[i]>=20)return notify("Ishchilar soni maksimal!");
+if(!spend(workerCost(i)))return;
+state.workers[i]++;
+save();
+update();
+showStation(i);
+}
+
+function repairCost(i){
+return Math.ceil(stations[i].base*state.levels[i]*(100-state.condition[i])*.005);
+}
+
+function repair(i){
+if(!spend(repairCost(i)))return;
+state.condition[i]=100;
+save();
+update();
+showStation(i);
+}
+
+function showStation(i){
+let s=stations[i];
+openPanel(`
+<h2>${s.icon} ${s.name}</h2>
+<div class="card">
+Daraja: <b>${state.levels[i]} / 1000</b>
+<p>Quvvat: ${fmt(stationPower(i))} kW<br>
+Uskuna holati: ${state.condition[i].toFixed(1)}%<br>
+Ishchilar: ${state.workers[i]} / 20</p>
+${unlocked(i)?
+`<button onclick="upgrade(${i})">${state.levels[i]?"Kuchaytirish":"Qurish"} — $${fmt(cost(i))}</button>`:
+`<p>🔒 Oldingi stansiya ${s.need}-darajaga yetishi kerak.</p>`}
+</div>
+${state.levels[i]?`
+<div class="card">
+<button onclick="hire(${i})">👷 Ishchi yollash — $${fmt(workerCost(i))}</button>
+<button onclick="repair(${i})">🔧 Ta’mirlash — $${fmt(repairCost(i))}</button>
+</div>`:""}
+<button onclick="showStations()">← Barcha stansiyalar</button>
+`);
 }
 
 function showStations(){
-  openPanel("<h2>⚡ Stansiyalar</h2>"+
-    stations.map((s,i)=>`
-      <div class="card">
-        <b>${s.icon} ${s.name}</b>
-        <p>Daraja: ${state.levels[i]} / 100</p>
-        Daromad: $${format(s.rate*state.levels[i])}/s
-        <button onclick="upgrade(${i})">
-          ${state.levels[i]===0?"Qurish":"Kuchaytirish"}
-          — $${format(price(i))}
-        </button>
-      </div>
-    `).join(""));
+openPanel("<h2>⚡ Elektr stansiyalari</h2>"+
+stations.map((s,i)=>`
+<div class="card">
+<b>${s.icon} ${s.name}</b>
+<p>Daraja: ${state.levels[i]}<br>
+${unlocked(i)?"Quvvat: "+fmt(stationPower(i))+" kW":"🔒 Oldingi stansiya: "+s.need+" daraja"}</p>
+<button onclick="showStation(${i})">Boshqarish</button>
+</div>`).join(""));
 }
 
-const tasks=[
-  {name:"Suv tegirmonini 5-darajaga olib chiqish",reward:3,check:()=>state.levels[0]>=5},
-  {name:"Gidroelektr stansiyasini qurish",reward:5,check:()=>state.levels[1]>=1},
-  {name:"Shamol stansiyasini qurish",reward:10,check:()=>state.levels[2]>=1},
-  {name:"$100 000 daromad olish",reward:15,check:()=>state.earned>=100000},
-  {name:"Atom stansiyasini qurish",reward:50,check:()=>state.levels[5]>=1}
-];
-
-function showTasks(){
-  openPanel("<h2>🎁 Topshiriqlar</h2>"+
-    tasks.map((t,i)=>`
-      <div class="card">
-        ${t.name}<p>💎 ${t.reward}</p>
-        <button onclick="claim(${i})">
-          ${state.claimed.includes(i)?"Olindi":t.check()?"Mukofotni olish":"Bajarilmagan"}
-        </button>
-      </div>
-    `).join(""));
+function gridCost(){
+return Math.ceil(500*Math.pow(3,state.grid-1));
 }
+
+function storageCost(){
+return Math.ceil(state.storage*5);
+}
+
+function upgradeGrid(){
+if(!spend(gridCost()))return;
+state.grid++;
+save();
+update();
+showCity();
+}
+
+function upgradeStorage(){
+if(!spend(storageCost()))return;
+state.storage*=2;
+save();
+update();
+showCity();
+}
+
+function showCity(){
+openPanel(`
+<h2>🏙️ Elektr tarmog‘i</h2>
+<div class="card">
+<b>Shahar elektr iste’moli</b>
+<p>Tarmoq darajasi: ${state.grid}<br>
+Sotish imkoniyati: ${fmt(demand())} kW<br>
+Ishlab chiqarish: ${fmt(production())} kW<br>
+Sotilgan elektr: ${fmt(state.sold)} kWh</p>
+<button onclick="upgradeGrid()">Tarmoqni kengaytirish — $${fmt(gridCost())}</button>
+</div>
+<div class="card">
+<b>🔋 Akkumulyator</b>
+<p>Sig‘im: ${fmt(state.storage)}<br>
+Zaxira: ${fmt(state.battery)}</p>
+<button onclick="upgradeStorage()">Sig‘imni oshirish — $${fmt(storageCost())}</button>
+</div>
+<div class="card">
+<b>📋 Elektr shartnomasi</b>
+<p>Shaharga elektr sotish orqali avtomatik daromad olinadi. Ortiqcha energiya akkumulyatorga yig‘iladi.</p>
+</div>`);
+}
+
+function researchCost(){
+return Math.ceil(2500*Math.pow(2.2,state.research));
+}
+
+function research(){
+if(!spend(researchCost()))return;
+state.research++;
+save();
+update();
+showLab();
+}
+
+function managerCost(){
+return 10+state.manager*5;
+}
+
+function manager(){
+if(state.gems<managerCost())return notify("Olmos yetarli emas!");
+state.gems-=managerCost();
+state.manager++;
+save();
+update();
+showLab();
+}
+
+function showLab(){
+openPanel(`
+<h2>🔬 Laboratoriya</h2>
+<div class="card">
+<b>Energiya samaradorligi</b>
+<p>Daraja: ${state.research}<br>Har daraja ishlab chiqarishga +15%</p>
+<button onclick="research()">Tadqiqot — $${fmt(researchCost())}</button>
+</div>
+<div class="card">
+<b>👨‍💼 Menejerlar</b>
+<p>Menejerlar: ${state.manager}<br>Har biri asosiy ishlab chiqarishga +20%</p>
+<button onclick="manager()">Yollash — 💎 ${managerCost()}</button>
+</div>`);
+}
+
+const tasks=[];
+
+stations.forEach((s,i)=>{
+[1,5,10,25,50,100,250,500,1000].forEach(l=>{
+tasks.push({
+name:s.name+" — "+l+" daraja",
+reward:Math.max(1,Math.floor(l/10)+i),
+check:()=>state.levels[i]>=l
+});
+});
+});
+
+[1000,10000,100000,1000000,1000000000].forEach((n,i)=>{
+tasks.push({
+name:"$"+fmt(n)+" daromad olish",
+reward:3+i*3,
+check:()=>state.earned>=n
+});
+});
 
 function claim(i){
-  if(state.claimed.includes(i)||!tasks[i].check())return;
-  state.claimed.push(i);
-  state.gems+=tasks[i].reward;
-  update();
-  save();
-  showTasks();
+if(state.claimed.includes(i)||!tasks[i].check())return;
+state.claimed.push(i);
+state.gems+=tasks[i].reward;
+save();
+update();
+showTasks();
 }
 
-function showManagers(){
-  openPanel(`
-    <h2>👷 Menejer</h2>
-    <div class="card">
-      <h3>Bosh muhandis</h3>
-      Barcha stansiyalar daromadini 2 baravar oshiradi.
-      <button onclick="hire()">
-        ${state.manager?"Yollangan":"Yollash — 💎 20"}
-      </button>
-    </div>
-  `);
+function daily(){
+if(Date.now()-state.daily<86400000)return notify("Bugungi sovg‘a olingan!");
+state.daily=Date.now();
+state.gems+=3;
+state.money+=income()*60;
+save();
+update();
+showTasks();
 }
 
-function hire(){
-  if(state.manager)return;
-  if(state.gems<20)return notify("Olmos yetarli emas!");
-  state.gems-=20;
-  state.manager=true;
-  update();
-  save();
-  showManagers();
+function showTasks(){
+openPanel(`
+<h2>🎁 Topshiriqlar</h2>
+<div class="card">
+<b>Kunlik sovg‘a</b>
+<button onclick="daily()">Sovg‘ani olish</button>
+</div>`+
+tasks.map((t,i)=>({t,i}))
+.filter(({i})=>!state.claimed.includes(i))
+.sort((a,b)=>Number(b.t.check())-Number(a.t.check()))
+.slice(0,15)
+.map(({t,i})=>`
+<div class="card">
+${t.name}<p>💎 ${t.reward}</p>
+<button ${t.check()?"":"disabled"} onclick="claim(${i})">${t.check()?"Mukofotni olish":"Bajarilmagan"}</button>
+</div>`).join(""));
 }
 
-function showMap(){
-  openPanel(`
-    <h2>🗺️ Hududlar</h2>
-    <div class="card">🟢 Yashil vodiy — ochilgan</div>
-    <div class="card">🔒 Tog‘li hudud — keyingi versiyada</div>
-    <div class="card">🔒 Cho‘l hududi — keyingi versiyada</div>
-  `);
+const regions=[
+"Yashil vodiy","Tog‘li hudud","Quyoshli cho‘l",
+"Sanoat shahri","Dengiz sohili","Qorli hudud","Megapolis"
+];
+
+function regionCost(i){
+return 100000*Math.pow(30,i-1);
+}
+
+function openRegion(i){
+if(i!==state.region+1)return;
+if(state.levels[0]<i*25)return notify("Suv tegirmoni "+i*25+"-daraja bo‘lishi kerak!");
+if(!spend(regionCost(i)))return;
+state.region=i;
+save();
+update();
+applyRegion();
+showRegions();
+}
+
+function showRegions(){
+openPanel("<h2>🌍 Hududlar</h2>"+
+regions.map((r,i)=>`
+<div class="card">
+<b>${i<=state.region?"🟢":"🔒"} ${r}</b>
+<p>${i<=state.region?"Ochilgan":"Narxi: $"+fmt(regionCost(i))}</p>
+${i===state.region+1?`<button onclick="openRegion(${i})">Hududni ochish</button>`:""}
+</div>`).join(""));
 }
 
 function showSettings(){
-  openPanel(`
-    <h2>⚙️ Sozlamalar</h2>
-    <div class="card">Energy Empire 3D — v1.0</div>
-    <button onclick="save();notify('O‘yin saqlandi')">Saqlash</button>
-    <p>Created by KHAMIDOVCCV</p>
-  `);
+openPanel(`
+<h2>⚙️ Sozlamalar</h2>
+<div class="card">
+<b>Energy Empire 3D — V2.0</b>
+<p>Jami daromad: $${fmt(state.earned)}</p>
+<button onclick="save();notify('O‘yin saqlandi')">Saqlash</button>
+</div>
+<p>Created by KHAMIDOVCCV</p>`);
 }
 
 // 3D GRAFIKA
 
 const scene=new THREE.Scene();
-scene.background=new THREE.Color(0xc9eaff);
-scene.fog=new THREE.Fog(0xc9eaff,70,160);
+scene.background=new THREE.Color(0xb6d8e5);
+scene.fog=new THREE.Fog(0xb6d8e5,90,180);
 
-const camera=new THREE.PerspectiveCamera(
-  45,innerWidth/innerHeight,0.1,300
-);
-
-camera.position.set(38,38,48);
+const camera=new THREE.PerspectiveCamera(43,innerWidth/innerHeight,.1,300);
+camera.position.set(35,42,48);
 
 const renderer=new THREE.WebGLRenderer({antialias:true});
 renderer.setSize(innerWidth,innerHeight);
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
 renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 document.body.prepend(renderer.domElement);
 
 const controls=new THREE.OrbitControls(camera,renderer.domElement);
 controls.enableDamping=true;
-controls.minDistance=15;
-controls.maxDistance=95;
+controls.minDistance=14;
+controls.maxDistance=100;
 controls.maxPolarAngle=Math.PI/2.3;
-controls.target.set(0,0,0);
 
-scene.add(new THREE.HemisphereLight(0xffffff,0x71913d,1.5));
+scene.add(new THREE.HemisphereLight(0xffffff,0x667c4e,1.1));
 
-const sun=new THREE.DirectionalLight(0xffffff,1.5);
-sun.position.set(20,40,15);
+const sun=new THREE.DirectionalLight(0xfff0d4,1.5);
+sun.position.set(-25,45,25);
 sun.castShadow=true;
 sun.shadow.mapSize.set(1024,1024);
-sun.shadow.camera.left=-40;
-sun.shadow.camera.right=40;
-sun.shadow.camera.top=40;
-sun.shadow.camera.bottom=-40;
+sun.shadow.camera.left=-45;
+sun.shadow.camera.right=45;
+sun.shadow.camera.top=45;
+sun.shadow.camera.bottom=-45;
 scene.add(sun);
 
-function box(w,h,d,color,x,y,z,parent=scene){
-  const mesh=new THREE.Mesh(
-    new THREE.BoxGeometry(w,h,d),
-    new THREE.MeshStandardMaterial({color})
-  );
-  mesh.position.set(x,y,z);
-  mesh.castShadow=true;
-  mesh.receiveShadow=true;
-  parent.add(mesh);
-  return mesh;
+function mesh(g,c,x,y,z,parent=scene){
+const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:c}));
+m.position.set(x,y,z);
+m.castShadow=true;
+m.receiveShadow=true;
+parent.add(m);
+return m;
 }
 
-function cylinder(rt,rb,h,color,x,y,z,parent=scene){
-  const mesh=new THREE.Mesh(
-    new THREE.CylinderGeometry(rt,rb,h,20),
-    new THREE.MeshStandardMaterial({color})
-  );
-  mesh.position.set(x,y,z);
-  mesh.castShadow=true;
-  parent.add(mesh);
-  return mesh;
+function box(w,h,d,c,x,y,z,p=scene){
+return mesh(new THREE.BoxGeometry(w,h,d),c,x,y,z,p);
 }
 
-box(85,1,85,0x96df50,0,-0.6,0);
+function cyl(a,b,h,c,x,y,z,p=scene){
+return mesh(new THREE.CylinderGeometry(a,b,h,12),c,x,y,z,p);
+}
+
+const ground=box(86,2,86,0x789e51,0,-1.1,0);
+
+function applyRegion(){
+const colors=[0x789e51,0x829477,0xcbb77b,0x88918a,0x79a68e,0xdde9ef,0x788e83];
+ground.material.color.setHex(colors[state.region]);
+}
+
+applyRegion();
 
 // Daryo
 
-box(85,.12,6,0x329fe0,0,.02,0);
+box(86,.1,7,0x438eb5,0,.01,0);
+box(86,.12,.7,0xb6ac87,0,.02,-3.8);
+box(86,.12,.7,0xb6ac87,0,.02,3.8);
 
 const waves=[];
 
-for(let i=0;i<65;i++){
-  const wave=box(
-    .3+Math.random()*1.3,.025,.1,
-    0xbcefff,
-    Math.random()*84-42,.11,
-    Math.random()*5-2.5
-  );
-  waves.push(wave);
+for(let i=0;i<70;i++){
+waves.push(box(.5+Math.random()*1.6,.015,.08,0x99cddd,
+Math.random()*84-42,.09,Math.random()*6-3));
+}
+
+// Tog‘lar
+
+for(let i=0;i<13;i++){
+let h=5+Math.random()*10;
+mesh(new THREE.ConeGeometry(5+Math.random()*4,h,5),
+0x82956f,i*7-42,h/2-1,-38);
 }
 
 // Daraxtlar
 
-let seed=29;
-
-function random(){
-  seed=(seed*16807)%2147483647;
-  return seed/2147483647;
-}
-
-for(let i=0;i<90;i++){
-  const x=random()*78-39;
-  const z=random()*78-39;
-
-  if(Math.abs(z)<5)continue;
-  if(stations.some(s=>Math.hypot(x-s.x,z-s.z)<6))continue;
-
-  cylinder(.15,.22,1.5,0x986038,x,.75,z);
-  cylinder(0,1.1,2.2,0x459c35,x,2,z);
-  cylinder(0,.8,1.8,0x67b83d,x,3,z);
+for(let i=0;i<100;i++){
+let x=Math.random()*78-39;
+let z=Math.random()*72-36;
+if(Math.abs(z)<5)continue;
+if(stations.some(s=>Math.hypot(x-s.x,z-s.z)<6))continue;
+if(x>23||Math.abs(z+23)<3)continue;
+cyl(.12,.22,1.3,0x826047,x,.65,z);
+cyl(0,1,2,0x3d7846,x,1.9,z);
+cyl(0,.7,1.6,0x538d4c,x,2.9,z);
 }
 
 // Yo‘llar
 
-box(65,.05,2.5,0x777f85,0,.03,-20);
-box(2.5,.05,38,0x777f85,26,.03,0);
+box(75,.05,2.8,0x626d71,0,.03,-23);
+box(2.8,.05,55,0x626d71,25,.03,0);
+box(3.4,.4,9,0x7d8588,25,.2,0);
 
-for(let i=-30;i<30;i+=4){
-  box(1.8,.02,.12,0xffffff,i,.07,-20);
+for(let i=-35;i<35;i+=4){
+box(1.8,.02,.09,0xffffff,i,.07,-23);
 }
 
 // Shahar
 
-for(let i=0;i<12;i++){
-  const x=27+(i%3)*4;
-  const z=-15+Math.floor(i/3)*5;
-  const h=2+random()*4;
+for(let i=0;i<16;i++){
+let x=30+(i%3)*3.6;
+let z=-17+Math.floor(i/3)*5;
+let h=2+Math.random()*5;
 
-  box(2.5,h,2.5,0xe8e5d8,x,h/2,z);
-  box(2.8,.3,2.8,0x536d91,x,h+.15,z);
+box(2.6,h,2.7,0xd5d6cc,x,h/2,z);
+box(2.8,.25,2.9,0x647783,x,h+.12,z);
 
-  for(let y=1;y<h;y+=1){
-    box(.5,.5,.03,0x56b7ed,x-.6,y,z+1.27);
-    box(.5,.5,.03,0x56b7ed,x+.6,y,z+1.27);
-  }
+for(let y=.8;y<h-.2;y+=.9){
+for(let a=-.7;a<=.7;a+=.7){
+box(.35,.42,.04,0x6aafce,x+a,y,z+1.37);
+}
+}
+}
+
+// Mashinalar
+
+const cars=[];
+
+for(let i=0;i<4;i++){
+let g=new THREE.Group();
+box(1.4,.45,.7,[0xe7b83e,0x477ea9,0xe8e8e8,0xc04c43][i],0,.35,0,g);
+box(.65,.35,.65,0x86a5b5,0,.72,0,g);
+scene.add(g);
+g.position.set(-35+i*15,0,-23+(i%2?.7:-.7));
+cars.push(g);
 }
 
 // Stansiyalar
@@ -525,140 +570,191 @@ const rotors=[];
 const labels=[];
 
 stations.forEach((s,i)=>{
-  const group=new THREE.Group();
-  group.position.set(s.x,0,s.z);
-  scene.add(group);
-  models.push(group);
+let g=new THREE.Group();
+g.position.set(s.x,0,s.z);
+scene.add(g);
+models.push(g);
 
-  box(5,.25,5,0xc4c6bc,0,.1,0,group);
+box(5,.3,5,0xc1c5b8,0,.15,0,g);
 
-  if(i===0){
-    box(2.8,2.5,2.5,0xe88948,0,1.4,0,group);
-    box(3.1,.35,2.8,0xd95030,0,2.8,0,group);
-    box(.8,1.4,.08,0x30465b,0,.8,1.28,group);
-    box(.7,.7,.08,0x5dcaff,-.9,1.8,1.28,group);
+if(i===0){
+box(3,2.7,2.8,0xd4b28b,0,1.5,0,g);
+let roof=mesh(new THREE.CylinderGeometry(0,2.6,1.5,4),
+0x9d513c,0,3.5,0,g);
+roof.rotation.y=Math.PI/4;
+box(.7,1.5,.1,0x694b38,0,.9,1.45,g);
+box(.7,.7,.1,0x75b9d5,-.9,1.9,1.45,g);
 
-    const wheel=new THREE.Group();
-    wheel.position.set(0,1.25,-2.4);
-    group.add(wheel);
+let w=new THREE.Group();
+w.position.set(0,1.4,-2.2);
+g.add(w);
 
-    const ring=new THREE.Mesh(
-      new THREE.TorusGeometry(1.55,.16,8,32),
-      new THREE.MeshStandardMaterial({color:0xc97b28})
-    );
-    wheel.add(ring);
+mesh(new THREE.TorusGeometry(1.6,.15,8,32),0x916038,0,0,0,w);
 
-    for(let j=0;j<8;j++){
-      const a=j*Math.PI/4;
-      const spoke=box(.18,3,.2,0xe49a3d,0,0,0,wheel);
-      spoke.rotation.z=a;
-    }
-    rotors.push({mesh:wheel,axis:"z",speed:1.2});
-  }
+for(let j=0;j<12;j++){
+let a=j*Math.PI/6;
+let b=box(.17,3.1,.18,0xbc8b52,0,0,0,w);
+b.rotation.z=a;
+let p=box(.6,.22,.65,0x9b6a3e,Math.sin(a)*1.5,Math.cos(a)*1.5,0,w);
+p.rotation.z=-a;
+}
+rotors.push({g:w,i,speed:1});
+}
 
-  if(i===1){
-    box(6,4,2,0xbfc5c7,0,2,0,group);
-    box(3.5,3,.1,0x5bc9ff,0,1.7,1.05,group);
-    box(6,.3,2.3,0xeeeeee,0,4.1,0,group);
-  }
+if(i===1){
+box(7,4,2.3,0xb9c1c3,0,2,0,g);
+box(7.4,.35,2.7,0xe0e4df,0,4.2,0,g);
+for(let j=-2;j<=2;j+=2){
+box(1.4,2.8,.1,0x5da9c6,j,1.6,1.2,g);
+box(.3,3.8,.5,0x939d9f,j+.9,2,1.4,g);
+}
+}
 
-  if(i===2){
-    cylinder(.12,.3,6,0xf2f2f2,0,3,0,group);
+if(i===2){
+cyl(.12,.3,7,0xe5e9e6,0,3.5,0,g);
+box(.6,.5,.9,0xc4cdd1,0,7,0,g);
+let r=new THREE.Group();
+r.position.set(0,7,.6);
+g.add(r);
+for(let j=0;j<3;j++){
+let b=new THREE.Group();
+b.rotation.z=j*Math.PI*2/3;
+r.add(b);
+box(.4,3.2,.14,0xf4f5ef,0,1.6,0,b);
+}
+rotors.push({g:r,i,speed:1.7});
+}
 
-    const rotor=new THREE.Group();
-    rotor.position.set(0,6,.3);
-    group.add(rotor);
+if(i===3){
+for(let a=-1;a<=1;a++){
+for(let b=-1;b<=1;b++){
+cyl(.07,.1,.7,0x777e82,a*1.5,.35,b*1.5,g);
+let p=box(1.35,.09,1.3,0x254d79,a*1.5,.85,b*1.5,g);
+p.rotation.x=.3;
+}
+}
+}
 
-    for(let j=0;j<3;j++){
-      const blade=new THREE.Group();
-      blade.rotation.z=j*Math.PI*2/3;
-      rotor.add(blade);
-      box(.35,2.7,.15,0xffffff,0,1.35,0,blade);
-    }
-    rotors.push({mesh:rotor,axis:"z",speed:1.8});
-  }
+if(i===4){
+box(4.6,2.8,3.8,0xa7b2b4,0,1.5,0,g);
+for(let j=-1;j<=1;j+=2){
+cyl(.35,.45,6,0xa65f48,j*1.3,3,-1,g);
+cyl(.36,.36,.6,0xe0ddd3,j*1.3,5, -1,g);
+}
+}
 
-  if(i===3){
-    for(let j=0;j<3;j++){
-      cylinder(.1,.1,1,0x777777,j*1.5-1.5,.5,0,group);
-      const panel=box(1.35,.12,2.8,0x164a92,j*1.5-1.5,1.2,0,group);
-      panel.rotation.x=.35;
-    }
-  }
+if(i===5){
+for(let j=-1;j<=1;j+=2){
+cyl(1.3,1.8,2,0xcbd1d2,j*1.6,1,0,g);
+cyl(1.1,1.3,2,0xcbd1d2,j*1.6,3,0,g);
+cyl(1.5,1.1,1.6,0xcbd1d2,j*1.6,4.8,0,g);
+}
+box(5,1.3,3,0xa8b6bd,0,.65,2,g);
+}
 
-  if(i===4){
-    box(4,2.5,3.5,0xb1b6ba,0,1.4,0,group);
-    cylinder(.35,.45,5,0xbd6046,-1.3,2.5,-1,group);
-    cylinder(.35,.45,6,0xbd6046,1.3,3,-1,group);
-  }
-
-  if(i===5){
-    cylinder(1.2,1.8,4.5,0xd5d9dc,-1.3,2.25,0,group);
-    cylinder(1.2,1.8,4.5,0xd5d9dc,1.8,2.25,0,group);
-    box(5,1.3,3,0xaab4bd,0,.65,1,group);
-  }
-
-  const label=document.createElement("div");
-  label.className="label";
-  label.onclick=showStations;
-  document.getElementById("labels").appendChild(label);
-  labels.push(label);
+let label=document.createElement("div");
+label.className="label";
+label.onclick=()=>showStation(i);
+$("labels").appendChild(label);
+labels.push(label);
 });
 
 function refreshModels(){
-  models.forEach((m,i)=>{
-    m.visible=state.levels[i]>0;
-    labels[i].textContent=state.levels[i]>0
-      ?"⬆ $"+format(price(i))
-      :"🔒 $"+format(price(i));
-  });
+models.forEach((m,i)=>{
+m.visible=state.levels[i]>0;
+let scale=1+Math.min(.5,Math.floor(state.levels[i]/25)*.025);
+m.scale.setScalar(scale);
+labels[i].innerHTML=state.levels[i]?
+stations[i].icon+" Lv."+state.levels[i]+"<br>$"+fmt(cost(i)):
+"🔒 "+stations[i].name;
+});
 }
 
 refreshModels();
 
-function animate(){
-  requestAnimationFrame(animate);
-
-  const dt=clock.getDelta();
-
-  waves.forEach(w=>{
-    w.position.x+=dt*2;
-    if(w.position.x>42)w.position.x=-42;
-  });
-
-  rotors.forEach(r=>{
-    r.mesh.rotation[r.axis]+=dt*r.speed;
-  });
-
-  controls.update();
-
-  stations.forEach((s,i)=>{
-    const v=new THREE.Vector3(s.x,7,s.z);
-    v.project(camera);
-    labels[i].style.left=(v.x*.5+.5)*innerWidth+"px";
-    labels[i].style.top=(-v.y*.5+.5)*innerHeight+"px";
-    labels[i].style.display=
-      v.z>1||Math.abs(v.x)>1||Math.abs(v.y)>1
-      ?"none":"block";
-  });
-
-  renderer.render(scene,camera);
-}
-
 const clock=new THREE.Clock();
 
-addEventListener("resize",()=>{
-  camera.aspect=innerWidth/innerHeight;
-  camera.updateProjectionMatrix();
-  renderer.setSize(innerWidth,innerHeight);
+function animate(){
+requestAnimationFrame(animate);
+let dt=Math.min(.1,clock.getDelta());
+
+waves.forEach(w=>{
+w.position.x+=dt*1.7;
+if(w.position.x>42)w.position.x=-42;
 });
 
+rotors.forEach(r=>{
+if(state.levels[r.i])r.g.rotation.z+=dt*r.speed;
+});
+
+cars.forEach((c,i)=>{
+c.position.x+=dt*(i%2?2:-2);
+if(c.position.x>36)c.position.x=-36;
+if(c.position.x< -36)c.position.x=36;
+});
+
+controls.update();
+
+stations.forEach((s,i)=>{
+let v=new THREE.Vector3(s.x,i===2?11:6,s.z);
+v.project(camera);
+labels[i].style.left=(v.x*.5+.5)*innerWidth+"px";
+labels[i].style.top=(-v.y*.5+.5)*innerHeight+"px";
+labels[i].style.display=
+(!unlocked(i)&&!state.levels[i])||
+Math.abs(v.x)>.95||Math.abs(v.y)>.8||v.z>1?
+"none":"block";
+});
+
+renderer.render(scene,camera);
+}
+
+addEventListener("resize",()=>{
+camera.aspect=innerWidth/innerHeight;
+camera.updateProjectionMatrix();
+renderer.setSize(innerWidth,innerHeight);
+});
+
+// Oflayn daromad
+
+let offline=Math.min(3600,Math.max(0,(Date.now()-state.last)/1000));
+
+if(offline>60){
+let reward=income()*offline*.2;
+state.money+=reward;
+state.earned+=reward;
+notify("Oflayn daromad: $"+fmt(reward));
+}
+
+save();
+
+// Iqtisodiy tizim
+
 setInterval(()=>{
-  const amount=income();
-  state.money+=amount;
-  state.earned+=amount;
-  update();
-  save();
+let p=production();
+let d=demand();
+let sold=Math.min(p,d);
+
+if(p>d){
+state.battery=Math.min(state.storage,state.battery+(p-d)/3600);
+}else{
+let extra=Math.min(state.battery*3600,d-p);
+sold+=extra;
+state.battery-=extra/3600;
+}
+
+let profit=sold*tariff();
+
+state.money+=profit;
+state.earned+=profit;
+state.sold+=sold/3600;
+
+state.condition=state.condition.map((c,i)=>
+state.levels[i]?Math.max(50,c-.002):c
+);
+
+update();
+save();
 },1000);
 
 addEventListener("pagehide",save);
