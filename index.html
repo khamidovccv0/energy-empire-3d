@@ -2931,3 +2931,41 @@ toast("⚡ Energy Empire V10");
 })();
 </script>
 
+<script>
+(function fixWaterV10(){
+
+    [6,7].forEach(i=>{
+
+        const g = models[i];
+
+        g.children.forEach(o=>{
+
+            if(!o.isMesh) return;
+
+            if(o.geometry.type==="ShapeGeometry"){
+
+                o.position.y += 0.12;
+
+                o.material = o.material.clone();
+
+                o.material.polygonOffset = true;
+                o.material.polygonOffsetFactor = -2;
+                o.material.polygonOffsetUnits = -2;
+
+                o.material.needsUpdate = true;
+
+                o.renderOrder = 2;
+            }
+
+            if(o.geometry.type==="ExtrudeGeometry"){
+
+                o.position.y -= 0.08;
+            }
+        });
+    });
+
+    toast("💧 Suv grafikasi tuzatildi");
+
+})();
+</script>
+
