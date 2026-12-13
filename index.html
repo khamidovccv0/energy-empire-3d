@@ -2965,7 +2965,61 @@ toast("⚡ Energy Empire V10");
     });
 
     toast("💧 Suv grafikasi tuzatildi");
+   
 
 })();
 </script>
+<script>
+(function landscapeV11(){
+
+    // Tog‘larni pasaytirish
+    world.forEach(g=>{
+        g.children.forEach(o=>{
+            if(!o.isMesh)return;
+
+            if(
+                o.geometry.type==="IcosahedronGeometry"
+                && o.position.z < -24
+            ){
+                o.scale.y *= .48;
+                o.position.y *= .48;
+                o.material.color.setHex(0x65834b);
+            }
+        });
+    });
+
+    // GES qirg‘oqlaridagi katta toshlar
+    [6,7].forEach(i=>{
+        models[i].children.forEach(o=>{
+            if(!o.isMesh)return;
+
+            if(o.geometry.type==="DodecahedronGeometry"){
+                o.scale.x *= .65;
+                o.scale.y *= .55;
+                o.scale.z *= .65;
+
+                o.material.color.setHex(
+                    [0x777d70,0x92968a,0x656e62]
+                    [Math.floor(rand()*3)]
+                );
+            }
+        });
+    });
+
+    // Yoritishni tabiiylashtirish
+    scene.traverse(o=>{
+        if(o.isHemisphereLight){
+            o.intensity=.55;
+        }
+    });
+
+    sun.intensity=.85;
+
+    document.title="Energy Empire 3D V11";
+
+    toast("🌿 Tabiat grafikasi yangilandi");
+
+})();
+</script>
+
 
