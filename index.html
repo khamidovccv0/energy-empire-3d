@@ -3,46 +3,282 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
-<title>Energy Empire 3D V6</title>
-
+<title>Energy Empire 3D V12</title>
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;overflow:hidden;font-family:Arial,sans-serif;background:#a9d9ef;color:white}
-canvas{display:block;touch-action:none}
-button{cursor:pointer;font-weight:900;font-family:inherit;color:white;border:3px solid #fff;border-radius:13px;background:linear-gradient(#a4df38,#4b9c20);box-shadow:0 4px #39771e;padding:10px}
-button:active{transform:translateY(3px);box-shadow:none}
-button:disabled{background:#999;box-shadow:none}
-#top{position:fixed;top:15px;left:3%;width:94%;z-index:20;background:linear-gradient(#68baff,#3588db);border:3px solid #a9dbff;border-radius:17px;padding:12px;box-shadow:0 4px #246cb3}
-.stats{display:flex;justify-content:space-between;font-weight:900;font-size:15px;text-shadow:0 2px #2865a0}
-.track{height:13px;background:#cbdbe8;border:2px solid white;border-radius:20px;overflow:hidden;margin-top:12px}
-#progress{height:100%;background:linear-gradient(90deg,#59b92f,#a7df36)}
-#bottom{position:fixed;bottom:20px;left:2%;width:96%;display:flex;gap:5px;z-index:30}
-#bottom button{flex:1;padding:7px 0;font-size:10px}
-#bottom span{display:block;font-size:25px;margin-bottom:4px}
-#labels{position:fixed;inset:0;pointer-events:none;z-index:10}
-.station{position:absolute;transform:translate(-50%,-50%);text-align:center;pointer-events:auto;white-space:nowrap}
-.station strong{display:block;font-size:15px;text-shadow:0 2px 3px #253c22}
-.station button{padding:6px 12px;font-size:13px}
-.station small{display:block;color:white;text-shadow:0 2px #263c24}
-#panel{display:none;position:fixed;left:4%;width:92%;top:18%;max-height:68%;overflow:auto;background:#d9efff;border:6px solid white;border-radius:30px;color:#245b9a;z-index:50;padding:17px;box-shadow:0 10px 50px #0005}
-#panel h2{font-size:24px;margin:5px 0 18px}
-.card{background:white;border-radius:15px;margin:10px 0;padding:13px;border:2px solid #bdddf6}
-.card p{font-size:13px;line-height:1.6;color:#436780}
-.card button{width:100%;margin-top:7px}
-#close{float:right;background:#e65353;box-shadow:0 3px #aa3333}
-#toast{display:none;position:fixed;top:130px;left:7%;width:86%;background:#214b70ed;border:2px solid white;border-radius:16px;text-align:center;padding:14px;z-index:80}
-#weather{position:fixed;top:100px;left:12px;background:#3975a4bb;border-radius:12px;padding:8px;z-index:20;font-size:12px}
-#gift{position:fixed;left:12px;bottom:180px;z-index:20;font-size:30px;background:#ffb936}
-#alert{display:none;position:fixed;right:12px;top:100px;background:#e84738;z-index:30;animation:pulse .7s infinite alternate}
-@keyframes pulse{to{transform:scale(1.08)}}
-#tutorial{display:none;position:fixed;bottom:115px;left:5%;width:90%;background:#fff;color:#244f7a;border:4px solid #69aaff;border-radius:20px;padding:15px;z-index:90;box-shadow:0 6px 25px #0004}
-#tutorial button{width:100%;margin-top:10px}
-.float{position:fixed;font-size:23px;font-weight:900;color:#fff;text-shadow:0 2px 3px #315b20;pointer-events:none;z-index:100;animation:fly 1s forwards}
-@keyframes fly{to{transform:translateY(-80px);opacity:0}}
-.badge{background:#ef3434;border-radius:50%;padding:3px 6px;font-size:11px}
+*{
+box-sizing:border-box;
+-webkit-tap-highlight-color:transparent;
+}
+body{
+margin:0;
+overflow:hidden;
+font-family:Arial,sans-serif;
+background:#9acde6;
+color:white;
+}
+canvas{
+display:block;
+touch-action:none;
+}
+button{
+cursor:pointer;
+font-family:inherit;
+font-weight:800;
+color:white;
+background:linear-gradient(#82cb45,#398b35);
+border:1px solid #b9e69c;
+border-radius:12px;
+padding:11px;
+box-shadow:0 3px #245e29;
+}
+button:active{
+transform:translateY(2px);
+box-shadow:none;
+}
+button:disabled{
+background:#71808a;
+border-color:#8d969d;
+box-shadow:none;
+opacity:.65;
+}
+#top{
+position:fixed;
+top:12px;
+left:3%;
+width:94%;
+padding:14px;
+background:linear-gradient(135deg,#173e52f5,#245d70f5);
+border:1px solid #ffffff66;
+border-radius:20px;
+z-index:20;
+box-shadow:0 5px 18px #0003;
+}
+.stats{
+display:flex;
+justify-content:space-between;
+gap:8px;
+font-size:15px;
+font-weight:900;
+}
+.track{
+height:9px;
+background:#102f42;
+border-radius:20px;
+overflow:hidden;
+margin:12px 0 7px;
+}
+#progress{
+height:100%;
+background:linear-gradient(90deg,#5cce61,#e0e75a);
+transition:width .3s;
+}
+#company{
+font-size:11px;
+color:#cbe6f0;
+}
+#weather{
+position:fixed;
+top:110px;
+left:12px;
+padding:8px 12px;
+background:#183d53dc;
+border-radius:12px;
+font-size:12px;
+z-index:20;
+}
+#regionName{
+position:fixed;
+top:150px;
+left:50%;
+transform:translateX(-50%);
+background:#183d53c9;
+padding:8px 15px;
+border-radius:20px;
+font-size:12px;
+white-space:nowrap;
+z-index:15;
+}
+#bottom{
+position:fixed;
+bottom:15px;
+left:2%;
+width:96%;
+display:flex;
+gap:4px;
+padding:6px;
+background:#15384deb;
+border:1px solid #ffffff55;
+border-radius:18px;
+z-index:30;
+}
+#bottom button{
+flex:1;
+min-width:0;
+padding:9px 0;
+font-size:9px;
+border-radius:10px;
+}
+#bottom span{
+display:block;
+font-size:23px;
+margin-bottom:4px;
+}
+#labels{
+position:fixed;
+inset:0;
+pointer-events:none;
+z-index:10;
+}
+.station{
+position:absolute;
+transform:translate(-50%,-50%);
+text-align:center;
+background:#17394be8;
+border:1px solid #ffffff77;
+border-radius:12px;
+padding:7px;
+width:122px;
+pointer-events:auto;
+box-shadow:0 4px 12px #0003;
+}
+.station strong{
+display:block;
+font-size:12px;
+margin-bottom:5px;
+cursor:pointer;
+}
+.station small{
+display:block;
+font-size:10px;
+margin-top:5px;
+color:#d4e6ed;
+}
+.station button{
+width:100%;
+padding:7px 4px;
+font-size:12px;
+}
+#overlay{
+display:none;
+position:fixed;
+inset:0;
+background:#081c3055;
+z-index:49;
+}
+#panel{
+display:none;
+position:fixed;
+top:15%;
+left:4%;
+width:92%;
+max-height:73%;
+overflow:auto;
+background:#edf5f8;
+color:#20435a;
+border:2px solid white;
+border-radius:24px;
+padding:18px;
+z-index:50;
+box-shadow:0 10px 50px #0005;
+}
+#panel h2{
+margin:4px 0 20px;
+font-size:23px;
+}
+.card{
+background:white;
+border:1px solid #d2e2e8;
+border-radius:15px;
+padding:14px;
+margin:10px 0;
+}
+.card p{
+font-size:13px;
+line-height:1.7;
+color:#547082;
+}
+.card button{
+width:100%;
+margin-top:7px;
+}
+#close{
+float:right;
+background:#d84b4b;
+box-shadow:0 3px #9c3030;
+}
+#toast{
+display:none;
+position:fixed;
+top:190px;
+left:7%;
+width:86%;
+padding:14px;
+background:#15394bef;
+border:1px solid white;
+border-radius:15px;
+text-align:center;
+z-index:90;
+}
+#gift{
+position:fixed;
+left:12px;
+bottom:110px;
+font-size:27px;
+background:linear-gradient(#ffd05b,#e69722);
+box-shadow:0 3px #b67619;
+z-index:25;
+}
+#alert{
+display:none;
+position:fixed;
+right:12px;
+top:110px;
+background:#df4848;
+z-index:25;
+animation:pulse .8s infinite alternate;
+}
+@keyframes pulse{
+to{transform:scale(1.06)}
+}
+#tutorial{
+display:none;
+position:fixed;
+bottom:110px;
+left:5%;
+width:90%;
+background:#f4faff;
+color:#244f66;
+border:2px solid #a6d5ef;
+border-radius:20px;
+padding:15px;
+z-index:80;
+box-shadow:0 5px 25px #0004;
+}
+#tutorial button{
+width:100%;
+}
+.badge{
+background:#ec4848;
+border-radius:20px;
+padding:2px 5px;
+}
+.float{
+position:fixed;
+font-size:22px;
+font-weight:bold;
+pointer-events:none;
+z-index:100;
+text-shadow:0 2px 4px #000;
+animation:fly 1s forwards;
+}
+@keyframes fly{
+to{
+transform:translateY(-70px);
+opacity:0;
+}
+}
 </style>
 </head>
-
 <body>
 
 <div id="top">
@@ -51,12 +287,16 @@ button:disabled{background:#999;box-shadow:none}
 <span>💵 <b id="money">500</b></span>
 <span>⚡ <b id="income">10</b>/s</span>
 </div>
-<div class="track"><div id="progress"></div></div>
+<div class="track">
+<div id="progress"></div>
+</div>
 <small id="company"></small>
 </div>
 
 <div id="weather">☀️ Quyoshli</div>
-<button id="alert" onclick="showRepair()">⚠️ Xavf!</button>
+<div id="regionName">Yashil vodiy</div>
+
+<button id="alert" onclick="showRepair()">⚠️ Xavf</button>
 <button id="gift" onclick="collectGift()">🎁</button>
 
 <div id="labels"></div>
@@ -67,6 +307,8 @@ button:disabled{background:#999;box-shadow:none}
 <p id="tutorialText"></p>
 <button onclick="nextTutorial()">Davom etish →</button>
 </div>
+
+<div id="overlay" onclick="closePanel()"></div>
 
 <div id="panel">
 <button id="close" onclick="closePanel()">✕</button>
@@ -84,18 +326,25 @@ button:disabled{background:#999;box-shadow:none}
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 
 <script>
+
+"use strict";
+
+// =====================================
+// ENERGY EMPIRE 3D V12
+// CREATED BY KHAMIDOVCCV
+// =====================================
+
 const $=id=>document.getElementById(id);
 
 const data=[
-["Kichik suv tegirmoni",100,10,0,0,0xe99b43],
-["Yog‘och turbina",750,25,0,1,0xe2c447],
-["Metall turbina",2500,60,0,2,0x62a9c7],
-["Ikki parrakli stansiya",7500,120,1,3,0xb773d2],
-["Sanoat suv stansiyasi",20000,250,1,4,0xe37d56],
-["Katta suv stansiyasi",50000,500,1,5,0x53a88d],
+["Kichik suv tegirmoni",100,10,0,0,0xb18a58],
+["Yog‘och turbina",750,25,0,1,0xd1b48b],
+["Metall turbina",2500,60,0,2,0x91a9b0],
+["Ikki parrakli stansiya",7500,120,1,3,0xb8a391],
+["Sanoat suv stansiyasi",20000,250,1,4,0x839ba6],
+["Katta suv stansiyasi",50000,500,1,5,0x779c91],
 ["Kichik GES",150000,1500,2,6,0xbac4ca],
 ["Katta to‘g‘onli GES",750000,6500,2,7,0xa7b3bf],
 ["Shamol stansiyasi",2000000,18000,3,8,0xececec],
@@ -107,35 +356,58 @@ const data=[
 ];
 
 const regionNames=[
-"Yashil vodiy","Katta daryo","Tog‘li suv ombori",
-"Shamol va quyosh vodiysi","Sanoat shahri","Kelajak shahri"
+"Yashil vodiy",
+"Katta daryo",
+"Tog‘li suv ombori",
+"Shamol va quyosh vodiysi",
+"Sanoat shahri",
+"Kelajak shahri"
 ];
 
-const regionCosts=[0,15000,120000,1500000,80000000,8000000000];
+const regionCosts=[
+0,15000,120000,1500000,80000000,8000000000
+];
 
 function fresh(){
 return{
-money:500,gems:5,
+money:500,
+gems:5,
 levels:[1,...Array(13).fill(0)],
 health:Array(14).fill(100),
 trash:Array(14).fill(false),
 fault:Array(14).fill(false),
-region:0,xp:0,earned:0,
-upgrades:0,repairs:0,cleaned:0,
-mechanics:0,cleaners:0,engineers:0,managers:0,
-claimed:[],tutorial:0,
-sound:true,boost:0,giftTime:0,
-dev:false,last:Date.now()
+region:0,
+xp:0,
+earned:0,
+upgrades:0,
+repairs:0,
+cleaned:0,
+mechanics:0,
+cleaners:0,
+engineers:0,
+managers:0,
+claimed:[],
+tutorial:0,
+sound:true,
+boost:0,
+giftTime:0,
+dev:false,
+last:Date.now()
 };
 }
 
 let state=fresh();
 
 try{
-let saved=JSON.parse(localStorage.getItem("energyEmpireV6"));
-if(saved)state={...state,...saved};
-else{
-let old=JSON.parse(localStorage.getItem("energyEmpireV3"));
+const saved=JSON.parse(
+localStorage.getItem("energyEmpireV6")
+);
+if(saved){
+state={...state,...saved};
+}else{
+const old=JSON.parse(
+localStorage.getItem("energyEmpireV3")
+);
 if(old){
 state.money=Math.max(500,old.money||0);
 state.gems=Math.max(5,old.gems||0);
@@ -145,11 +417,23 @@ state.gems=Math.max(5,old.gems||0);
 
 function save(){
 state.last=Date.now();
-localStorage.setItem("energyEmpireV6",JSON.stringify(state));
+try{
+localStorage.setItem(
+"energyEmpireV6",
+JSON.stringify(state)
+);
+}catch(e){}
 }
 
 function fmt(n){
-for(let [v,s] of [[1e18,"Qi"],[1e15,"Qa"],[1e12,"T"],[1e9,"B"],[1e6,"M"],[1e3,"K"]]){
+for(const [v,s] of [
+[1e18,"Qi"],
+[1e15,"Qa"],
+[1e12,"T"],
+[1e9,"B"],
+[1e6,"M"],
+[1e3,"K"]
+]){
 if(n>=v)return(n/v).toFixed(2)+s;
 }
 return Math.floor(n).toLocaleString("en-US");
@@ -165,12 +449,14 @@ return data[i][3]<=state.region&&
 }
 
 function price(i){
-let l=state.levels[i];
-return Math.ceil(data[i][1]*Math.pow(1.075,l)*(1+l*.1));
+const l=state.levels[i];
+return Math.ceil(
+data[i][1]*Math.pow(1.075,l)*(1+l*.1)
+);
 }
 
 function rate(i){
-let l=state.levels[i];
+const l=state.levels[i];
 if(!l)return 0;
 return data[i][2]*l*
 Math.pow(1.35,Math.floor(l/20))*
@@ -187,7 +473,11 @@ return data.reduce((a,s,i)=>a+rate(i),0);
 
 function spend(n){
 if(state.dev)return true;
-if(state.money<n){toast("Mablag‘ yetarli emas!");sound("error");return false}
+if(state.money<n){
+toast("Mablag‘ yetarli emas!");
+sound("error");
+return false;
+}
 state.money-=n;
 return true;
 }
@@ -203,45 +493,72 @@ function toast(t){
 $("toast").textContent=t;
 $("toast").style.display="block";
 clearTimeout(toastTimer);
-toastTimer=setTimeout(()=>$("toast").style.display="none",2800);
+toastTimer=setTimeout(()=>{
+$("toast").style.display="none";
+},2800);
 }
 
 function panel(html){
 $("content").innerHTML=html;
 $("panel").style.display="block";
+$("overlay").style.display="block";
+$("panel").scrollTop=0;
 }
 
 function closePanel(){
 $("panel").style.display="none";
+$("overlay").style.display="none";
 }
+
+// =====================================
+// MUSIQA VA OVOZLAR
+// =====================================
+
+const music=new Audio("./music.mp3");
+music.loop=true;
+music.volume=.35;
+music.preload="auto";
+
+function syncMusic(){
+if(state.sound&&!document.hidden){
+music.play().catch(()=>{});
+}else{
+music.pause();
+}
+}
+
+document.addEventListener("pointerdown",syncMusic);
+document.addEventListener("visibilitychange",syncMusic);
 
 let audio;
 
 function sound(type){
 if(!state.sound)return;
 try{
-audio=audio||new(window.AudioContext||window.webkitAudioContext)();
+audio=audio||new(
+window.AudioContext||
+window.webkitAudioContext
+)();
+
 audio.resume();
 
 const notes={
 upgrade:[523,659,784,1047],
 build:[392,523,659,784,1047],
 gift:[659,784,1047,1319],
-click:[440,660],
 error:[180,140],
 alarm:[880,440,880,440],
-repair:[330,440,660,880],
-bird:[1800,2300,1600]
+repair:[330,440,660,880]
 }[type]||[440];
 
 notes.forEach((f,i)=>{
-let o=audio.createOscillator();
-let g=audio.createGain();
-let t=audio.currentTime+i*.09;
-o.type=type==="alarm"?"triangle":"sine";
-o.frequency.setValueAtTime(f,t);
+const o=audio.createOscillator();
+const g=audio.createGain();
+const t=audio.currentTime+i*.08;
+o.type="sine";
+o.frequency.value=f;
 g.gain.setValueAtTime(.0001,t);
-g.gain.exponentialRampToValueAtTime(.055,t+.015);
+g.gain.exponentialRampToValueAtTime(.045,t+.015);
 g.gain.exponentialRampToValueAtTime(.0001,t+.18);
 o.connect(g);
 g.connect(audio.destination);
@@ -252,7 +569,7 @@ o.stop(t+.2);
 }
 
 function floating(text,x,y){
-let d=document.createElement("div");
+const d=document.createElement("div");
 d.className="float";
 d.textContent=text;
 d.style.left=x+"px";
@@ -261,22 +578,38 @@ document.body.appendChild(d);
 setTimeout(()=>d.remove(),1000);
 }
 
+// =====================================
+// O‘YIN BOSHQARUVI
+// =====================================
+
 function upgrade(i,e){
-if(!available(i))return toast("Oldingi stansiyani 10-darajaga yetkazing!");
-if(state.levels[i]>=500)return toast("MAX daraja!");
+if(!available(i)){
+return toast("Oldingi stansiyani 10-darajaga yetkazing!");
+}
+if(state.levels[i]>=500){
+return toast("MAX daraja!");
+}
 if(!spend(price(i)))return;
 
-let building=!state.levels[i];
+const building=!state.levels[i];
+
 state.levels[i]++;
 state.upgrades++;
 state.xp+=5+i;
 
 sound(building?"build":"upgrade");
+
 refresh();
 update();
 save();
 
-if(e)floating(building?"Qurildi!":"+1 Lv",e.clientX-25,e.clientY-20);
+if(e){
+floating(
+building?"Qurildi!":"+1 Lv",
+e.clientX-25,
+e.clientY-20
+);
+}
 
 if(state.tutorial===0)nextTutorial();
 }
@@ -286,90 +619,154 @@ panel(`
 <h2>${data[i][0]}</h2>
 <div class="card">
 <b>Daraja: ${state.levels[i]}</b>
-<p>Daromad: $${fmt(rate(i))}/s<br>
+<p>
+Daromad: $${fmt(rate(i))}/s<br>
 Texnik holat: ${state.health[i].toFixed(1)}%<br>
 ${state.trash[i]?"⚠️ Suvda chiqindi mavjud<br>":""}
-${state.fault[i]?"⚠️ Nosozlik mavjud":""}</p>
-<button onclick="upgrade(${i});showStation(${i})">⬆ $${fmt(price(i))}</button>
-<button onclick="repair(${i});showStation(${i})">🔧 Ta’mirlash</button>
-${i<8?`<button onclick="clean(${i});showStation(${i})">🧹 Suvni tozalash</button>`:""}
-</div>`);
+${state.fault[i]?"⚠️ Nosozlik mavjud":""}
+</p>
+<button onclick="upgrade(${i});showStation(${i})"
+${available(i)?"":"disabled"}>
+⬆ $${fmt(price(i))}
+</button>
+<button onclick="repair(${i});showStation(${i})">
+🔧 Ta’mirlash
+</button>
+${i<8?`
+<button onclick="clean(${i});showStation(${i})">
+🧹 Suvni tozalash
+</button>`:""}
+<button onclick="focusRegion(${data[i][3]});closePanel()">
+📍 Xaritada ko‘rish
+</button>
+</div>
+`);
 }
 
 function showStations(){
-panel("<h2>⚡ Stansiyalar</h2>"+data.map((s,i)=>`
+panel("<h2>⚡ Stansiyalar</h2>"+
+data.map((s,i)=>`
 <div class="card">
 <b>${i+1}. ${s[0]}</b>
 <p>Daraja: ${state.levels[i]} • $${fmt(rate(i))}/s</p>
-<button ${available(i)?"":"disabled"} onclick="upgrade(${i});showStations()">
+<button ${available(i)?"":"disabled"}
+onclick="upgrade(${i});showStations()">
 ${available(i)?"⬆ $"+fmt(price(i)):"🔒 Yopiq"}
 </button>
-<button onclick="showStation(${i})">Boshqarish</button>
+<button onclick="showStation(${i})">
+Boshqarish
+</button>
 </div>`).join(""));
 }
 
 function repair(i){
 if(!state.levels[i])return;
-if(state.health[i]>=100&&!state.fault[i])return toast("Stansiya soz holatda!");
-let cost=Math.max(20,data[i][1]*state.levels[i]*.025);
+
+if(state.health[i]>=100&&!state.fault[i]){
+return toast("Stansiya soz holatda!");
+}
+
+const cost=Math.max(
+20,data[i][1]*state.levels[i]*.025
+);
+
 if(!spend(cost))return;
+
 state.health[i]=100;
 state.fault[i]=false;
 state.repairs++;
+
 sound("repair");
 toast("🔧 Stansiya ta’mirlandi!");
-save();update();
+
+refresh();
+update();
+save();
 }
 
 function clean(i){
 if(!state.trash[i])return toast("Suv toza!");
+
 state.trash[i]=false;
 state.cleaned++;
+
 sound("repair");
 toast("💧 Suv tozalandi!");
-refresh();update();save();
+
+refresh();
+update();
+save();
 }
 
 function showRepair(){
-panel("<h2>🔧 Texnik xizmat</h2>"+data.map((s,i)=>state.levels[i]?`
+panel("<h2>🔧 Texnik xizmat</h2>"+
+data.map((s,i)=>state.levels[i]?`
 <div class="card">
 <b>${s[0]}</b>
-<p>Holat: ${state.health[i].toFixed(1)}%
+<p>
+Holat: ${state.health[i].toFixed(1)}%
 ${state.fault[i]?" • ⚠️ Nosoz":""}
-${state.trash[i]?" • 🗑️ Chiqindi":""}</p>
-<button onclick="repair(${i});showRepair()">Ta’mirlash</button>
-${i<8?`<button onclick="clean(${i});showRepair()">Tozalash</button>`:""}
+${state.trash[i]?" • 🗑️ Chiqindi":""}
+</p>
+<button onclick="repair(${i});showRepair()">
+Ta’mirlash
+</button>
+${i<8?`
+<button onclick="clean(${i});showRepair()">
+Tozalash
+</button>`:""}
 </div>`:"").join(""));
 }
 
+const staff=[
+["mechanics","🔧 Mexanik",5000,3,
+"Nosoz stansiyalarni avtomatik ta’mirlaydi."],
+["cleaners","🧹 Tozalovchi",3000,2,
+"Suvdagi chiqindilarni avtomatik yig‘adi."],
+["engineers","👷 Muhandis",7500,3,
+"Daromadni 12% oshiradi."],
+["managers","👨‍💼 Menejer",25000,5,
+"Avtomatik xizmat tezligini oshiradi."]
+];
+
 function hire(key,base,need){
-if(level()<need)return toast("Kompaniya darajasi yetarli emas!");
-let c=base*Math.pow(1.6,state[key]);
-if(!spend(c))return;
+if(level()<need){
+return toast("Kompaniya darajasi yetarli emas!");
+}
+
+const cost=Math.ceil(
+base*Math.pow(1.6,state[key])
+);
+
+if(!spend(cost))return;
+
 state[key]++;
 sound("gift");
-save();update();showStaff();
+save();
+update();
+showStaff();
 }
 
 function showStaff(){
-const staff=[
-["mechanics","🔧 Mexanik",5000,3,"Nosoz stansiyalarni avtomatik ta’mirlaydi."],
-["cleaners","🧹 Tozalovchi",3000,2,"Suvdagi chiqindilarni avtomatik yig‘adi."],
-["engineers","👷 Muhandis",7500,3,"Daromadni 12% oshiradi."],
-["managers","👨‍💼 Menejer",25000,5,"Avtomatik xizmat tezligini oshiradi."]
-];
-
-panel("<h2>👷 Xodimlar</h2>"+staff.map(([k,n,c,l,d])=>`
-<div class="card"><b>${n} — ${state[k]}</b>
+panel("<h2>👷 Xodimlar</h2>"+
+staff.map(([k,n,c,l,d])=>`
+<div class="card">
+<b>${n} — ${state[k]}</b>
 <p>${d}<br>Kompaniya Lv.${l}</p>
-<button onclick="hire('${k}',${c},${l})">Yollash — $${fmt(c*Math.pow(1.6,state[k]))}</button>
+<button onclick="hire('${k}',${c},${l})">
+Yollash — $${fmt(c*Math.pow(1.6,state[k]))}
+</button>
 </div>`).join(""));
 }
+
+// =====================================
+// TOPSHIRIQLAR
+// =====================================
 
 const tasks=[];
 
 for(let i=0;i<14;i++){
-for(let target of [5,10,25,50,100]){
+for(const target of [5,10,25,50,100]){
 tasks.push({
 name:data[i][0]+" — "+target+" daraja",
 value:()=>state.levels[i],
@@ -379,142 +776,276 @@ reward:Math.max(2,i+Math.floor(target/5))
 }
 }
 
-for(let target of [1,5,15,30,100]){
+for(const target of [1,5,15,30,100]){
 tasks.push({
 name:target+" marta stansiyani ta’mirlash",
-value:()=>state.repairs,target,reward:target+2
+value:()=>state.repairs,
+target,
+reward:target+2
 });
 tasks.push({
 name:target+" marta suvni tozalash",
-value:()=>state.cleaned,target,reward:target+2
+value:()=>state.cleaned,
+target,
+reward:target+2
+});
+}
+
+staff.forEach(([key,name])=>{
+for(const target of [1,3,5,10]){
+tasks.push({
+name:name+" — "+target+" nafar",
+value:()=>state[key],
+target,
+reward:target*3
+});
+}
+});
+
+for(let i=1;i<6;i++){
+tasks.push({
+name:regionNames[i]+" hududini ochish",
+value:()=>state.region,
+target:i,
+reward:i*10
 });
 }
 
 function claim(i){
-let t=tasks[i];
+const t=tasks[i];
+
 if(state.claimed.includes(i)||t.value()<t.target)return;
+
 state.claimed.push(i);
 state.gems+=t.reward;
 state.xp+=15;
+
 sound("gift");
 toast("🎁 +"+t.reward+" olmos!");
-save();update();showTasks();
+
+save();
+update();
+showTasks();
 }
 
 function showTasks(){
-let list=tasks.map((t,i)=>({t,i}))
+const list=tasks.map((t,i)=>({t,i}))
 .filter(({i})=>!state.claimed.includes(i))
-.sort((a,b)=>Number(b.t.value()>=b.t.target)-Number(a.t.value()>=a.t.target))
-.slice(0,10);
+.sort((a,b)=>
+Number(b.t.value()>=b.t.target)-
+Number(a.t.value()>=a.t.target)
+).slice(0,15);
 
-panel("<h2>🏆 Topshiriqlar</h2>"+list.map(({t,i})=>`
+panel("<h2>🏆 Topshiriqlar</h2>"+
+(list.length?list.map(({t,i})=>`
 <div class="card">
 <b>${t.name}</b>
 <p>💎 ${t.reward} • ${Math.min(t.value(),t.target)}/${t.target}</p>
-<div class="track"><div style="height:100%;background:#42bce7;width:${Math.min(100,t.value()/t.target*100)}%"></div></div>
-<button ${t.value()<t.target?"disabled":""} onclick="claim(${i})">Mukofotni olish</button>
-</div>`).join(""));
+<div class="track">
+<div style="height:100%;background:#53ba6b;width:${Math.min(100,t.value()/t.target*100)}%"></div>
+</div>
+<button ${t.value()<t.target?"disabled":""}
+onclick="claim(${i})">
+Mukofotni olish
+</button>
+</div>`).join(""):"Barcha vazifalar bajarildi!"));
 }
 
 function collectGift(){
-if(Date.now()-state.giftTime<120000)return toast("Keyingi sovg‘ani kuting!");
+if(Date.now()-state.giftTime<120000){
+return toast("Keyingi sovg‘ani kuting!");
+}
+
 state.giftTime=Date.now();
-let n=Math.max(250,income()*30);
-earn(n);state.gems+=2;
-sound("gift");toast("🎁 +$"+fmt(n)+" va 2 olmos");
-update();save();
+
+const n=Math.max(250,income()*30);
+
+earn(n);
+state.gems+=2;
+
+sound("gift");
+toast("🎁 +$"+fmt(n)+" va 2 olmos");
+
+update();
+save();
 }
 
 function buyBoost(){
-if(!state.dev&&state.gems<3)return toast("Olmos yetarli emas!");
+if(!state.dev&&state.gems<3){
+return toast("Olmos yetarli emas!");
+}
+
 if(!state.dev)state.gems-=3;
-state.boost=Math.max(Date.now(),state.boost)+300000;
-sound("gift");save();update();showShop();
+
+state.boost=Math.max(
+Date.now(),state.boost
+)+300000;
+
+sound("gift");
+save();
+update();
+showShop();
 }
 
 function showShop(){
 panel(`
 <h2>🏪 Do‘kon</h2>
-<div class="card"><b>⚡ X2 daromad</b>
-<p>5 daqiqa davomida ikki baravar daromad.</p>
-<button onclick="buyBoost()">💎 3 olmos</button></div>
-<div class="card"><b>🎁 Bepul sandiq</b>
+<div class="card">
+<b>⚡ X2 daromad</b>
+<p>5 daqiqa ikki baravar daromad.</p>
+<button onclick="buyBoost()">💎 3 olmos</button>
+</div>
+<div class="card">
+<b>🎁 Bepul sandiq</b>
 <p>Har 2 daqiqada sovg‘a.</p>
-<button onclick="collectGift()">Ochish</button></div>
+<button onclick="collectGift()">Ochish</button>
+</div>
 `);
 }
 
 function unlockRegion(i){
 if(i!==state.region+1)return;
-let last=data.map((s,j)=>s[3]===i-1?j:-1).filter(j=>j>=0).pop();
 
-if(!state.dev&&state.levels[last]<10)
+const last=data.map((s,j)=>
+s[3]===i-1?j:-1
+).filter(j=>j>=0).pop();
+
+if(!state.dev&&state.levels[last]<10){
 return toast("Oldingi hududdagi oxirgi stansiya 10-daraja bo‘lsin!");
+}
 
 if(!spend(regionCosts[i]))return;
+
 state.region=i;
 state.xp+=50;
+
 sound("build");
+
 refresh();
-save();update();closePanel();
+save();
+update();
+closePanel();
 focusRegion(i);
+
 toast("🌍 Yangi hudud ochildi!");
 }
 
 function showMap(){
-panel("<h2>🗺️ Hududlar</h2>"+regionNames.map((n,i)=>`
-<div class="card"><b>${i<=state.region?"🟢":"☁️"} ${n}</b>
-<button ${i>state.region+1?"disabled":""} onclick="${i<=state.region?`focusRegion(${i});closePanel()`:`unlockRegion(${i})`}">
-${i<=state.region?"Hududga o‘tish":"Ochish — $"+fmt(regionCosts[i])}
-</button></div>`).join(""));
+panel("<h2>🗺️ Hududlar</h2>"+
+regionNames.map((n,i)=>`
+<div class="card">
+<b>${i<=state.region?"🟢":"☁️"} ${n}</b>
+<button ${i>state.region+1?"disabled":""}
+onclick="${i<=state.region?
+`focusRegion(${i});closePanel()`:
+`unlockRegion(${i})`}">
+${i<=state.region?
+"Hududga o‘tish":
+"Ochish — $"+fmt(regionCosts[i])}
+</button>
+</div>`).join(""));
 }
 
 function developer(){
 if(state.dev){
 state.dev=false;
 }else{
-let p=prompt("Sinov rejimi kodi:");
-if(p!=="KHAMIDOVCCV6")return toast("Kod noto‘g‘ri!");
+const p=prompt("Sinov rejimi kodi:");
+if(p!=="KHAMIDOVCCV6"){
+return toast("Kod noto‘g‘ri!");
+}
 state.dev=true;
 }
-save();update();showMenu();
+save();
+update();
+showMenu();
 }
 
 function testFault(){
-let i=state.levels.findIndex(l=>l>0);
+const i=state.levels.findIndex(l=>l>0);
+if(i<0)return;
+
 state.fault[i]=true;
-state.trash[i]=true;
-sound("alarm");refresh();update();closePanel();
+if(i<8)state.trash[i]=true;
+
+sound("alarm");
+refresh();
+update();
+save();
+closePanel();
+}
+
+function unlockAll(){
+state.region=5;
+state.levels=state.levels.map(l=>Math.max(10,l));
+refresh();
+save();
+update();
+toast("Barcha hududlar ochildi!");
+}
+
+function toggleSound(){
+state.sound=!state.sound;
+syncMusic();
+save();
+showMenu();
 }
 
 function showMenu(){
 panel(`
 <h2>⚙️ Sozlamalar</h2>
 <div class="card">
-<b>Energy Empire 3D V6.0</b>
+<b>Energy Empire 3D V12</b>
 <p>Created by KHAMIDOVCCV</p>
-<button onclick="state.sound=!state.sound;save();showMenu()">Ovoz: ${state.sound?"Yoqilgan":"O‘chirilgan"}</button>
-<button onclick="document.documentElement.requestFullscreen?.()">To‘liq ekran</button>
-<button onclick="developer()">Developer Mode: ${state.dev?"ON":"OFF"}</button>
+<button onclick="toggleSound()">
+Musiqa va ovoz: ${state.sound?"ON":"OFF"}
+</button>
+<p>Musiqa balandligi</p>
+<input type="range" min="0" max="100"
+value="${music.volume*100}"
+oninput="music.volume=this.value/100"
+style="width:100%">
+<button onclick="document.documentElement.requestFullscreen?.()">
+To‘liq ekran
+</button>
+<button onclick="developer()">
+Developer Mode: ${state.dev?"ON":"OFF"}
+</button>
 ${state.dev?`
-<button onclick="state.money+=1e15;state.gems+=100000;save();update()">💰 Sinov puli va olmos</button>
-<button onclick="state.region=5;state.levels=Array(14).fill(10);refresh();save();update()">🌍 Hammasini ochish</button>
-<button onclick="testFault()">⚠️ Nosozlikni sinash</button>`:""}
-<button onclick="save();toast('Saqlandi!')">💾 Saqlash</button>
-</div>`);
+<button onclick="state.money+=1e15;state.gems+=100000;save();update()">
+💰 Sinov puli va olmos
+</button>
+<button onclick="unlockAll()">
+🌍 Hammasini ochish
+</button>
+<button onclick="testFault()">
+⚠️ Nosozlikni sinash
+</button>
+<button onclick="weather=(weather+1)%4;applyWeather()">
+🌧️ Ob-havoni almashtirish
+</button>
+<button onclick="night=!night;applyWeather()">
+🌙 Kunduz / Tun
+</button>`:""}
+<button onclick="save();toast('Saqlandi!')">
+💾 Saqlash
+</button>
+</div>
+`);
 }
 
 const tutorial=[
-"Xush kelibsiz! Yashil narx tugmasini bosib birinchi suv tegirmoningizni kuchaytiring.",
-"Stansiyalar avtomatik pul ishlaydi. Har bir stansiya 10-darajaga yetganda keyingisi ochiladi.",
-"Vazifalarni bajaring va olmos mukofotlarini oling.",
-"Xarita tugmasidan yangi hududlarni oching.",
-"Nosozlik va chiqindilarni bartaraf eting. Keyinchalik xodimlar bu ishlarni bajaradi."
+"Xush kelibsiz! Birinchi suv tegirmoningizni kuchaytiring.",
+"Stansiyalar avtomatik pul ishlaydi. 10-darajada keyingisi ochiladi.",
+"Vazifalarni bajarib olmos oling.",
+"Xaritadan yangi hududlarni oching.",
+"Stansiyalarni ta’mirlang va xodimlarni yollang."
 ];
 
 function showTutorial(){
 if(state.tutorial>=tutorial.length){
-$("tutorial").style.display="none";return;
+$("tutorial").style.display="none";
+return;
 }
 $("tutorialText").textContent=tutorial[state.tutorial];
 $("tutorial").style.display="block";
@@ -522,2504 +1053,2106 @@ $("tutorial").style.display="block";
 
 function nextTutorial(){
 state.tutorial++;
-save();showTutorial();
+save();
+showTutorial();
 }
 
 function update(){
 $("money").textContent=state.dev?"∞":fmt(state.money);
 $("gems").textContent=state.dev?"∞":fmt(state.gems);
 $("income").textContent="$"+fmt(income());
-$("company").textContent="Kompaniya Lv."+level()+(state.dev?" • TEST":"");
-$("progress").style.width=Math.min(100,(state.xp-40*(level()-1)**2)/(40*level()**2-40*(level()-1)**2)*100)+"%";
-let ready=tasks.filter((t,i)=>!state.claimed.includes(i)&&t.value()>=t.target).length;
+
+$("company").textContent=
+"Kompaniya Lv."+level()+
+(state.dev?" • TEST":"")+
+(Date.now()<state.boost?" • ⚡ X2":"");
+
+$("progress").style.width=Math.min(
+100,
+(state.xp-40*(level()-1)**2)/
+(40*level()**2-40*(level()-1)**2)*100
+)+"%";
+
+const ready=tasks.filter((t,i)=>
+!state.claimed.includes(i)&&
+t.value()>=t.target
+).length;
+
 $("taskBadge").textContent=ready||"";
 $("taskBadge").className=ready?"badge":"";
-$("alert").style.display=state.fault.some(Boolean)||state.trash.some(Boolean)?"block":"none";
+
+$("alert").style.display=
+state.fault.some(Boolean)||
+state.trash.some(Boolean)?
+"block":"none";
+
+$("gift").style.opacity=
+Date.now()-state.giftTime>=120000?
+"1":".45";
 }
 
-// 3D DUNYO
+// =====================================
+// YAGONA 3D GRAFIK TIZIMI
+// =====================================
 
 const scene=new THREE.Scene();
-scene.background=new THREE.Color(0xaed9ee);
-scene.fog=new THREE.Fog(0xaed9ee,110,240);
 
-const camera=new THREE.PerspectiveCamera(43,innerWidth/innerHeight,.1,600);
-camera.position.set(24,39,42);
+scene.background=new THREE.Color(0x9bcce7);
+scene.fog=new THREE.Fog(0x9bcce7,95,220);
 
-const renderer=new THREE.WebGLRenderer({antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+const camera=new THREE.PerspectiveCamera(
+43,innerWidth/innerHeight,.1,500
+);
+
+const renderer=new THREE.WebGLRenderer({
+antialias:true,
+powerPreference:"high-performance"
+});
+
+renderer.setPixelRatio(
+Math.min(devicePixelRatio,1.5)
+);
+
 renderer.setSize(innerWidth,innerHeight);
+renderer.outputEncoding=THREE.sRGBEncoding;
 renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-renderer.outputEncoding=THREE.sRGBEncoding;
+renderer.toneMapping=THREE.NoToneMapping;
+
 document.body.prepend(renderer.domElement);
 
-const controls=new THREE.OrbitControls(camera,renderer.domElement);
-controls.enableDamping=true;
-controls.minDistance=12;
-controls.maxDistance=95;
-controls.maxPolarAngle=Math.PI/2.5;
-controls.target.set(0,0,0);
+const hemi=new THREE.HemisphereLight(
+0xe5f4ff,0x58713c,.85
+);
 
-scene.add(new THREE.HemisphereLight(0xe5f4ff,0x698347,.8));
+scene.add(hemi);
 
-const sun=new THREE.DirectionalLight(0xfff1d5,1.15);
-sun.position.set(-30,55,30);
+const sun=new THREE.DirectionalLight(
+0xfff0d7,1.15
+);
+
 sun.castShadow=true;
 sun.shadow.mapSize.set(1024,1024);
-sun.shadow.camera.left=-55;
-sun.shadow.camera.right=55;
-sun.shadow.camera.top=55;
-sun.shadow.camera.bottom=-55;
+sun.shadow.camera.left=-42;
+sun.shadow.camera.right=42;
+sun.shadow.camera.top=42;
+sun.shadow.camera.bottom=-42;
+sun.shadow.camera.far=160;
+sun.shadow.normalBias=.035;
+
 scene.add(sun);
 scene.add(sun.target);
 
-function mesh(geo,color,x,y,z,p=scene){
-let m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color,roughness:.8}));
-m.position.set(x,y,z);
-m.castShadow=true;m.receiveShadow=true;
-p.add(m);return m;
-}
-
-function box(w,h,d,c,x,y,z,p=scene){
-return mesh(new THREE.BoxGeometry(w,h,d),c,x,y,z,p);
-}
-
-function cyl(a,b,h,c,x,y,z,p=scene,n=12){
-return mesh(new THREE.CylinderGeometry(a,b,h,n),c,x,y,z,p);
-}
-
-function sphere(r,c,x,y,z,p=scene){
-return mesh(new THREE.SphereGeometry(r,10,8),c,x,y,z,p);
-}
-
 let seed=9182;
+
 function rand(){
 seed=seed*16807%2147483647;
 return seed/2147483647;
+}
+
+const materialCache=new Map();
+
+function mat(color){
+if(!materialCache.has(color)){
+materialCache.set(color,
+new THREE.MeshStandardMaterial({
+color,
+roughness:.8
+}));
+}
+return materialCache.get(color);
+}
+
+function mesh(geo,color,x,y,z,p=scene){
+const m=new THREE.Mesh(
+geo,
+typeof color==="number"?mat(color):color
+);
+m.position.set(x,y,z);
+m.castShadow=true;
+m.receiveShadow=true;
+p.add(m);
+return m;
+}
+
+function box(w,h,d,c,x,y,z,p=scene){
+return mesh(
+new THREE.BoxGeometry(w,h,d),
+c,x,y,z,p
+);
+}
+
+function cyl(a,b,h,c,x,y,z,p=scene,n=12){
+return mesh(
+new THREE.CylinderGeometry(a,b,h,n),
+c,x,y,z,p
+);
+}
+
+function sphere(r,c,x,y,z,p=scene){
+return mesh(
+new THREE.SphereGeometry(r,10,8),
+c,x,y,z,p
+);
+}
+
+function pipeBetween(a,b,r,color,p){
+const start=new THREE.Vector3(...a);
+const end=new THREE.Vector3(...b);
+const d=end.clone().sub(start);
+
+const m=cyl(
+r,r,d.length(),color,
+0,0,0,p,12
+);
+
+m.position.copy(start).add(end).multiplyScalar(.5);
+
+m.quaternion.setFromUnitVectors(
+new THREE.Vector3(0,1,0),
+d.normalize()
+);
+
+return m;
 }
 
 const world=[];
 const clouds=[];
 const models=[];
 const wheels=[];
-const trees=[];
 const cars=[];
 const birds=[];
-const waves=[];
 const labels=[];
 const rubbish=[];
-const waterfalls=[];
+const foam=[];
+const smoke=[];
+const fallTextures=[];
+const lamps=[];
+
+const REGION=76;
 
 const pos=data.map((s,i)=>{
-let r=s[3];
-let local=data.slice(0,i).filter(t=>t[3]===r).length;
-return{x:r*65-18+local*18,z:i<6?5:i<8?0:local%2?17:-17};
+const r=s[3];
+const local=data.slice(0,i)
+.filter(t=>t[3]===r).length;
+
+return{
+x:r*REGION+
+(r<2?[-23,0,23][local]:[-19,19][local]),
+z:i<6?5:i<8?0:local?11:-12
+};
 });
 
-function tree(x,z,g){
-let t=new THREE.Group();
-t.position.set(x,0,z);g.add(t);
-cyl(.12,.22,1.4,0x84512d,0,.7,0,t,7);
-cyl(0,1.2,2.4,0x318b36,0,2,0,t,7);
-cyl(0,.85,1.9,0x4ca33b,0,3.2,0,t,7);
-trees.push(t);
+// =====================================
+// TABIIY TEKSTURALAR
+// =====================================
+
+function canvasTexture(type){
+const c=document.createElement("canvas");
+c.width=c.height=512;
+const ctx=c.getContext("2d");
+
+if(type==="grass"){
+ctx.fillStyle="#7caa50";
+ctx.fillRect(0,0,512,512);
+
+for(let j=0;j<18000;j++){
+ctx.fillStyle=[
+"#567c3b55",
+"#a2c77755",
+"#426b3022",
+"#d4d4a533"
+][j%4];
+
+ctx.fillRect(
+rand()*512,
+rand()*512,
+1+rand()*4,
+1+rand()*3
+);
 }
+}
+
+if(type==="water"){
+ctx.fillStyle="#247fa5";
+ctx.fillRect(0,0,512,512);
+
+for(let j=0;j<2500;j++){
+const x=rand()*512;
+const y=rand()*512;
+const len=8+rand()*35;
+
+ctx.strokeStyle=
+`rgba(185,238,255,${rand()*.3})`;
+
+ctx.lineWidth=.6+rand()*1.6;
+ctx.beginPath();
+ctx.moveTo(x,y);
+ctx.quadraticCurveTo(
+x+len/2,y+rand()*5-2,
+x+len,y
+);
+ctx.stroke();
+}
+}
+
+if(type==="fall"){
+ctx.fillStyle="#59b5d4";
+ctx.fillRect(0,0,512,512);
+
+for(let j=0;j<900;j++){
+const x=rand()*512;
+const y=rand()*512;
+
+ctx.strokeStyle=
+`rgba(235,250,255,${rand()*.7})`;
+
+ctx.lineWidth=1+rand()*5;
+ctx.beginPath();
+ctx.moveTo(x,y);
+ctx.lineTo(x,y+30+rand()*140);
+ctx.stroke();
+}
+}
+
+if(type==="road"){
+ctx.fillStyle="#626b70";
+ctx.fillRect(0,0,512,512);
+
+for(let j=0;j<12000;j++){
+ctx.fillStyle=j%2?"#ffffff15":"#00000015";
+ctx.fillRect(rand()*512,rand()*512,2,2);
+}
+}
+
+const tex=new THREE.CanvasTexture(c);
+
+tex.wrapS=tex.wrapT=THREE.RepeatWrapping;
+tex.encoding=THREE.sRGBEncoding;
+tex.anisotropy=Math.min(
+4,renderer.capabilities.getMaxAnisotropy()
+);
+
+return tex;
+}
+
+const grassTex=canvasTexture("grass");
+grassTex.repeat.set(10,10);
+
+const waterTex=canvasTexture("water");
+waterTex.repeat.set(6,2);
+
+const lakeTex=waterTex.clone();
+lakeTex.repeat.set(2,2);
+lakeTex.needsUpdate=true;
+
+const roadTex=canvasTexture("road");
+roadTex.repeat.set(12,1);
+
+const grassMat=new THREE.MeshStandardMaterial({
+map:grassTex,
+roughness:1
+});
+
+const waterMat=new THREE.MeshStandardMaterial({
+map:waterTex,
+color:0xb0e6f5,
+roughness:.3,
+metalness:.12
+});
+
+const lakeMat=new THREE.MeshStandardMaterial({
+map:lakeTex,
+color:0x9fd8e8,
+roughness:.25,
+metalness:.1
+});
+
+const roadMat=new THREE.MeshStandardMaterial({
+map:roadTex,
+roughness:1
+});
+
+const fallTex=canvasTexture("fall");
+
+function makeCloudMap(){
+const c=document.createElement("canvas");
+c.width=c.height=128;
+const ctx=c.getContext("2d");
+
+const g=ctx.createRadialGradient(
+64,64,3,64,64,64
+);
+
+g.addColorStop(0,"rgba(255,255,255,1)");
+g.addColorStop(.45,"rgba(250,253,255,.9)");
+g.addColorStop(1,"rgba(240,248,255,0)");
+
+ctx.fillStyle=g;
+ctx.fillRect(0,0,128,128);
+
+return new THREE.CanvasTexture(c);
+}
+
+const cloudMap=makeCloudMap();
+
+function cloud(x,y,z,size,p){
+const m=new THREE.SpriteMaterial({
+map:cloudMap,
+transparent:true,
+depthWrite:false,
+opacity:.9
+});
+
+const s=new THREE.Sprite(m);
+s.position.set(x,y,z);
+s.scale.set(size,size*.7,1);
+p.add(s);
+return s;
+}
+
+// =====================================
+// DARAXTLAR VA TABIAT
+// =====================================
+
+function tree(x,z,g,size=1){
+const t=new THREE.Group();
+
+t.position.set(x,0,z);
+t.scale.setScalar(size);
+g.add(t);
+
+cyl(.11,.22,1.9,0x745039,0,.95,0,t,7);
+
+for(let j=0;j<4;j++){
+const crown=mesh(
+new THREE.IcosahedronGeometry(.9+rand()*.35,1),
+[0x376b32,0x47843c,0x639b43][j%3],
+Math.sin(j*2.4)*.48,
+2+rand()*.7,
+Math.cos(j*2.4)*.48,
+t
+);
+crown.scale.y=1.15;
+}
+
+return t;
+}
+
+function rock(x,y,z,size,p){
+const r=mesh(
+new THREE.DodecahedronGeometry(size,0),
+[0x7e8778,0x92968b,0x687568][Math.floor(rand()*3)],
+x,y,z,p
+);
+
+r.scale.set(
+1.1+rand()*.4,
+.4+rand()*.5,
+.8+rand()*.4
+);
+
+r.rotation.y=rand()*6;
+return r;
+}
+
+function mountainRange(g,r){
+const geo=new THREE.PlaneGeometry(
+REGION,15,32,8
+);
+
+geo.rotateX(-Math.PI/2);
+
+const a=geo.attributes.position;
+const colors=[];
+
+for(let i=0;i<a.count;i++){
+const x=a.getX(i);
+const z=a.getZ(i);
+const gx=x+r*REGION;
+
+const envelope=Math.sin(
+Math.PI*(z+7.5)/15
+);
+
+const ridge=
+3.8+
+Math.sin(gx*.13)*1.5+
+Math.sin(gx*.31)*.9+
+Math.sin(gx*.67)*.5;
+
+const h=Math.max(
+0,envelope*ridge
+);
+
+a.setY(i,h);
+
+const c=new THREE.Color(
+h>3?0x81917a:0x68894b
+);
+
+c.multiplyScalar(.88+rand()*.22);
+
+colors.push(c.r,c.g,c.b);
+}
+
+geo.setAttribute(
+"color",
+new THREE.Float32BufferAttribute(colors,3)
+);
+
+geo.computeVertexNormals();
+
+const m=new THREE.Mesh(
+geo,
+new THREE.MeshStandardMaterial({
+vertexColors:true,
+roughness:1,
+side:THREE.DoubleSide
+})
+);
+
+m.position.set(0,0,-26);
+m.receiveShadow=true;
+m.castShadow=true;
+
+g.add(m);
+}
+
+// =====================================
+// BINOLAR
+// =====================================
+
+function windowPanel(x,y,z,p,w=.7,h=.8){
+box(w+.12,h+.12,.09,0xe0e3da,x,y,z,p);
+box(w,h,.1,0x416f89,x,y,z+.06,p);
+box(.045,h,.13,0xc8d4d5,x,y,z+.12,p);
+box(w,.045,.13,0xc8d4d5,x,y,z+.12,p);
+}
+
+function house(x,z,g,type=0){
+const h=2.1+type*.6;
+const w=3.2+type*.3;
+const d=3.1;
+
+const p=new THREE.Group();
+p.position.set(x,0,z);
+g.add(p);
+
+box(w+.4,.22,d+.4,0xb5b8ad,0,.11,0,p);
+
+box(
+w,h,d,
+[0xe0d3b4,0xe1b49b,0xcbd5d3,0xc4c9bc][type%4],
+0,h/2+.22,0,p
+);
+
+if(type<2){
+for(const side of [-1,1]){
+const roof=box(
+w+.5,.18,1.95,
+type?0x78574a:0xa45e3c,
+0,h+.65,side*.78,p
+);
+roof.rotation.x=side*.48;
+}
+}else{
+box(w+.4,.22,d+.4,0x536a72,0,h+.33,0,p);
+box(1.1,.45,1.1,0x9fa9a8,-.7,h+.65,0,p);
+}
+
+box(.75,1.4,.1,0x655344,0,.92,d/2+.06,p);
+
+for(const a of [-1,1]){
+windowPanel(a,h*.65,d/2+.05,p,.65,.7);
+}
+
+if(type>=2){
+for(let a=-1;a<=1;a++){
+windowPanel(a,h*.9,d/2+.05,p,.55,.55);
+}
+}
+
+box(1.2,.12,.8,0xb4b7b1,0,.08,2,p);
+
+return p;
+}
+
+// =====================================
+// MASHINALAR
+// =====================================
+
+function makeCar(color,p,truck=false){
+const c=new THREE.Group();
+p.add(c);
+
+const length=truck?3.2:2.2;
+
+box(length,.32,1.05,0x333d43,0,.35,0,c);
+
+box(length,.55,1.02,color,0,.58,0,c);
+
+if(truck){
+box(1.05,.85,1.02,color,.95,1,0,c);
+box(1.7,.75,1.08,0xaeb8bd,-.7,1,0,c);
+box(.08,.5,.85,0x426679,1.5,1.1,0,c);
+}else{
+box(1.15,.48,.91,0x3c6277,-.1,1,0,c);
+box(1.2,.1,.95,color,-.1,1.28,0,c);
+box(.1,.45,.94,color,-.12,1,0,c);
+}
+
+for(const x of [-length*.32,length*.32]){
+for(const z of [-.55,.55]){
+const w=cyl(
+.25,.25,.17,0x252b30,
+x,.27,z,c,14
+);
+w.rotation.x=Math.PI/2;
+
+const hub=cyl(
+.12,.12,.19,0xb8c2c7,
+x,.27,z,c,10
+);
+hub.rotation.x=Math.PI/2;
+}
+}
+
+for(const z of [-.32,.32]){
+box(.06,.15,.22,0xfff5cc,length/2+.03,.65,z,c);
+box(.06,.13,.2,0xc7473a,-length/2-.03,.65,z,c);
+}
+
+return c;
+}
+
+// =====================================
+// OLTI HUDUD
+// =====================================
 
 for(let r=0;r<6;r++){
-let g=new THREE.Group();
-g.position.x=r*65;
-scene.add(g);world.push(g);
 
-box(65,2,64,0x83c94d,0,-1.05,0,g);
-box(65,.06,9,0xd5ad78,0,.01,0,g);
-box(65,.07,7,0x279ed2,0,.04,0,g);
+const g=new THREE.Group();
+g.position.x=r*REGION;
 
-box(65,.08,3.5,0x646e76,0,.05,21,g);
+scene.add(g);
+world.push(g);
 
-for(let x=-30;x<32;x+=5)
-box(2,.02,.12,0xfff5d7,x,.11,21,g);
+box(REGION,1.5,66,grassMat,0,-.76,0,g);
 
-for(let i=0;i<20;i++){
-let x=rand()*60-30,z=rand()*56-28;
-if(Math.abs(z)<10||Math.abs(z-21)<4)continue;
-tree(x,z,g);
+mountainRange(g,r);
+
+// Daryo qirg‘og‘i
+
+box(REGION,.045,9.5,0xb3a07a,0,.025,0,g);
+
+const river=mesh(
+new THREE.PlaneGeometry(REGION,7.5),
+waterMat,
+0,.065,0,g
+);
+
+river.rotation.x=-Math.PI/2;
+river.castShadow=false;
+
+// Asfalt yo‘l
+
+box(REGION,.1,4.8,roadMat,0,.055,23,g);
+
+for(let x=-36;x<38;x+=5){
+box(2.1,.015,.09,0xf1e9c6,x,.115,23,g);
 }
 
-for(let i=0;i<7;i++){
-let x=-27+i*9;
-let h=5+rand()*8;
-mesh(new THREE.ConeGeometry(5+rand()*3,h,6),0x78916c,x,h/2-1,-29,g);
+for(const z of [20.8,25.2]){
+box(REGION,.018,.08,0xe6e7df,0,.12,z,g);
 }
 
-for(let i=0;i<18;i++){
-let w=box(.7+rand(),.02,.1,0xb6eaff,rand()*65-32.5,.11,rand()*5-2.5,g);
-waves.push(w);
+for(const z of [19.9,26.1]){
+box(REGION,.15,.85,0xb8bcb1,0,.07,z,g);
 }
 
-for(let i=0;i<5;i++){
-let x=-25+i*12;
-let z=13;
-let h=2.5+r*.5;
-box(3.5,h,3.5,[0xe7d6a7,0xe4a27a,0xe8e5df][i%3],x,h/2,z,g);
-let roof=cyl(0,2.9,1.3,0xc9673c,x,h+.65,z,g,4);
-roof.rotation.y=Math.PI/4;
-box(.8,1.4,.06,0x526c83,x,.7,z+1.78,g);
-box(.7,.7,.06,0x5cb5dd,x-1,1.8,z+1.78,g);
+// Tabiiy daraxtlar
+
+for(let j=0;j<27;j++){
+const x=rand()*72-36;
+const z=rand()*53-26;
+
+if(Math.abs(z)<9)continue;
+if(z>10&&z<28)continue;
+
+tree(x,z,g,.65+rand()*.55);
 }
 
-for(let i=0;i<2;i++){
-let c=new THREE.Group();
-box(2,.6,1,[0xeac032,0x367ec6][i],0,.45,0,c);
-box(1.1,.5,.9,0x91b8cf,0,.95,0,c);
-for(let a of [-.65,.65])for(let b of [-.53,.53]){
-let w=cyl(.23,.23,.17,0x292d30,a,.24,b,c);
-w.rotation.x=Math.PI/2;
-}
-c.position.set(-25+i*28,0,21+(i?.8:-.8));
-g.add(c);cars.push({c,dir:i?1:-1});
-}
-
-// Hududlarni yopib turadigan bulutlar
-
-let fog=new THREE.Group();
-fog.position.x=r*65;
-scene.add(fog);
-clouds.push(fog);
+// Daryo bo‘yidagi mayda toshlar
 
 for(let j=0;j<32;j++){
-let x=rand()*65-32.5;
-let z=rand()*64-32;
-let m=sphere(5+rand()*5,0xf3f8fc,x,5+rand()*4,z,fog);
-m.castShadow=false;
-m.material.transparent=true;
-m.material.opacity=.95;
+const x=rand()*74-37;
+const z=(j%2?1:-1)*(4.2+rand()*.7);
+
+rock(x,.15,z,.15+rand()*.35,g);
+}
+
+// Butalar
+
+for(let j=0;j<22;j++){
+const b=mesh(
+new THREE.IcosahedronGeometry(.3+rand()*.3,1),
+j%2?0x4c8539:0x699c46,
+rand()*74-37,
+.25,
+(j%2?1:-1)*(5+rand()*1.4),
+g
+);
+
+b.scale.set(1.4,.8,1);
+}
+
+// Uylar va kichik shahar
+
+for(let j=0;j<5;j++){
+const x=-30+j*15;
+
+house(
+x,
+r===2?16:14,
+g,
+(j+r)%4
+);
+
+box(
+1.1,.04,4.5,
+0xb6b7a7,
+x,.04,17.4,g
+);
+}
+
+// Ko‘cha chiroqlari
+
+for(let x=-32;x<36;x+=13){
+
+cyl(.045,.085,3.6,0x56666e,x,1.8,20,g,8);
+
+box(.8,.11,.18,0x56666e,x+.3,3.5,20,g);
+
+const lampMaterial=new THREE.MeshStandardMaterial({
+color:0xffe6a8,
+emissive:0xffd17b,
+emissiveIntensity:0
+});
+
+const lamp=box(
+.45,.09,.25,
+lampMaterial,
+x+.6,3.43,20,g
+);
+
+lamps.push(lamp);
+}
+
+// Elektr ustunlari
+
+for(let x=-30;x<=30;x+=20){
+
+cyl(.09,.15,5.3,0x778287,x,2.65,29,g,8);
+
+box(2.4,.13,.13,0x68747b,x,4.9,29,g);
+
+for(const a of [-.9,0,.9]){
+cyl(.1,.1,.23,0xe3e8e7,x+a,5.08,29,g,8);
 }
 }
 
-// Xarita tashqi chekkalari
+for(const offset of [-.9,0,.9]){
+const points=[];
 
-for(let side of [-1,1]){
-for(let i=0;i<48;i++){
-let c=sphere(7+rand()*4,0xf3f8fc,-32+i*8,3+rand()*4,side*37);
-c.castShadow=false;
-}
-}
-
-for(let i=0;i<10;i++){
-sphere(8,0xf3f8fc,-38,4,-34+i*8);
-sphere(8,0xf3f8fc,363,4,-34+i*8);
-}
-
-// Stansiyalar
-
-data.forEach((s,i)=>{
-let g=new THREE.Group();
-g.position.set(pos[i].x,0,pos[i].z);
-scene.add(g);models.push(g);
-
-box(6,.25,5,0xc4c9b9,0,.12,0,g);
-
-if(i<6){
-let h=2.5+i*.4;
-box(3.5+i*.2,h,3.1,s[5],0,h/2,0,g);
-
-let roof=cyl(0,2.8+i*.1,1.4,0xc9632c,0,h+.7,0,g,4);
-roof.rotation.y=Math.PI/4;
-
-box(.9,1.5,.08,0x79543c,0,.8,1.58,g);
-for(let x of [-1,1])
-box(.65,.8,.08,0x64b5dc,x,h*.65,1.58,g);
-
-let count=i>=3?2:1;
-
-for(let k=0;k<count;k++){
-let w=new THREE.Group();
-w.position.set(count===1?0:(k-.5)*3,1.6,-3.2);
-g.add(w);
-
-let radius=1.5+i*.12;
-let color=i<2?0xb97b36:0x9daeb4;
-
-for(let z of [-.35,.35])
-mesh(new THREE.TorusGeometry(radius,.14,8,28),color,0,0,z,w);
-
-for(let j=0;j<8+i*2;j++){
-let a=j*Math.PI*2/(8+i*2);
-let spoke=box(.16,radius*2,.18,color,0,0,0,w);
-spoke.rotation.z=a;
-let paddle=box(.65,.22,.95,i<2?0xe1a252:0x879da7,
-Math.sin(a)*radius,Math.cos(a)*radius,0,w);
-paddle.rotation.z=-a;
+for(let x=-38;x<=38;x+=1){
+points.push(
+new THREE.Vector3(
+x+offset,
+5.1-Math.abs(Math.sin((x+30)/20*Math.PI))*.65,
+29
+)
+);
 }
 
-wheels.push({w,i,speed:1+i*.1});
-}
-}
-
-if(i===6||i===7){
-let width=i===7?13:10;
-
-// Suv ombori
-
-box(16,2,14,0x258fc7,-9,1,0,g);
-box(width*.65,4,2.5,0xa4b1b6,0,2,-4,g);
-box(width*.65,4,2.5,0xa4b1b6,0,2,4,g);
-box(2.8,5,14,0xbcc7cc,0,2.5,0,g);
-box(3.6,.4,15,0xe1e5e4,0,5.2,0,g);
-
-for(let k=-1;k<=1;k++){
-box(.2,3,2.3,0x3b677b,1.43,1.7,k*3.5,g);
-let fall=box(3,.15,2,0x79d8ef,2.8,.25,k*3.5,g);
-waterfalls.push(fall);
-box(.5,4,.5,0x849398,0,2,k*4.2,g);
+g.add(new THREE.Line(
+new THREE.BufferGeometry().setFromPoints(points),
+new THREE.LineBasicMaterial({color:0x414b50})
+));
 }
 
-box(4,2.4,3.5,s[5],4,1.2,5,g);
-box(4.4,.3,3.9,0x657d8b,4,2.55,5,g);
-}
-
-if(i===8){
-for(let k=0;k<3;k++){
-let x=(k-1)*4;
-cyl(.12,.3,8,0xf4f4ef,x,4,0,g);
-let w=new THREE.Group();
-w.position.set(x,8,.4);
-g.add(w);
+// Transport
 
 for(let j=0;j<3;j++){
-let b=new THREE.Group();
+const c=makeCar(
+[0xd8b34a,0x467aa7,0xe1e2df][j],
+g,j===2
+);
+
+const dir=j===1?-1:1;
+
+c.position.set(
+-30+j*23,
+0,
+23+(dir>0?1.15:-1.15)
+);
+
+c.rotation.y=dir>0?0:Math.PI;
+
+cars.push({
+c,
+dir,
+speed:2.8+rand()*1.6
+});
+}
+
+// Yopiq hududlar bulutlari
+
+const fogGroup=new THREE.Group();
+
+fogGroup.position.x=r*REGION;
+
+scene.add(fogGroup);
+clouds.push(fogGroup);
+
+for(let j=0;j<24;j++){
+cloud(
+rand()*72-36,
+5+rand()*5,
+rand()*58-29,
+23+rand()*9,
+fogGroup
+);
+}
+
+}
+
+// =====================================
+// SUV KO‘PIGI
+// =====================================
+
+function makeFoam(x,z,p,count=12){
+const material=new THREE.MeshBasicMaterial({
+color:0xe4f8ff,
+transparent:true,
+opacity:.7
+});
+
+for(let j=0;j<count;j++){
+const f=mesh(
+new THREE.SphereGeometry(.06+rand()*.09,6,4),
+material,
+x+rand()*1.8,
+.12,
+z+rand()*1.4-.7,
+p
+);
+
+f.castShadow=false;
+f.scale.set(1.5,.25,1);
+
+foam.push({
+f,
+start:x,
+speed:.7+rand()*1.6,
+range:2+rand()
+});
+}
+}
+
+// =====================================
+// SUV TEGIRMONLARI
+// =====================================
+
+function buildMill(g,i){
+
+const h=2.6+i*.35;
+const w=3.5+i*.28;
+
+box(w+1,.35,4.6,0x969f96,0,.175,0,g);
+
+box(w,h,3.6,data[i][5],0,h/2+.35,0,g);
+
+// Devor ustunlari
+
+for(const x of [-w/2,w/2]){
+box(.18,h,.18,0x716251,x,h/2+.35,1.82,g);
+}
+
+// Tom
+
+for(const side of [-1,1]){
+const roof=box(
+w+.7,.19,2.3,
+i<2?0x855239:0x4c6571,
+0,h+.9,side*.96,g
+);
+
+roof.rotation.x=side*.48;
+
+for(let j=0;j<7;j++){
+const tile=box(
+w+.7,.045,.065,
+i<2?0xa46c47:0x6b8290,
+0,
+h+.45+j*.14,
+side*(1.9-j*.25),
+g
+);
+tile.rotation.x=side*.48;
+}
+}
+
+// Eshik va derazalar
+
+box(1,1.7,.12,0x67503d,0,1.2,1.86,g);
+
+sphere(.055,0xd8bd76,.34,1.1,1.96,g);
+
+for(const x of [-w*.32,w*.32]){
+windowPanel(x,h*.7,1.86,g);
+}
+
+for(let j=0;j<3;j++){
+box(1.5,.13,.45,0xb2b7ad,0,.07+j*.13,2.8-j*.36,g);
+}
+
+// Suv turbinalari
+
+const count=i>=3?2:1;
+const radius=1.45+i*.11;
+
+for(let k=0;k<count;k++){
+
+const wheel=new THREE.Group();
+
+wheel.position.set(
+count===1?0:(k-.5)*3.4,
+radius+.07,
+-4.3
+);
+
+g.add(wheel);
+
+const color=i<2?0x9a693b:0x627985;
+
+for(const z of [-.45,.45]){
+mesh(
+new THREE.TorusGeometry(radius,.11,8,28),
+color,0,0,z,wheel
+);
+}
+
+const axle=cyl(
+.22,.22,1.65,
+0x4b5659,
+0,0,0,wheel,16
+);
+
+axle.rotation.x=Math.PI/2;
+
+const blades=12+i;
+
+for(let j=0;j<blades;j++){
+const a=j*Math.PI*2/blades;
+
+const spoke=box(
+.12,radius,.13,
+color,
+Math.sin(a)*radius*.5,
+Math.cos(a)*radius*.5,
+0,wheel
+);
+
+spoke.rotation.z=-a;
+
+const blade=box(
+.48,.13,1.05,
+i<2?0xc28e50:0x91a6af,
+Math.sin(a)*radius,
+Math.cos(a)*radius,
+0,wheel
+);
+
+blade.rotation.z=-a;
+}
+
+wheels.push({
+w:wheel,
+i,
+speed:.7+i*.12
+});
+
+// Turbina tayanchlari
+
+for(const x of [-1,1]){
+box(
+.3,radius+.3,.45,
+0x8e9792,
+wheel.position.x+x*(radius+.15),
+(radius+.3)/2,
+-4.3,g
+);
+}
+
+makeFoam(wheel.position.x,-4.3,g,10);
+
+}
+
+// Generator
+
+if(i>=2){
+const gen=cyl(
+.55,.55,1.8,
+0x386d86,
+w/2+.6,.9,0,g,20
+);
+
+gen.rotation.z=Math.PI/2;
+
+for(let j=0;j<6;j++){
+const ring=mesh(
+new THREE.TorusGeometry(.57,.045,6,20),
+0x344e5b,
+w/2-.1+j*.27,.9,0,g
+);
+
+ring.rotation.y=Math.PI/2;
+}
+}
+
+// Himoya panjaralari
+
+for(let x=-w/2;x<=w/2;x+=.55){
+box(.055,.7,.055,0x52646b,x,.65,2.35,g);
+}
+
+box(w,.07,.07,0x52646b,0,1,2.35,g);
+
+}
+
+// =====================================
+// GES VA BALAND SUV OMBORLARI
+// =====================================
+
+function buildHydro(g,i){
+
+const big=i===7;
+
+const height=big?5.7:4.3;
+const width=big?15:11;
+const length=big?15:12;
+
+const waterHeight=height*.78;
+
+// Suv ombori shakli
+
+const outline=[
+[-length,-width*.3],
+[-length*.8,-width*.52],
+[-length*.4,-width*.48],
+[0,-width*.5],
+[0,width*.5],
+[-length*.4,width*.53],
+[-length*.8,width*.48],
+[-length,width*.3]
+];
+
+const shape=new THREE.Shape();
+
+outline.forEach(([x,z],j)=>{
+if(j===0)shape.moveTo(x,-z);
+else shape.lineTo(x,-z);
+});
+
+shape.closePath();
+
+// Suv ombori ostidagi relyef
+
+const base=mesh(
+new THREE.ExtrudeGeometry(shape,{
+depth:waterHeight-.08,
+bevelEnabled:false
+}),
+0x78866b,
+0,0,0,g
+);
+
+base.rotation.x=-Math.PI/2;
+
+// Suv yuzasi
+
+const lake=mesh(
+new THREE.ShapeGeometry(shape),
+lakeMat,
+0,waterHeight+.03,0,g
+);
+
+lake.rotation.x=-Math.PI/2;
+lake.castShadow=false;
+
+// Tabiiy qirg‘oq
+
+for(const side of [-1,1]){
+for(let x=-length+1;x<0;x+=1.7){
+
+const r=rock(
+x,
+waterHeight*.45,
+side*(width*.5+.3),
+.65+rand()*.35,
+g
+);
+
+r.scale.y=waterHeight*.85;
+}
+}
+
+// Beton to‘g‘on
+
+box(2.6,height,width+.5,0xaeb7b6,0,height/2,0,g);
+
+box(3.3,.25,width+1,0x68767c,0,height+.12,0,g);
+
+for(let z=-width/2;z<=width/2;z+=2.5){
+const support=box(
+1.2,height,.55,
+0x8c9899,
+1.55,height/2,z,g
+);
+support.rotation.z=-.08;
+}
+
+// Suv chiqarish darvozalari
+
+const gates=big?4:3;
+
+for(let k=0;k<gates;k++){
+
+const z=(k-(gates-1)/2)*2.6;
+
+box(.18,height*.8,1.95,0x3c555f,1.36,height*.4,z,g);
+
+const tex=fallTex.clone();
+tex.needsUpdate=true;
+tex.repeat.set(1,2);
+
+fallTextures.push({tex,i});
+
+const material=new THREE.MeshBasicMaterial({
+map:tex,
+color:0xc9f1ff,
+side:THREE.DoubleSide
+});
+
+const fall=mesh(
+new THREE.PlaneGeometry(1.75,height*.8),
+material,
+1.8,height*.4,z,g
+);
+
+fall.rotation.y=Math.PI/2;
+fall.castShadow=false;
+
+const channel=mesh(
+new THREE.PlaneGeometry(5,1.9),
+waterMat,
+4,.12,z,g
+);
+
+channel.rotation.x=-Math.PI/2;
+channel.castShadow=false;
+
+makeFoam(2,z,g,16);
+
+}
+
+// To‘g‘on ustidagi yo‘l
+
+for(let z=-width/2+.5;z<width/2;z+=1.6){
+box(.08,.018,.8,0xe8d66c,0,height+.26,z,g);
+}
+
+for(const x of [-1.4,1.4]){
+for(let z=-width/2;z<=width/2;z+=1){
+box(.07,.7,.07,0x53666e,x,height+.55,z,g);
+}
+box(.08,.08,width,0x53666e,x,height+.9,0,g);
+}
+
+// GES boshqaruv binosi
+
+const p=new THREE.Group();
+
+p.position.set(4,0,width/2+2.4);
+
+g.add(p);
+
+box(5.2,.3,4.3,0x9ca7a4,0,.15,0,p);
+
+box(5,2.7,4,0xc2c9c3,0,1.65,0,p);
+
+box(5.4,.25,4.4,0x4b626d,0,3.1,0,p);
+
+for(let x=-1.8;x<=1.8;x+=1.2){
+windowPanel(x,1.9,2.05,p,.85,.9);
+}
+
+box(.9,1.6,.12,0x51636b,0,1.1,2.08,p);
+
+// Metall turbina quvurlari
+
+for(const z of [-2.5,0,2.5]){
+pipeBetween(
+[1.5,.7,z],
+[5,.7,z],
+.5,0x6d8794,g
+);
+
+for(let j=0;j<3;j++){
+const ring=mesh(
+new THREE.TorusGeometry(.53,.055,8,20),
+0xa5b1b5,
+2+j*1.1,.7,z,g
+);
+ring.rotation.y=Math.PI/2;
+}
+}
+
+}
+
+// =====================================
+// SHAMOL STANSIYASI
+// =====================================
+
+function buildWind(g,i){
+
+for(let k=0;k<3;k++){
+
+const x=(k-1)*4.5;
+const h=8+k*.3;
+
+box(1.7,.3,1.7,0xa9b4b3,x,.15,0,g);
+
+cyl(.14,.35,h,0xf0f0e9,x,h/2+.3,0,g,16);
+
+box(.75,.65,1.25,0xe0e4e2,x,h+.3,0,g);
+
+const w=new THREE.Group();
+
+w.position.set(x,h+.3,.75);
+g.add(w);
+
+sphere(.38,0xd7e1e3,0,0,0,w);
+
+for(let j=0;j<3;j++){
+const b=new THREE.Group();
 b.rotation.z=j*Math.PI*2/3;
 w.add(b);
-box(.4,3.5,.15,0xffffff,0,1.75,0,b);
+
+const blade=mesh(
+new THREE.CylinderGeometry(.055,.25,3.5,5),
+0xf4f4ef,
+0,1.85,0,b
+);
+
+blade.scale.z=.45;
 }
-wheels.push({w,i,speed:1.5});
+
+wheels.push({w,i,speed:1.15});
+}
+
+}
+
+// =====================================
+// QUYOSH STANSIYASI
+// =====================================
+
+function buildSolar(g){
+
+for(let a=-2;a<=2;a++){
+for(let b=-2;b<=2;b++){
+
+const p=new THREE.Group();
+
+p.position.set(a*2,1,b*2.3);
+p.rotation.x=.36;
+
+g.add(p);
+
+cyl(.07,.1,1,0x89999e,a*2,.5,b*2.3,g,8);
+
+box(1.8,.12,2.05,0xb5c5cd,0,0,0,p);
+
+box(1.68,.06,1.93,0x214a82,0,.085,0,p);
+
+for(let j=-2;j<=2;j++){
+box(.025,.02,1.93,0x91b3ce,j*.28,.125,0,p);
+}
+
+for(let j=-3;j<=3;j++){
+box(1.68,.02,.025,0x91b3ce,0,.125,j*.24,p);
+}
+
 }
 }
 
-if(i===9){
-for(let a=-2;a<=2;a++)for(let b=-2;b<=2;b++){
-cyl(.08,.1,1,0x71818b,a*1.6,.5,b*1.8,g);
-let p=box(1.5,.13,1.7,0x214b89,a*1.6,1,b*1.8,g);
-p.rotation.x=.35;
+}
+
+// =====================================
+// SANOAT VA TUTUN
+// =====================================
+
+function makeSmoke(x,y,z,p){
+
+for(let j=0;j<6;j++){
+
+const s=cloud(
+x,
+y+j*.6,
+z,
+.9+j*.18,
+p
+);
+
+s.material.opacity=.35;
+
+smoke.push({
+s,
+x,y,z,
+age:j*.65
+});
+}
+
+}
+
+function industrial(g,i){
+
+box(8,.35,6,0x9ca9a4,0,.175,0,g);
+
+box(7,3.4,5,data[i][5],0,2,0,g);
+
+box(7.4,.3,5.4,0x526772,0,3.85,0,g);
+
+for(let x=-2.5;x<=2.5;x+=1.25){
+windowPanel(x,2.5,2.55,g,.85,1);
+}
+
+for(const x of [-2,2]){
+
+cyl(
+.48,.65,7,
+i===10?0xa96e54:0xa8b4b4,
+x,3.5,-2,g,16
+);
+
+for(let j=0;j<3;j++){
+cyl(.49,.49,.42,0xe2e4dd,x,4.8+j*.8,-2,g,16);
+}
+
+makeSmoke(x,7,-2,g);
+}
+
+for(let j=0;j<3;j++){
+
+pipeBetween(
+[-3,.7+j*.4,2.9],
+[3,.7+j*.4,2.9],
+.13,0x81959d,g
+);
+}
+
+if(i===11){
+for(const x of [-3.5,3.5]){
+cyl(.75,.75,2.2,0x9ba9ae,x,1.1,-3.3,g,20);
+sphere(.75,0xb2bec0,x,2.2,-3.3,g);
 }
 }
 
-if(i===10||i===11){
-box(6,3,5,s[5],0,1.5,0,g);
-for(let x of [-2,2]){
-cyl(.45,.6,7,0xb76749,x,3.5,-1,g);
-cyl(.46,.46,.6,0xe9e7de,x,6,-1,g);
+}
+
+// =====================================
+// ATOM STANSIYASI
+// =====================================
+
+function buildNuclear(g){
+
+for(const x of [-3,3]){
+
+const points=[];
+
+for(let j=0;j<=18;j++){
+const y=j/18*6.5;
+const radius=1.15+1.05*Math.pow(
+Math.abs(j/18-.48)*2,1.8
+);
+
+points.push(
+new THREE.Vector2(radius,y)
+);
+}
+
+mesh(
+new THREE.LatheGeometry(points,24),
+0xc4cece,
+x,0,-1,g
+);
+
+const top=mesh(
+new THREE.TorusGeometry(2.15,.12,8,24),
+0xa4b0b3,
+x,6.5,-1,g
+);
+
+top.rotation.x=Math.PI/2;
+
+makeSmoke(x,6.5,-1,g);
+}
+
+box(5,2.8,4,0xb4c0c1,0,1.4,3,g);
+
+const dome=sphere(2.1,0xd0dada,0,2.8,3,g);
+dome.scale.y=.7;
+
+for(const x of [-1.5,0,1.5]){
+windowPanel(x,1.8,5.05,g,.7,.8);
+}
+
+}
+
+// =====================================
+// TERMOYADRO STANSIYASI
+// =====================================
+
+function buildFusion(g,i){
+
+cyl(4.2,4.2,.5,0x637c8b,0,.25,0,g,32);
+
+cyl(3.5,3.8,1.1,0xa6b7c0,0,.9,0,g,32);
+
+const coreMaterial=new THREE.MeshStandardMaterial({
+color:0x63d6e9,
+emissive:0x249ebd,
+emissiveIntensity:.55,
+roughness:.2,
+metalness:.2
+});
+
+sphere(2.2,coreMaterial,0,3,0,g);
+
+for(let j=0;j<3;j++){
+
+const p=new THREE.Group();
+p.position.y=3;
+p.rotation.y=j*Math.PI/3;
+g.add(p);
+
+const w=mesh(
+new THREE.TorusGeometry(2.9,.16,10,40),
+0xb9e9ed,
+0,0,0,p
+);
+
+w.rotation.x=.4+j*.6;
+
+wheels.push({
+w:p,
+i,
+speed:.3+j*.1
+});
+}
+
+for(let j=0;j<6;j++){
+const a=j*Math.PI/3;
+
+cyl(
+.15,.28,4.8,
+0x8fa4b0,
+Math.cos(a)*3.6,
+2.4,
+Math.sin(a)*3.6,
+g,12
+);
+}
+
+}
+
+// =====================================
+// STANSIYALARNI YARATISH
+// =====================================
+
+data.forEach((s,i)=>{
+
+const g=new THREE.Group();
+
+g.position.set(pos[i].x,0,pos[i].z);
+
+scene.add(g);
+models.push(g);
+
+if(i<6)buildMill(g,i);
+else if(i<8)buildHydro(g,i);
+else if(i===8)buildWind(g,i);
+else if(i===9)buildSolar(g);
+else if(i<12)industrial(g,i);
+else if(i===12)buildNuclear(g);
+else buildFusion(g,i);
+
+// Qurilish joyi
+
+const plot=new THREE.Group();
+
+plot.position.set(pos[i].x,.15,pos[i].z);
+
+box(5,.08,4,0xc5bd9d,0,0,0,plot);
+
+for(const x of [-2.4,2.4]){
+for(const z of [-1.9,1.9]){
+box(.12,.7,.12,0xb99239,x,.35,z,plot);
 }
 }
 
-if(i===12){
-for(let x of [-2,2]){
-cyl(1.3,2,2.5,0xcbd4d6,x,1.25,0,g);
-cyl(1.1,1.3,2,0xcbd4d6,x,3.5,0,g);
-cyl(1.7,1.1,2,0xcbd4d6,x,5.5,0,g);
-}
-}
+scene.add(plot);
+g.userData.plot=plot;
 
-if(i===13){
-cyl(3.8,3.8,.6,0x657b90,0,.3,0,g);
-sphere(2.4,0x52d2e5,0,3,0,g);
-let w=mesh(new THREE.TorusGeometry(3,.22,10,32),0xb2ffff,0,3,0,g);
-wheels.push({w,i,speed:.8});
-for(let k=0;k<6;k++){
-let a=k*Math.PI/3;
-cyl(.2,.3,5,0xa8b9c2,Math.cos(a)*3.5,2.5,Math.sin(a)*3.5,g);
-}
-}
+// Chiqindilar
 
-let trash=new THREE.Group();
-trash.position.set(pos[i].x,.2,0);
+const trash=new THREE.Group();
+
+trash.position.set(pos[i].x,.17,0);
 scene.add(trash);
 rubbish.push(trash);
 
-for(let k=0;k<7;k++){
-let b=box(.35,.2,.6,[0x8c6443,0x748b55,0xb9b5aa][k%3],rand()*5-2.5,0,rand()*4-2,trash);
+for(let j=0;j<7;j++){
+const b=box(
+.25,.12,.4,
+[0x8b6342,0x84965c,0xc2c1b7][j%3],
+rand()*4-2,
+0,
+rand()*3-1.5,
+trash
+);
+
 b.rotation.y=rand()*6;
 }
 
-let l=document.createElement("div");
+// Stansiya interfeysi
+
+const l=document.createElement("div");
+
 l.className="station";
+
 $("labels").appendChild(l);
 labels.push(l);
+
 });
 
-// Uchayotgan qushlar
+// =====================================
+// QUSHLAR
+// =====================================
 
-for(let i=0;i<8;i++){
-let b=new THREE.Group();
-let left=box(.85,.045,.23,0xeeeeee,-.43,0,0,b);
-let right=box(.85,.045,.23,0xeeeeee,.43,0,0,b);
-sphere(.16,0xe7e7e7,0,0,0,b);
+for(let j=0;j<6;j++){
+
+const b=new THREE.Group();
+
+const left=new THREE.Group();
+const right=new THREE.Group();
+
+b.add(left,right);
+
+sphere(.13,0xe7e9e5,0,0,0,b);
+
+box(.65,.035,.18,0xf0f0e9,-.33,0,0,left);
+box(.65,.035,.18,0xf0f0e9,.33,0,0,right);
+
 scene.add(b);
-birds.push({b,left,right,phase:i*.8});
-}
 
-function refresh(){
-world.forEach((g,i)=>g.visible=i<=state.region);
-clouds.forEach((g,i)=>g.visible=i>state.region);
-
-models.forEach((g,i)=>{
-g.visible=state.levels[i]>0&&data[i][3]<=state.region;
-g.scale.setScalar(1+Math.min(.35,Math.floor(state.levels[i]/10)*.025));
-rubbish[i].visible=state.trash[i]&&g.visible;
-
-labels[i].innerHTML=`
-<strong onclick="showStation(${i})">${state.levels[i]?"$"+fmt(rate(i))+"/s":data[i][0]}</strong>
-<button onclick="upgrade(${i},event)">${state.levels[i]?"⬆":"🔨"} $${fmt(price(i))}</button>
-<small>Lv.${state.levels[i]} ${state.fault[i]?"⚠️":""}</small>`;
+birds.push({
+b,left,right,
+phase:j*1.05
 });
+
 }
 
-function focusRegion(i){
-controls.target.set(i*65,0,0);
-camera.position.set(i*65+24,39,42);
-sun.position.set(i*65-30,55,30);
-sun.target.position.set(i*65,0,0);
-controls.update();
+// =====================================
+// YOMG‘IR ANIMATSIYASI
+// =====================================
+
+const rainCount=450;
+const rainArray=new Float32Array(rainCount*6);
+
+const rainGeo=new THREE.BufferGeometry();
+
+rainGeo.setAttribute(
+"position",
+new THREE.BufferAttribute(rainArray,3)
+);
+
+const rain=new THREE.LineSegments(
+rainGeo,
+new THREE.LineBasicMaterial({
+color:0xb9def3,
+transparent:true,
+opacity:.45
+})
+);
+
+rain.frustumCulled=false;
+rain.visible=false;
+scene.add(rain);
+
+const drops=[];
+
+for(let j=0;j<rainCount;j++){
+drops.push({
+x:rand()*65-32.5,
+y:rand()*35,
+z:rand()*55-27.5,
+speed:13+rand()*10
+});
 }
 
 let weather=0;
 let night=false;
 
+function applyWeather(){
+
+$("weather").textContent=
+(night?"🌙 ":"")+
+["☀️ Quyoshli","🌧️ Yomg‘ir","🌬️ Shamol","☁️ Bulutli"][weather];
+
+const sky=night?0x40566e:
+weather===1?0x8dabbc:
+weather===3?0xa8bec9:
+0x9bcce7;
+
+scene.background.setHex(sky);
+scene.fog.color.setHex(sky);
+
+hemi.intensity=night?.5:.85;
+
+sun.intensity=night?.35:
+weather===1?.65:
+weather===3?.8:1.15;
+
+sun.color.setHex(
+night?0xc1d6ff:0xfff0d7
+);
+
+rain.visible=weather===1;
+
+lamps.forEach(l=>{
+l.material.emissiveIntensity=night?.9:0;
+});
+
+}
+
 setInterval(()=>{
 weather=(weather+1)%4;
-$("weather").textContent=["☀️ Quyoshli","🌧️ Yomg‘ir","🌬️ Shamol","☁️ Bulutli"][weather];
+applyWeather();
 },90000);
 
 setInterval(()=>{
 night=!night;
-scene.background.setHex(night?0x344c69:0xaed9ee);
-scene.fog.color.copy(scene.background);
-sun.intensity=night?.25:1.15;
+applyWeather();
 },240000);
 
+// =====================================
+// BIR BARMOQLI KAMERA
+// =====================================
+
+let mapX=0;
+let targetX=0;
+let dragging=false;
+let pointerId=null;
+let lastX=0;
+
+const canvas=renderer.domElement;
+
+canvas.addEventListener("pointerdown",e=>{
+
+if(dragging)return;
+
+dragging=true;
+pointerId=e.pointerId;
+lastX=e.clientX;
+
+canvas.setPointerCapture(e.pointerId);
+
+});
+
+canvas.addEventListener("pointermove",e=>{
+
+if(!dragging||e.pointerId!==pointerId)return;
+
+const dx=e.clientX-lastX;
+
+targetX-=dx*.15;
+
+targetX=Math.max(
+-24,
+Math.min(state.region*REGION+24,targetX)
+);
+
+lastX=e.clientX;
+
+});
+
+function stopDrag(e){
+if(e.pointerId!==pointerId)return;
+dragging=false;
+pointerId=null;
+}
+
+canvas.addEventListener("pointerup",stopDrag);
+canvas.addEventListener("pointercancel",stopDrag);
+canvas.addEventListener("lostpointercapture",stopDrag);
+
+canvas.addEventListener("wheel",e=>{
+e.preventDefault();
+},{passive:false});
+
+function focusRegion(i){
+if(i>state.region){
+return toast("Bu hudud hali ochilmagan!");
+}
+targetX=i*REGION;
+}
+
+// =====================================
+// GRAFIKANI YANGILASH
+// =====================================
+
+function refresh(){
+
+world.forEach((g,i)=>{
+g.visible=i<=state.region;
+});
+
+clouds.forEach((g,i)=>{
+g.visible=i>state.region;
+});
+
+models.forEach((g,i)=>{
+
+g.visible=
+state.levels[i]>0&&
+data[i][3]<=state.region;
+
+g.scale.setScalar(1);
+
+g.userData.plot.visible=
+available(i)&&!state.levels[i];
+
+rubbish[i].visible=
+state.trash[i]&&g.visible;
+
+labels[i].innerHTML=`
+<strong onclick="showStation(${i})">
+${state.levels[i]?
+"$"+fmt(rate(i))+"/s":
+data[i][0]}
+</strong>
+<button onclick="upgrade(${i},event)">
+${state.levels[i]?"⬆":"🔨"} $${fmt(price(i))}
+</button>
+<small>
+Lv.${state.levels[i]}
+${state.fault[i]?"⚠️":""}
+${state.trash[i]?"🗑️":""}
+</small>
+`;
+
+});
+
+}
+
+// =====================================
+// YAGONA ANIMATSIYA SIKLI
+// =====================================
+
 const clock=new THREE.Clock();
+
 let time=0;
+let labelTimer=0;
 
-function animate(){
-requestAnimationFrame(animate);
+const vector=new THREE.Vector3();
 
-let dt=Math.min(clock.getDelta(),.05);
-time+=dt;
+function updateLabels(){
 
-wheels.forEach(({w,i,speed})=>{
-if(state.levels[i]&&!state.fault[i])
-w.rotation.z+=dt*speed;
-});
-
-waves.forEach(w=>{
-w.position.x+=dt*2;
-if(w.position.x>32.5)w.position.x=-32.5;
-});
-
-trees.forEach((t,i)=>{
-t.rotation.z=Math.sin(time*1.4+i)*.025;
-});
-
-cars.forEach(({c,dir})=>{
-c.position.x+=dt*dir*3;
-if(c.position.x>32)c.position.x=-32;
-if(c.position.x< -32)c.position.x=32;
-c.rotation.y=dir>0?0:Math.PI;
-});
-
-birds.forEach(({b,left,right,phase})=>{
-let a=time*.17+phase;
-b.position.set(controls.target.x+Math.cos(a)*25,13+Math.sin(a*2)*2,Math.sin(a)*22);
-b.rotation.y=-a;
-left.rotation.z=Math.sin(time*8+phase)*.5;
-right.rotation.z=-left.rotation.z;
-});
-
-clouds.forEach((c,i)=>{
-c.position.z=Math.sin(time*.2+i)*1.2;
-});
-
-waterfalls.forEach((w,i)=>{
-w.material.color.setHex(Math.sin(time*6+i)>0?0x8ee2f5:0x54b9e0);
-});
-
-controls.update();
-
-let used=[];
+const used=[];
 
 labels.forEach((l,i)=>{
+
 if(!available(i)){
-l.style.display="none";return;
+l.style.display="none";
+return;
 }
 
-let v=new THREE.Vector3(pos[i].x,i<6?5:8,pos[i].z);
-v.project(camera);
+const h=i<6?4.6:
+i<8?7:
+i===8?9.5:
+i===9?3:7;
 
-let x=(v.x*.5+.5)*innerWidth;
-let y=(-v.y*.5+.5)*innerHeight;
+vector.set(pos[i].x,h,pos[i].z);
+vector.project(camera);
 
-if(v.z>1||x<30||x>innerWidth-30||y<140||y>innerHeight-115){
-l.style.display="none";return;
+let x=(vector.x*.5+.5)*innerWidth;
+let y=(-vector.y*.5+.5)*innerHeight;
+
+if(
+vector.z>1||
+vector.z<-1||
+x<62||
+x>innerWidth-62||
+y<205||
+y>innerHeight-125
+){
+l.style.display="none";
+return;
 }
 
-for(let p of used){
-if(Math.abs(x-p.x)<100&&Math.abs(y-p.y)<65)y=p.y+65;
+for(const p of used){
+if(Math.abs(x-p.x)<126&&Math.abs(y-p.y)<78){
+y=p.y+80;
+}
 }
 
-if(y>innerHeight-115){l.style.display="none";return}
+if(y>innerHeight-125){
+l.style.display="none";
+return;
+}
 
 used.push({x,y});
+
 l.style.display="block";
 l.style.left=x+"px";
 l.style.top=y+"px";
+
 });
 
-renderer.render(scene,camera);
 }
+
+function animate(){
+
+requestAnimationFrame(animate);
+
+const dt=Math.min(clock.getDelta(),.05);
+
+time+=dt;
+
+// Kamera
+
+mapX+=(targetX-mapX)*
+Math.min(1,dt*10);
+
+const portrait=innerHeight>innerWidth;
+
+camera.position.set(
+mapX,
+portrait?48:43,
+portrait?54:48
+);
+
+camera.lookAt(mapX,0,0);
+camera.updateMatrixWorld();
+
+sun.position.set(mapX-30,55,30);
+sun.target.position.set(mapX,0,0);
+
+const currentRegion=Math.max(
+0,
+Math.min(state.region,Math.round(mapX/REGION))
+);
+
+$("regionName").textContent=
+regionNames[currentRegion];
+
+// Faqat yaqin hududlarni chizish
+
+world.forEach((g,i)=>{
+g.visible=
+i<=state.region&&
+Math.abs(i*REGION-mapX)<125;
+});
+
+models.forEach((g,i)=>{
+g.visible=
+state.levels[i]>0&&
+data[i][3]<=state.region&&
+Math.abs(pos[i].x-mapX)<125;
+});
+
+clouds.forEach((g,i)=>{
+g.visible=
+i>state.region&&
+Math.abs(i*REGION-mapX)<150;
+
+g.position.z=Math.sin(time*.2+i)*1.5;
+});
+
+// Suv oqimi
+
+waterTex.offset.x-=dt*.045;
+waterTex.offset.y+=dt*.007;
+
+lakeTex.offset.x-=dt*.015;
+lakeTex.offset.y+=dt*.009;
+
+fallTextures.forEach(({tex,i})=>{
+if(!state.fault[i]){
+tex.offset.y+=dt*.85;
+}
+});
+
+// Turbinalar
+
+wheels.forEach(({w,i,speed})=>{
+if(
+state.levels[i]&&
+!state.fault[i]&&
+models[i].visible
+){
+w.rotation.z+=dt*speed*
+(i===8&&weather===2?1.8:1);
+}
+});
+
+// Suv ko‘piklari
+
+foam.forEach(o=>{
+o.f.position.x+=dt*o.speed;
+
+if(o.f.position.x>o.start+o.range){
+o.f.position.x=o.start;
+}
+});
+
+// Mashinalar
+
+cars.forEach(({c,dir,speed})=>{
+
+c.position.x+=dt*dir*speed;
+
+if(c.position.x>38)c.position.x=-38;
+if(c.position.x<-38)c.position.x=38;
+
+});
+
+// Qushlar
+
+birds.forEach(({b,left,right,phase})=>{
+
+const a=time*.14+phase;
+
+b.position.set(
+mapX+Math.cos(a)*23,
+12+Math.sin(a*2)*1.7,
+Math.sin(a)*20
+);
+
+b.rotation.y=-a;
+
+left.rotation.z=Math.sin(time*7+phase)*.55;
+right.rotation.z=-left.rotation.z;
+
+});
+
+// Tutun va bug‘
+
+smoke.forEach(o=>{
+
+o.age+=dt*.65;
+
+if(o.age>4)o.age=0;
+
+o.s.position.set(
+o.x+o.age*.4,
+o.y+o.age,
+o.z+o.age*.13
+);
+
+o.s.scale.set(
+1+o.age*.45,
+1+o.age*.45,
+1
+);
+
+o.s.material.opacity=
+Math.max(0,.4-o.age*.09);
+
+});
+
+// Yomg‘ir
+
+if(rain.visible){
+
+drops.forEach((d,j)=>{
+
+d.y-=dt*d.speed;
+
+if(d.y<0){
+d.y=30;
+d.x=rand()*65-32.5;
+d.z=rand()*55-27.5;
+}
+
+const a=j*6;
+
+rainArray[a]=mapX+d.x;
+rainArray[a+1]=d.y;
+rainArray[a+2]=d.z;
+
+rainArray[a+3]=mapX+d.x+.13;
+rainArray[a+4]=d.y+.75;
+rainArray[a+5]=d.z+.08;
+
+});
+
+rainGeo.attributes.position.needsUpdate=true;
+
+}
+
+// Interfeys 20 FPS atrofida yangilanadi
+
+labelTimer+=dt;
+
+if(labelTimer>=.05){
+labelTimer=0;
+updateLabels();
+}
+
+renderer.render(scene,camera);
+
+}
+
+// =====================================
+// IQTISODIY TIZIM
+// =====================================
 
 let seconds=0;
 
 setInterval(()=>{
+
 seconds++;
+
 earn(income());
 
 for(let i=0;i<14;i++){
-if(!state.levels[i])continue;
-state.health[i]=Math.max(35,state.health[i]-.003);
 
-if(state.mechanics&&seconds%Math.max(5,30-state.managers*3)===0){
-state.health[i]=Math.min(100,state.health[i]+state.mechanics*5);
-if(state.health[i]>80)state.fault[i]=false;
+if(!state.levels[i])continue;
+
+state.health[i]=Math.max(
+35,state.health[i]-.003
+);
+
+if(
+state.mechanics&&
+seconds%Math.max(5,30-state.managers*3)===0
+){
+
+const hadFault=state.fault[i];
+
+state.health[i]=Math.min(
+100,
+state.health[i]+state.mechanics*5
+);
+
+if(state.health[i]>80){
+state.fault[i]=false;
+if(hadFault)state.repairs++;
 }
 
-if(state.cleaners&&seconds%Math.max(5,25-state.managers*3)===0&&state.trash[i]){
+}
+
+if(
+state.cleaners&&
+seconds%Math.max(5,25-state.managers*3)===0&&
+state.trash[i]
+){
 state.trash[i]=false;
 state.cleaned++;
 }
+
 }
 
 if(seconds%120===0){
-let active=state.levels.map((l,i)=>l>0?i:-1).filter(i=>i>=0);
-let i=active[Math.floor(Math.random()*active.length)];
+
+const active=state.levels.map(
+(l,i)=>l>0?i:-1
+).filter(i=>i>=0);
+
+const i=active[
+Math.floor(Math.random()*active.length)
+];
 
 if(i!==undefined){
+
 if(i<8&&Math.random()<.7){
+
 state.trash[i]=true;
 toast("⚠️ Daryoda chiqindi aniqlandi!");
+
 }else{
+
 state.fault[i]=true;
 toast("⚠️ Stansiyada nosozlik!");
+
 }
+
 sound("alarm");
-}
+
 }
 
-if(seconds%15===0)sound("bird");
+}
 
-refresh();update();save();
+refresh();
+update();
+save();
+
 },1000);
 
+// =====================================
+// EKRAN VA SAQLASH
+// =====================================
+
 addEventListener("resize",()=>{
+
 camera.aspect=innerWidth/innerHeight;
 camera.updateProjectionMatrix();
+
 renderer.setSize(innerWidth,innerHeight);
+
 });
 
 addEventListener("pagehide",save);
 
-let offline=Math.min(14400,Math.max(0,(Date.now()-state.last)/1000));
+// Oflayn daromad
+
+const offline=Math.min(
+14400,
+Math.max(0,(Date.now()-state.last)/1000)
+);
+
 if(offline>60){
-let reward=income()*offline*.3;
+
+const reward=income()*offline*.3;
+
 earn(reward);
+
 toast("Oflayn daromad: $"+fmt(reward));
+
 }
 
+// O‘yinni ishga tushirish
+
+applyWeather();
 refresh();
 update();
 showTutorial();
 animate();
 save();
+
 </script>
 </body>
-<script src="graphics.js"></script>
-<script src="music.js"></script>
-
-<script>
-(function upgradeToV7() {
-
-    document.title = "Energy Empire 3D V7.0";
-
-    GraphicsV7.lighting(renderer, scene, sun);
-
-    renderer.setPixelRatio(
-        Math.min(window.devicePixelRatio, 1.5)
-    );
-
-    sun.shadow.mapSize.set(1024, 1024);
-
-    // Eski ulkan bulutlarni olib tashlash
-
-    scene.children.slice().forEach(obj => {
-        if (
-            obj.isMesh &&
-            obj.geometry.type === "SphereGeometry" &&
-            obj.geometry.parameters.radius >= 7
-        ) {
-            scene.remove(obj);
-        }
-    });
-
-    // Yangi landshaft va daryo
-
-    const riversV7 = [];
-
-    world.forEach((g, r) => {
-
-        g.children.slice().forEach(obj => {
-            if (
-                obj.isMesh &&
-                obj.geometry.type === "BoxGeometry" &&
-                obj.geometry.parameters.width === 65 &&
-                obj.geometry.parameters.depth !== 3.5
-            ) {
-                g.remove(obj);
-            }
-        });
-
-        const ground = GraphicsV7.ground(65, 64);
-        ground.position.y = -1.05;
-        ground.receiveShadow = true;
-        g.add(ground);
-
-        box(65, .06, 9, 0xb8a17b, 0, .01, 0, g);
-
-        const river = GraphicsV7.river(65, 7);
-        river.rotation.x = -Math.PI / 2;
-        river.position.y = .09;
-        river.receiveShadow = true;
-
-        g.add(river);
-        riversV7.push(river);
-
-        // Daryo bo‘yidagi toshlar
-
-        for (let j = 0; j < 35; j++) {
-            const rock = mesh(
-                new THREE.DodecahedronGeometry(
-                    .25 + rand() * .55, 0
-                ),
-                0x8c9485,
-                rand() * 62 - 31,
-                .18,
-                (j % 2 ? 1 : -1) *
-                (3.8 + rand() * 1.3),
-                g
-            );
-
-            rock.scale.y = .45 + rand() * .6;
-            rock.rotation.y = rand() * Math.PI;
-        }
-
-        // Tabiiy tepaliklar
-
-        for (let j = 0; j < 7; j++) {
-            const hill = mesh(
-                new THREE.IcosahedronGeometry(
-                    4 + rand() * 4, 1
-                ),
-                j % 2 ? 0x648b43 : 0x799a51,
-                -27 + j * 9,
-                -.8,
-                -26,
-                g
-            );
-
-            hill.scale.set(1.4, .65, 1);
-        }
-    });
-
-    // Yumshoq bulutlar
-
-    clouds.forEach((group, r) => {
-
-        group.clear();
-
-        for (let j = 0; j < 24; j++) {
-
-            const cloud = GraphicsV7.cloud(
-                rand() * 60 - 30,
-                7 + rand() * 3,
-                rand() * 58 - 29,
-                19 + rand() * 9
-            );
-
-            group.add(cloud);
-        }
-    });
-
-    // Stansiyalarga qo‘shimcha detallar
-
-    models.forEach((g, i) => {
-
-        if (i < 6) {
-
-            const h = 2.5 + i * .4;
-
-            // Poydevor
-            box(
-                5.8, .35, 4.8,
-                0x929c91,
-                0, .18, 0, g
-            );
-
-            // Deraza romlari
-            for (let x of [-1, 1]) {
-
-                box(
-                    .85, 1, .12,
-                    0xeee8d8,
-                    x, h * .65, 1.62, g
-                );
-
-                box(
-                    .65, .8, .14,
-                    0x39788e,
-                    x, h * .65, 1.69, g
-                );
-
-                box(
-                    .07, .8, .16,
-                    0xeee8d8,
-                    x, h * .65, 1.77, g
-                );
-            }
-
-            // Kirish zinapoyalari
-
-            for (let j = 0; j < 3; j++) {
-                box(
-                    1.5,
-                    .13,
-                    .45,
-                    0xb5b7ad,
-                    0,
-                    .08 + j * .13,
-                    2.8 - j * .35,
-                    g
-                );
-            }
-
-            // Mo‘ri
-
-            box(
-                .45, 1.7, .45,
-                0x98604b,
-                1.15, h + .5, -.7, g
-            );
-
-            box(
-                .65, .18, .65,
-                0x655c50,
-                1.15, h + 1.35, -.7, g
-            );
-
-            // Generator
-
-            if (i >= 2) {
-
-                const generator = cyl(
-                    .55, .55, 1.8,
-                    0x426d83,
-                    2.8, .8, 0, g, 24
-                );
-
-                generator.rotation.z =
-                    Math.PI / 2;
-
-                box(
-                    2.2, .25, 1.6,
-                    0x555e63,
-                    2.8, .2, 0, g
-                );
-            }
-        }
-
-        // GES to‘g‘onlari
-
-        if (i === 6 || i === 7) {
-
-            for (let z = -6; z <= 6; z += 2) {
-
-                box(
-                    .5, 5.4, .6,
-                    0x929da2,
-                    1.5, 2.7, z, g
-                );
-
-                box(
-                    .12, .85, .12,
-                    0x566771,
-                    1.3, 5.8, z, g
-                );
-            }
-
-            box(
-                .12, .12, 14,
-                0x566771,
-                1.3, 6.2, 0, g
-            );
-
-            // Turbina quvurlari
-
-            for (let z of [-3.5, 0, 3.5]) {
-
-                const pipe = cyl(
-                    .65, .65, 4,
-                    0x647b88,
-                    2.6, 1.2, z, g, 24
-                );
-
-                pipe.rotation.z = Math.PI / 2;
-            }
-        }
-
-        // Quyosh panellarining kataklari
-
-        if (i === 9) {
-
-            for (let a = -2; a <= 2; a++) {
-                for (let b = -2; b <= 2; b++) {
-
-                    const frame = box(
-                        1.52, .04, 1.72,
-                        0xb5cbd6,
-                        a * 1.6,
-                        1.07,
-                        b * 1.8,
-                        g
-                    );
-
-                    frame.rotation.x = .35;
-
-                    const panel = box(
-                        1.42, .04, 1.62,
-                        0x173c72,
-                        a * 1.6,
-                        1.11,
-                        b * 1.8,
-                        g
-                    );
-
-                    panel.rotation.x = .35;
-                }
-            }
-        }
-    });
-
-    // Elektr uzatish ustunlari
-
-    world.forEach(g => {
-
-        for (let x = -27; x <= 27; x += 18) {
-
-            cyl(
-                .09, .16, 5.5,
-                0x65747b,
-                x, 2.75, 25, g
-            );
-
-            box(
-                2.8, .15, .15,
-                0x65747b,
-                x, 5.1, 25, g
-            );
-
-            for (let a of [-1, 0, 1]) {
-                cyl(
-                    .12, .12, .25,
-                    0xd8e2e5,
-                    x + a, 5.3, 25, g
-                );
-            }
-        }
-
-        for (let a of [-1, 0, 1]) {
-
-            const points = [];
-
-            for (let x = -32.5; x <= 32.5; x++) {
-
-                points.push(
-                    new THREE.Vector3(
-                        x,
-                        5.15 -
-                        Math.abs(
-                            Math.sin(
-                                (x + 27) / 18 * Math.PI
-                            )
-                        ) * .6,
-                        25 + a * .1
-                    )
-                );
-            }
-
-            const line = new THREE.Line(
-                new THREE.BufferGeometry()
-                    .setFromPoints(points),
-                new THREE.LineBasicMaterial({
-                    color: 0x41494e
-                })
-            );
-
-            g.add(line);
-        }
-    });
-
-    // Fon musiqasi
-
-    document.addEventListener("pointerdown", () => {
-        if (state.sound && !document.hidden) {
-            MusicV7.start();
-        }
-    });
-
-    setInterval(() => {
-
-        if (!state.sound || document.hidden) {
-            MusicV7.stop();
-        }
-
-    }, 500);
-
-    document.addEventListener(
-        "visibilitychange",
-        () => {
-
-            if (document.hidden) {
-                MusicV7.stop();
-            } else if (state.sound) {
-                MusicV7.start();
-            }
-        }
-    );
-
-    // Suv animatsiyasi
-
-    let lastV7 = performance.now();
-
-    function animateV7(now) {
-
-        const dt = Math.min(
-            (now - lastV7) / 1000, .05
-        );
-
-        lastV7 = now;
-
-        GraphicsV7.animate(dt);
-
-        requestAnimationFrame(animateV7);
-    }
-
-    requestAnimationFrame(animateV7);
-
-    refresh();
-    update();
-    save();
-
-    toast("⚡ Energy Empire 3D V7.0");
-
-})();
-</script>
-
-  
 </html>
-
-<script>
-(function fixedCameraV7(){
-
-    controls.enabled = false;
-
-    const canvas = renderer.domElement;
-
-    let mapX = controls.target.x;
-    let targetX = mapX;
-    let dragging = false;
-    let lastX = 0;
-    let pointerId = null;
-
-    canvas.style.touchAction = "none";
-
-    function setCamera(){
-
-        mapX += (targetX - mapX) * 0.15;
-
-        camera.position.set(mapX, 43, 48);
-
-        controls.target.set(mapX, 0, 0);
-
-        camera.lookAt(mapX, 0, 0);
-
-        sun.position.set(mapX - 30, 55, 30);
-        sun.target.position.set(mapX, 0, 0);
-
-        requestAnimationFrame(setCamera);
-    }
-
-    canvas.addEventListener("pointerdown", e => {
-
-        if(dragging) return;
-
-        dragging = true;
-        pointerId = e.pointerId;
-        lastX = e.clientX;
-
-        canvas.setPointerCapture(e.pointerId);
-    });
-
-    canvas.addEventListener("pointermove", e => {
-
-        if(!dragging || e.pointerId !== pointerId) return;
-
-        const dx = e.clientX - lastX;
-
-        targetX -= dx * 0.16;
-
-        targetX = Math.max(
-            -18,
-            Math.min(state.region * 65 + 18, targetX)
-        );
-
-        lastX = e.clientX;
-    });
-
-    function stopDrag(e){
-
-        if(e.pointerId !== pointerId) return;
-
-        dragging = false;
-        pointerId = null;
-    }
-
-    canvas.addEventListener("pointerup", stopDrag);
-    canvas.addEventListener("pointercancel", stopDrag);
-    canvas.addEventListener("lostpointercapture", stopDrag);
-
-    focusRegion = function(i){
-      
-
-        targetX = i * 65;
-
-    };
-
-    setCamera();
-
-})();
-</script>
-
-<script>
-(function graphicsV8(){
-
-document.title = "Energy Empire 3D V8";
-
-// ===== YORITISH =====
-
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 0.85;
-
-scene.background.setHex(0x8fc5e5);
-
-scene.fog = new THREE.Fog(
-    0x8fc5e5, 110, 260
-);
-
-scene.children.forEach(o => {
-    if(o.isHemisphereLight){
-        o.intensity = 0.55;
-        o.color.setHex(0xdceeff);
-        o.groundColor.setHex(0x526b38);
-    }
-});
-
-sun.intensity = 1.3;
-sun.shadow.normalBias = 0.035;
-
-// ===== TABIIY LANDSHAFT =====
-
-world.forEach((g,r) => {
-
-    g.children.forEach(o => {
-
-        if(!o.isMesh) return;
-
-        const p = o.geometry.parameters;
-
-        if(o.geometry.type === "BoxGeometry"
-            && p.width === 65
-            && p.height === 2){
-
-            o.material.color.setHex(0x8ebd69);
-        }
-
-        if(o.geometry.type === "PlaneGeometry"
-            && p.width === 65){
-
-            o.material.color.setHex(0x369ac0);
-            o.material.roughness = 0.35;
-            o.material.metalness = 0.05;
-        }
-    });
-
-    // Daryo bo‘yidagi o‘simliklar
-
-    for(let j=0;j<30;j++){
-
-        let x = rand()*62-31;
-        let z = (j%2?1:-1)*(4.8+rand()*1.4);
-
-        let bush = mesh(
-            new THREE.IcosahedronGeometry(
-                .25+rand()*.35,1
-            ),
-            j%2?0x397b30:0x649a3b,
-            x,.3,z,g
-        );
-
-        bush.scale.set(1.4,.8,1);
-    }
-
-    // Yo‘l chetidagi chiroqlar
-
-    for(let x=-27;x<32;x+=12){
-
-        cyl(
-            .045,.08,3.4,
-            0x52616b,
-            x,1.7,18.5,g,8
-        );
-
-        box(
-            .65,.12,.22,
-            0x52616b,
-            x+.25,3.35,18.5,g
-        );
-
-        box(
-            .35,.08,.25,
-            0xffedb5,
-            x+.5,3.25,18.5,g
-        );
-    }
-
-    // Piyodalar yo‘lagi
-
-    box(
-        65,.12,.85,
-        0xb7b6aa,
-        0,.08,18.8,g
-    );
-
-    box(
-        65,.12,.85,
-        0xb7b6aa,
-        0,.08,23.2,g
-    );
-});
-
-// ===== TABIIY DARAXTLAR =====
-
-trees.forEach((t,i)=>{
-
-    t.children.slice().forEach(o=>{
-
-        if(o.geometry?.type==="CylinderGeometry"
-            && o.geometry.parameters.radiusTop===0){
-
-            t.remove(o);
-        }
-    });
-
-    let h=2.3+rand()*.7;
-
-    for(let k=0;k<5;k++){
-
-        let crown=mesh(
-            new THREE.IcosahedronGeometry(
-                .8+rand()*.45,1
-            ),
-            [0x306b30,0x42813a,0x58953d][k%3],
-            Math.sin(k*2.4)*.55,
-            h+rand()*.9,
-            Math.cos(k*2.4)*.55,
-            t
-        );
-
-        crown.scale.y=1.2;
-    }
-});
-
-// ===== STANSIYALAR =====
-
-models.forEach((g,i)=>{
-
-    if(i<6){
-
-        let h=2.5+i*.4;
-        let width=3.5+i*.2;
-
-        // Devor bezaklari
-
-        for(let x of [-width/2,width/2]){
-
-            box(
-                .15,h,.16,
-                0x675c49,
-                x,h/2,1.6,g
-            );
-        }
-
-        // Tom qoplamasi
-
-        for(let j=0;j<9;j++){
-
-            let tile=box(
-                width+.6,.07,.13,
-                i<2?0x985632:0x506574,
-                0,
-                h+.2+j*.13,
-                1.65-j*.17,
-                g
-            );
-
-            tile.rotation.x=-.65;
-        }
-
-        // Elektr boshqaruv shkafi
-
-        box(
-            .65,1.1,.45,
-            0x657b85,
-            width/2+.55,.65,1,g
-        );
-
-        box(
-            .3,.3,.05,
-            0x253e48,
-            width/2+.55,.9,1.24,g
-        );
-
-        sphere(
-            .07,0x6dff62,
-            width/2+.55,.6,1.25,g
-        );
-
-        // Himoya panjaralari
-
-        for(let x=-2.5;x<=2.5;x+=.5){
-
-            box(
-                .06,.7,.06,
-                0x53656b,
-                x,.55,2.6,g
-            );
-        }
-
-        box(
-            5.1,.07,.07,
-            0x53656b,
-            0,.9,2.6,g
-        );
-
-        // Metall generatorlar
-
-        if(i>=2){
-
-            for(let j=0;j<6;j++){
-
-                let ring=mesh(
-                    new THREE.TorusGeometry(
-                        .58,.055,6,20
-                    ),
-                    0x364e59,
-                    2.05+j*.25,.8,0,g
-                );
-
-                ring.rotation.y=Math.PI/2;
-            }
-        }
-    }
-
-    // ===== GES TO‘G‘ONLARI =====
-
-    if(i===6||i===7){
-
-        // Beton tayanchlar
-
-        for(let z=-6;z<=6;z+=3){
-
-            let support=box(
-                1.4,4.8,.65,
-                0x939e9e,
-                1.9,2.4,z,g
-            );
-
-            support.rotation.z=-.12;
-        }
-
-        // To‘g‘on ustidagi yo‘l
-
-        box(
-            3.1,.08,14,
-            0x59666e,
-            0,5.45,0,g
-        );
-
-        // Sariq xavfsizlik chiziqlari
-
-        for(let z=-6;z<7;z+=1.5){
-
-            box(
-                .09,.025,.8,
-                0xf5d356,
-                0,5.51,z,g
-            );
-        }
-
-        // GES boshqaruv binosi
-
-        box(
-            3,2.5,2.8,
-            0xe0e1d8,
-            -2,6.5,4.5,g
-        );
-
-        box(
-            3.3,.25,3.1,
-            0x526875,
-            -2,7.85,4.5,g
-        );
-
-        for(let x=-3;x<=-1;x++){
-
-            box(
-                .65,.85,.08,
-                0x39748d,
-                x,6.8,5.94,g
-            );
-        }
-    }
-
-    // ===== SHAMOL STANSIYASI =====
-
-    if(i===8){
-
-        for(let x of [-4,0,4]){
-
-            box(
-                1.5,.35,1.5,
-                0x9ba6a5,
-                x,.18,0,g
-            );
-
-            box(
-                .55,1.1,.08,
-                0x607780,
-                x,.9,.3,g
-            );
-        }
-    }
-
-    // ===== SANOAT STANSIYALARI =====
-
-    if(i>=10){
-
-        for(let j=0;j<4;j++){
-
-            box(
-                .8,.9,.08,
-                0x416a7b,
-                -2+j*1.3,1.9,2.56,g
-            );
-        }
-
-        for(let j=0;j<3;j++){
-
-            let pipe=cyl(
-                .18,.18,4.5,
-                0xb0b9bd,
-                0,.8+j*.4,3,g,12
-            );
-
-            pipe.rotation.z=Math.PI/2;
-        }
-    }
-});
-
-// ===== GES SUV KO‘PIGI =====
-
-const foamParticles=[];
-
-models.forEach((g,i)=>{
-
-    if(i!==6&&i!==7)return;
-
-    for(let j=0;j<35;j++){
-
-        let foam=sphere(
-            .06+rand()*.12,
-            0xe4f8ff,
-            2+rand()*5,
-            .18,
-            rand()*12-6,
-            g
-        );
-
-        foam.castShadow=false;
-
-        foam.material.transparent=true;
-        foam.material.opacity=.55;
-
-        foamParticles.push({
-            foam,
-            speed:1+rand()*2,
-            start:2
-        });
-    }
-});
-
-// ===== STANSIYA TUGMALARI =====
-
-const newStyle=document.createElement("style");
-
-newStyle.textContent=`
-.station{
-    padding:5px 7px;
-    background:#173d4cdd;
-    border:1px solid #ffffff88;
-    border-radius:12px;
-    box-shadow:0 3px 8px #0003;
-    max-width:140px;
-}
-
-.station strong{
-    font-size:12px;
-    color:#fff;
-    margin-bottom:4px;
-    white-space:normal;
-}
-
-.station button{
-    background:linear-gradient(
-        #80cf45,#38982e
-    );
-    border:2px solid #e4ffda;
-    border-radius:9px;
-    padding:6px 10px;
-    font-size:12px;
-}
-
-.station small{
-    font-size:10px;
-    margin-top:3px;
-}
-
-#top{
-    background:linear-gradient(
-        #367a9c,#21526f
-    );
-}
-
-#bottom button{
-    background:linear-gradient(
-        #71b94b,#357b30
-    );
-}
-`;
-
-document.head.appendChild(newStyle);
-
-// ===== ANIMATSIYA =====
-
-let previous=performance.now();
-
-function visualUpdate(now){
-
-    let dt=Math.min(
-        (now-previous)/1000,.05
-    );
-
-    previous=now;
-
-    foamParticles.forEach(({foam,speed,start})=>{
-
-        foam.position.x+=dt*speed;
-
-        if(foam.position.x>7){
-
-            foam.position.x=start;
-        }
-    });
-
-    // Ustma-ust tushgan tugmalarni yashirish
-
-    const occupied=[];
-
-    labels.forEach((label,i)=>{
-
-        if(label.style.display==="none")return;
-
-        const rect=label.getBoundingClientRect();
-
-        let overlap=occupied.some(r=>
-            rect.left<r.right+6 &&
-            rect.right>r.left-6 &&
-            rect.top<r.bottom+6 &&
-            rect.bottom>r.top-6
-        );
-
-        if(overlap){
-
-            label.style.display="none";
-
-        }else{
-
-            occupied.push(rect);
-        }
-    });
-
-    requestAnimationFrame(visualUpdate);
-}
-
-requestAnimationFrame(visualUpdate);
-
-refresh();
-update();
-
-toast("⚡ V8 — Grafik yangilanish");
-
-})();
-</script>
-
-<script>
-(function hydroV9(){
-
-document.title = "Energy Empire 3D V9";
-
-// ===== GRAFIKA VA YORITISH =====
-
-renderer.toneMapping = THREE.NoToneMapping;
-renderer.toneMappingExposure = 1;
-
-scene.traverse(o=>{
-    if(o.isHemisphereLight){
-        o.intensity = .48;
-        o.groundColor.setHex(0x456033);
-    }
-});
-
-sun.intensity = .85;
-
-const flowingWater = [];
-
-// ===== SUV TEKSTURASI =====
-
-const canvas = document.createElement("canvas");
-canvas.width = canvas.height = 512;
-
-const ctx = canvas.getContext("2d");
-
-ctx.fillStyle = "#176c99";
-ctx.fillRect(0,0,512,512);
-
-for(let i=0;i<2200;i++){
-
-    let x=Math.random()*512;
-    let y=Math.random()*512;
-
-    ctx.strokeStyle =
-        `rgba(180,235,255,${Math.random()*.23})`;
-
-    ctx.lineWidth = .5+Math.random()*2;
-
-    ctx.beginPath();
-    ctx.moveTo(x,y);
-
-    ctx.bezierCurveTo(
-        x+10,y-3,
-        x+20,y+3,
-        x+35,y
-    );
-
-    ctx.stroke();
-}
-
-const waterTexture = new THREE.CanvasTexture(canvas);
-
-waterTexture.wrapS = THREE.RepeatWrapping;
-waterTexture.wrapT = THREE.RepeatWrapping;
-waterTexture.repeat.set(4,4);
-waterTexture.encoding = THREE.sRGBEncoding;
-
-const waterMaterial = new THREE.MeshStandardMaterial({
-    map:waterTexture,
-    color:0x78c9ee,
-    roughness:.32,
-    metalness:.08
-});
-
-// ===== DARYONI YANGILASH =====
-
-world.forEach(g=>{
-
-    g.children.forEach(o=>{
-
-        if(!o.isMesh)return;
-
-        if(o.geometry.type==="PlaneGeometry"
-            && o.geometry.parameters.width===65){
-
-            o.material=waterMaterial;
-        }
-    });
-});
-
-// ===== GES MODELLARI =====
-
-[6,7].forEach(i=>{
-
-    const g=models[i];
-
-    // Eski GES modelini olib tashlash
-
-    g.clear();
-
-    const big=i===7;
-    const height=big?6:4.5;
-    const width=big?15:11;
-    const length=big?16:12;
-
-    // Tabiiy shakldagi suv ombori
-
-    const shape=new THREE.Shape();
-
-    shape.moveTo(-length,-width/2+1);
-    shape.lineTo(-length*.7,-width/2-1);
-    shape.lineTo(-length*.3,-width/2);
-    shape.lineTo(0,-width/2);
-    shape.lineTo(0,width/2);
-    shape.lineTo(-length*.35,width/2+1);
-    shape.lineTo(-length*.8,width/2);
-    shape.lineTo(-length,width/3);
-    shape.closePath();
-
-    const lake=new THREE.Mesh(
-        new THREE.ShapeGeometry(shape),
-        waterMaterial
-    );
-
-    lake.rotation.x=-Math.PI/2;
-    lake.position.y=.16;
-
-    g.add(lake);
-
-    // Qirg‘oqdagi tabiiy toshlar
-
-    for(let side of [-1,1]){
-
-        for(let x=-length;x<0;x+=.8){
-
-            let rock=mesh(
-                new THREE.DodecahedronGeometry(
-                    .4+rand()*.65,0
-                ),
-                [0x747b73,0x93958a,0x686f67]
-                [Math.floor(rand()*3)],
-                x,
-                .25,
-                side*(width/2+rand()*.6),
-                g
-            );
-
-            rock.scale.set(1.3,.65,1);
-            rock.rotation.y=rand()*6;
-        }
-    }
-
-    // Beton to‘g‘on
-
-    box(
-        2.5,height,width,
-        0x9ca6a7,
-        0,height/2,0,g
-    );
-
-    box(
-        3.3,.3,width+.6,
-        0x626e73,
-        0,height+.15,0,g
-    );
-
-    // To‘g‘onning beton tayanchlari
-
-    for(let z=-width/2;z<=width/2;z+=2.5){
-
-        let support=box(
-            1.4,height,.55,
-            0x7b888b,
-            1.5,height/2,z,g
-        );
-
-        support.rotation.z=-.12;
-    }
-
-    // Sharsharalar
-
-    const gates=big?4:3;
-
-    for(let k=0;k<gates;k++){
-
-        const z=(k-(gates-1)/2)*2.6;
-
-        box(
-            .25,height*.7,1.9,
-            0x344b55,
-            1.35,height*.4,z,g
-        );
-
-        const waterfall=new THREE.Mesh(
-            new THREE.PlaneGeometry(
-                1.7,height*.8
-            ),
-            new THREE.MeshStandardMaterial({
-                map:waterTexture.clone(),
-                color:0x8cdef5,
-                transparent:true,
-                opacity:.92,
-                side:THREE.DoubleSide,
-                roughness:.35
-            })
-        );
-
-        waterfall.material.map.repeat.set(1,3);
-
-        waterfall.rotation.y=Math.PI/2;
-        waterfall.rotation.z=-.12;
-
-        waterfall.position.set(
-            1.65,height*.4,z
-        );
-
-        g.add(waterfall);
-
-        flowingWater.push(waterfall);
-
-        // Sharshara tagidagi ko‘pik
-
-        for(let j=0;j<15;j++){
-
-            let foam=sphere(
-                .08+rand()*.13,
-                0xe5f8ff,
-                2+rand()*2,
-                .2,
-                z+rand()*1.6-.8,
-                g
-            );
-
-            foam.castShadow=false;
-
-            flowingWater.push({
-                foam,
-                speed:.8+rand()*1.8
-            });
-        }
-    }
-
-    // Elektr ishlab chiqarish binosi
-
-    box(
-        5,2.8,4.2,
-        0xb7c0bc,
-        4,1.4,width/2+1,g
-    );
-
-    box(
-        5.4,.35,4.6,
-        0x405963,
-        4,2.95,width/2+1,g
-    );
-
-    for(let x=2.4;x<6;x+=1.1){
-
-        box(
-            .8,1,.08,
-            0x245b78,
-            x,1.8,width/2+3.14,g
-        );
-    }
-
-    // Turbinalar
-
-    for(let z of [-2.5,0,2.5]){
-
-        let pipe=cyl(
-            .6,.6,3.5,
-            0x476b7d,
-            3,.65,z,g,24
-        );
-
-        pipe.rotation.z=Math.PI/2;
-
-        for(let j=0;j<4;j++){
-
-            let ring=mesh(
-                new THREE.TorusGeometry(
-                    .63,.07,8,24
-                ),
-                0x83959d,
-                1.8+j*.8,.65,z,g
-            );
-
-            ring.rotation.y=Math.PI/2;
-        }
-    }
-
-    // To‘g‘on ustidagi panjara
-
-    for(let z=-width/2;z<=width/2;z+=1){
-
-        box(
-            .07,.8,.07,
-            0x46565e,
-            1.4,height+.55,z,g
-        );
-    }
-
-    box(
-        .08,.08,width,
-        0x46565e,
-        1.4,height+.95,0,g
-    );
-
-    // Yo‘l belgilari
-
-    for(let z=-width/2+.5;z<width/2;z+=1.5){
-
-        box(
-            .09,.025,.8,
-            0xe6cf68,
-            0,height+.32,z,g
-        );
-    }
-
-});
-
-// ===== STANSIYA O‘LCHAMLARI =====
-
-// Katta darajada binolar haddan tashqari
-// kattalashib ketishining oldini olish.
-
-const oldRefreshV9=refresh;
-
-refresh=function(){
-
-    oldRefreshV9();
-
-    models.forEach((g,i)=>{
-
-        g.scale.setScalar(
-            1+Math.min(
-                .08,
-                state.levels[i]*.001
-            )
-        );
-    });
-};
-
-// ===== SUV ANIMATSIYASI =====
-
-let lastV9=performance.now();
-
-function animateHydro(now){
-
-    let dt=Math.min(
-        (now-lastV9)/1000,.05
-    );
-
-    lastV9=now;
-
-    waterTexture.offset.x-=dt*.045;
-
-    flowingWater.forEach(o=>{
-
-        if(o.foam){
-
-            o.foam.position.x+=dt*o.speed;
-
-            if(o.foam.position.x>5){
-
-                o.foam.position.x=2;
-            }
-
-        }else{
-
-            o.material.map.offset.y+=dt*.8;
-        }
-    });
-
-    requestAnimationFrame(animateHydro);
-}
-
-requestAnimationFrame(animateHydro);
-
-refresh();
-update();
-
-toast("💧 V9 — Yangi GES modellari");
-
-})();
-</script>
-
-<script>
-(function graphicsV10(){
-
-document.title = "Energy Empire 3D V10";
-
-const waterAnimations = [];
-const foamAnimations = [];
-
-// ===== YANGI SUV TEGIRMONLARI =====
-
-for(let i=0;i<6;i++){
-
-    const g=models[i];
-
-    g.clear();
-
-    for(let j=wheels.length-1;j>=0;j--){
-        if(wheels[j].i===i){
-            wheels.splice(j,1);
-        }
-    }
-
-    const h=2.5+i*.35;
-    const width=3.5+i*.35;
-
-    const wallColors=[
-        0xa98152,
-        0xc7ad80,
-        0x9baeb2,
-        0xb1a394,
-        0x879ca5,
-        0x76958e
-    ];
-
-    // Beton poydevor
-
-    box(
-        width+1,.4,4.8,
-        0x838c85,
-        0,.2,0,g
-    );
-
-    // Stansiya binosi
-
-    box(
-        width,h,3.6,
-        wallColors[i],
-        0,h/2+.4,0,g
-    );
-
-    // Devor ustunlari
-
-    for(let x of [-width/2,width/2]){
-
-        box(
-            .22,h,.22,
-            0x62594c,
-            x,h/2+.4,1.82,g
-        );
-    }
-
-    // Ikki tomonlama tom
-
-    for(let side of [-1,1]){
-
-        let roof=box(
-            width+.65,.2,2.35,
-            i<2?0x75432b:0x415b68,
-            0,h+1,side*.96,g
-        );
-
-        roof.rotation.x=side*.48;
-
-        for(let j=0;j<8;j++){
-
-            let tile=box(
-                width+.7,.08,.08,
-                i<2?0x9b603d:0x617884,
-                0,
-                h+.52+j*.12,
-                side*(1.95-j*.24),
-                g
-            );
-
-            tile.rotation.x=side*.48;
-        }
-    }
-
-    // Eshik
-
-    box(
-        1.05,1.8,.12,
-        0x594536,
-        0,1.3,1.85,g
-    );
-
-    sphere(
-        .06,0xd7b15d,
-        .35,1.2,1.94,g
-    );
-
-    // Derazalar
-
-    for(let x of [-width*.32,width*.32]){
-
-        box(
-            .85,1,.12,
-            0xe3ddd0,
-            x,h*.65,1.85,g
-        );
-
-        box(
-            .68,.82,.14,
-            0x285c78,
-            x,h*.65,1.92,g
-        );
-
-        box(
-            .055,.82,.16,
-            0xc6d4d6,
-            x,h*.65,2,g
-        );
-
-        box(
-            .68,.055,.16,
-            0xc6d4d6,
-            x,h*.65,2,g
-        );
-    }
-
-    // Zinapoya
-
-    for(let j=0;j<3;j++){
-
-        box(
-            1.5,.12,.5,
-            0xa3aaa3,
-            0,.08+j*.12,
-            2.9-j*.4,g
-        );
-    }
-
-    // Suv turbinalari
-
-    const count=i>=3?2:1;
-    const radius=1.35+i*.13;
-
-    for(let k=0;k<count;k++){
-
-        let w=new THREE.Group();
-
-        w.position.set(
-            count===1?0:(k-.5)*3.4,
-            radius+.1,
-            -3.3
-        );
-
-        g.add(w);
-
-        const metal=i<2?0x80512d:0x566d79;
-
-        for(let z of [-.48,.48]){
-
-            mesh(
-                new THREE.TorusGeometry(
-                    radius,.11,8,32
-                ),
-                metal,0,0,z,w
-            );
-        }
-
-        // Markaziy o‘q
-
-        let axle=cyl(
-            .24,.24,1.5,
-            0x3d4d53,
-            0,0,0,w,20
-        );
-
-        axle.rotation.x=Math.PI/2;
-
-        // Turbina parraklari
-
-        const blades=10+i*2;
-
-        for(let j=0;j<blades;j++){
-
-            const a=j*Math.PI*2/blades;
-
-            let blade=box(
-                .48,.12,1.05,
-                i<2?0xb98246:0x8098a3,
-                Math.sin(a)*radius,
-                Math.cos(a)*radius,
-                0,w
-            );
-
-            blade.rotation.z=-a;
-
-            let spoke=box(
-                .11,radius,.13,
-                metal,
-                Math.sin(a)*radius*.5,
-                Math.cos(a)*radius*.5,
-                0,w
-            );
-
-            spoke.rotation.z=-a;
-        }
-
-        wheels.push({
-            w,
-            i,
-            speed:.65+i*.15
-        });
-
-        // Turbina tagidagi suv ko‘pigi
-
-        for(let j=0;j<12;j++){
-
-            let foam=sphere(
-                .05+rand()*.09,
-                0xd9f4ff,
-                w.position.x+rand()*2-1,
-                .15,
-                -3.3+rand()*.8,
-                g
-            );
-
-            foam.castShadow=false;
-
-            foamAnimations.push({
-                foam,
-                start:foam.position.x,
-                speed:.5+rand()
-            });
-        }
-    }
-
-    // Sanoat generatorlari
-
-    if(i>=2){
-
-        let generator=cyl(
-            .65,.65,2,
-            0x386c83,
-            width/2+.65,.95,0,g,24
-        );
-
-        generator.rotation.z=Math.PI/2;
-
-        for(let j=0;j<7;j++){
-
-            let ring=mesh(
-                new THREE.TorusGeometry(
-                    .67,.045,8,24
-                ),
-                0x263f4d,
-                width/2-.2+j*.25,
-                .95,0,g
-            );
-
-            ring.rotation.y=Math.PI/2;
-        }
-    }
-
-    // Elektr boshqaruv shkafi
-
-    if(i>=3){
-
-        box(
-            .8,1.4,.55,
-            0x637d86,
-            -width/2-.5,.8,0,g
-        );
-
-        box(
-            .4,.4,.06,
-            0x203d48,
-            -width/2-.5,1.1,.3,g
-        );
-
-        sphere(
-            .08,0x70df47,
-            -width/2-.5,.7,.34,g
-        );
-    }
-
-    // Himoya panjarasi
-
-    for(let x=-width/2;x<=width/2;x+=.5){
-
-        box(
-            .06,.7,.06,
-            0x53636b,
-            x,.65,2.45,g
-        );
-    }
-
-    box(
-        width,.08,.08,
-        0x53636b,
-        0,1,2.45,g
-    );
-}
-
-// ===== BALAND SUV OMBORLARI =====
-
-[6,7].forEach(i=>{
-
-    const g=models[i];
-
-    const height=i===7?6:4.5;
-    const width=i===7?15:11;
-    const length=i===7?16:12;
-
-    const lake=g.children.find(o=>
-        o.isMesh &&
-        o.geometry.type==="ShapeGeometry"
-    );
-
-    if(lake){
-
-        lake.position.y=height*.76;
-
-        // Suv ombori ostidagi qoya
-
-        const base=mesh(
-            new THREE.ExtrudeGeometry(
-                lake.geometry.parameters.shapes,
-                {
-                    depth:height*.76-.12,
-                    bevelEnabled:false
-                }
-            ),
-            0x697f58,
-            0,.12,0,g
-        );
-
-        base.rotation.x=Math.PI/2;
-        base.position.y=height*.76;
-    }
-
-    // Baland qirg‘oqlar
-
-    for(let side of [-1,1]){
-
-        for(let x=-length;x<0;x+=1.4){
-
-            let rock=mesh(
-                new THREE.DodecahedronGeometry(
-                    1+rand()*.7,0
-                ),
-                0x777f70,
-                x,height*.37,
-                side*(width/2+.5),
-                g
-            );
-
-            rock.scale.set(
-                1.3,height*.35,1.1
-            );
-
-            rock.rotation.y=rand()*6;
-        }
-    }
-
-    // Yangi sharshara teksturasi
-
-    const c=document.createElement("canvas");
-
-    c.width=128;
-    c.height=256;
-
-    const ctx=c.getContext("2d");
-
-    ctx.fillStyle="#4baed2";
-    ctx.fillRect(0,0,128,256);
-
-    for(let j=0;j<160;j++){
-
-        ctx.strokeStyle=
-            `rgba(235,250,255,${rand()*.65})`;
-
-        ctx.lineWidth=1+rand()*3;
-
-        let x=rand()*128;
-        let y=rand()*256;
-
-        ctx.beginPath();
-        ctx.moveTo(x,y);
-        ctx.lineTo(x,y+20+rand()*60);
-        ctx.stroke();
-    }
-
-    const tex=new THREE.CanvasTexture(c);
-
-    tex.wrapS=tex.wrapT=THREE.RepeatWrapping;
-    tex.encoding=THREE.sRGBEncoding;
-
-    const gates=i===7?4:3;
-
-    for(let k=0;k<gates;k++){
-
-        const z=(k-(gates-1)/2)*2.6;
-
-        const fall=new THREE.Mesh(
-            new THREE.PlaneGeometry(
-                1.65,height*.76
-            ),
-            new THREE.MeshBasicMaterial({
-                map:tex.clone(),
-                side:THREE.DoubleSide,
-                transparent:true,
-                opacity:.95
-            })
-        );
-
-        fall.material.map.needsUpdate=true;
-
-        fall.rotation.y=Math.PI/2;
-
-        fall.position.set(
-            2.4,
-            height*.38,
-            z
-        );
-
-        g.add(fall);
-
-        waterAnimations.push(fall);
-
-        for(let j=0;j<18;j++){
-
-            let foam=sphere(
-                .06+rand()*.13,
-                0xe4f7ff,
-                2.5+rand()*2,
-                .15,
-                z+rand()*1.5-.75,
-                g
-            );
-
-            foam.castShadow=false;
-
-            foamAnimations.push({
-                foam,
-                start:2.5,
-                speed:1+rand()*2
-            });
-        }
-    }
-});
-
-// ===== TOG‘LARNI YANGILASH =====
-
-world.forEach(g=>{
-
-    g.children.slice().forEach(o=>{
-
-        if(!o.isMesh)return;
-
-        if(
-            o.geometry.type==="ConeGeometry" ||
-            (
-                o.geometry.type==="IcosahedronGeometry" &&
-                o.geometry.parameters.radius>=4
-            )
-        ){
-
-            g.remove(o);
-        }
-    });
-
-    for(let j=0;j<9;j++){
-
-        const h=5+rand()*9;
-
-        let mountain=mesh(
-            new THREE.IcosahedronGeometry(
-                4+rand()*3,1
-            ),
-            [
-                0x617d48,
-                0x718557,
-                0x7d8b75
-            ][j%3],
-            -29+j*7.2,
-            h*.28,
-            -29,
-            g
-        );
-
-        mountain.scale.set(
-            1.3,h/7,1.2
-        );
-
-        mountain.rotation.y=rand()*6;
-    }
-});
-
-// ===== SUV ANIMATSIYASI =====
-
-let lastV10=performance.now();
-
-function animateV10(now){
-
-    const dt=Math.min(
-        (now-lastV10)/1000,.05
-    );
-
-    lastV10=now;
-
-    waterAnimations.forEach(w=>{
-
-        w.material.map.offset.y+=dt*1.2;
-    });
-
-    foamAnimations.forEach(o=>{
-
-        o.foam.position.x+=dt*o.speed;
-
-        if(o.foam.position.x>o.start+2.5){
-
-            o.foam.position.x=o.start;
-        }
-    });
-
-    // Kamerani biroz uzoqlashtirish.
-    // Barmoq bilan boshqarish saqlanadi.
-
-    camera.position.y=48;
-    camera.position.z=54;
-
-    camera.lookAt(
-        controls.target.x,0,0
-    );
-
-    requestAnimationFrame(animateV10);
-}
-
-requestAnimationFrame(animateV10);
-
-refresh();
-update();
-
-toast("⚡ Energy Empire V10");
-
-})();
-</script>
-
-<script>
-(function fixWaterV10(){
-
-    [6,7].forEach(i=>{
-
-        const g = models[i];
-
-        g.children.forEach(o=>{
-
-            if(!o.isMesh) return;
-
-            if(o.geometry.type==="ShapeGeometry"){
-
-                o.position.y += 0.12;
-
-                o.material = o.material.clone();
-
-                o.material.polygonOffset = true;
-                o.material.polygonOffsetFactor = -2;
-                o.material.polygonOffsetUnits = -2;
-
-                o.material.needsUpdate = true;
-
-                o.renderOrder = 2;
-            }
-
-            if(o.geometry.type==="ExtrudeGeometry"){
-
-                o.position.y -= 0.08;
-            }
-        });
-    });
-
-    toast("💧 Suv grafikasi tuzatildi");
-   
-
-})();
-</script>
-<script>
-(function landscapeV11(){
-
-    // Tog‘larni pasaytirish
-    world.forEach(g=>{
-        g.children.forEach(o=>{
-            if(!o.isMesh)return;
-
-            if(
-                o.geometry.type==="IcosahedronGeometry"
-                && o.position.z < -24
-            ){
-                o.scale.y *= .48;
-                o.position.y *= .48;
-                o.material.color.setHex(0x65834b);
-            }
-        });
-    });
-
-    // GES qirg‘oqlaridagi katta toshlar
-    [6,7].forEach(i=>{
-        models[i].children.forEach(o=>{
-            if(!o.isMesh)return;
-
-            if(o.geometry.type==="DodecahedronGeometry"){
-                o.scale.x *= .65;
-                o.scale.y *= .55;
-                o.scale.z *= .65;
-
-                o.material.color.setHex(
-                    [0x777d70,0x92968a,0x656e62]
-                    [Math.floor(rand()*3)]
-                );
-            }
-        });
-    });
-
-    // Yoritishni tabiiylashtirish
-    scene.traverse(o=>{
-        if(o.isHemisphereLight){
-            o.intensity=.55;
-        }
-    });
-
-    sun.intensity=.85;
-
-    document.title="Energy Empire 3D V11";
-
-    toast("🌿 Tabiat grafikasi yangilandi");
-
-})();
-</script>
-
-
