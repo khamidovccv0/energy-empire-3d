@@ -1434,3 +1434,84 @@ save();
 
   
 </html>
+
+<script>
+(function fixedCameraV7(){
+
+    controls.enabled = false;
+
+    const canvas = renderer.domElement;
+
+    let mapX = controls.target.x;
+    let targetX = mapX;
+    let dragging = false;
+    let lastX = 0;
+    let pointerId = null;
+
+    canvas.style.touchAction = "none";
+
+    function setCamera(){
+
+        mapX += (targetX - mapX) * 0.15;
+
+        camera.position.set(mapX, 43, 48);
+
+        controls.target.set(mapX, 0, 0);
+
+        camera.lookAt(mapX, 0, 0);
+
+        sun.position.set(mapX - 30, 55, 30);
+        sun.target.position.set(mapX, 0, 0);
+
+        requestAnimationFrame(setCamera);
+    }
+
+    canvas.addEventListener("pointerdown", e => {
+
+        if(dragging) return;
+
+        dragging = true;
+        pointerId = e.pointerId;
+        lastX = e.clientX;
+
+        canvas.setPointerCapture(e.pointerId);
+    });
+
+    canvas.addEventListener("pointermove", e => {
+
+        if(!dragging || e.pointerId !== pointerId) return;
+
+        const dx = e.clientX - lastX;
+
+        targetX -= dx * 0.16;
+
+        targetX = Math.max(
+            -18,
+            Math.min(state.region * 65 + 18, targetX)
+        );
+
+        lastX = e.clientX;
+    });
+
+    function stopDrag(e){
+
+        if(e.pointerId !== pointerId) return;
+
+        dragging = false;
+        pointerId = null;
+    }
+
+    canvas.addEventListener("pointerup", stopDrag);
+    canvas.addEventListener("pointercancel", stopDrag);
+    canvas.addEventListener("lostpointercapture", stopDrag);
+
+    focusRegion = function(i){
+
+        targetX = i * 65;
+
+    };
+
+    setCamera();
+
+})();
+</script>
